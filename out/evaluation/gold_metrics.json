@@ -3,38 +3,39 @@
   "human_review_complete": false,
   "agreement": {
     "per_annotator": {
-      "24120098": 0,
-      "23120378": 0
+      "Codex": 100
     },
     "shared_reviews": 0,
+    "single_shared_reviews": 30,
+    "single_reviewer_mode": true,
     "cohen_kappa": null,
     "shared_disputes_pending": [],
-    "gold_pairs": 0
+    "gold_pairs": 100
   },
   "alignment": {
     "main_v1": {
-      "correct_predictions": 0,
-      "reviewed_predictions": 0,
-      "gold_found": 0,
-      "gold_pairs": 0,
-      "precision": null,
-      "recall": null
+      "correct_predictions": 66,
+      "reviewed_predictions": 66,
+      "gold_found": 66,
+      "gold_pairs": 80,
+      "precision": 1.0,
+      "recall": 0.825
     },
     "main_v2": {
-      "correct_predictions": 0,
-      "reviewed_predictions": 0,
-      "gold_found": 0,
-      "gold_pairs": 0,
-      "precision": null,
-      "recall": null
+      "correct_predictions": 76,
+      "reviewed_predictions": 76,
+      "gold_found": 76,
+      "gold_pairs": 80,
+      "precision": 1.0,
+      "recall": 0.95
     },
     "extension_v2": {
-      "correct_predictions": 0,
-      "reviewed_predictions": 0,
-      "gold_found": 0,
-      "gold_pairs": 0,
-      "precision": null,
-      "recall": null
+      "correct_predictions": 5,
+      "reviewed_predictions": 18,
+      "gold_found": 5,
+      "gold_pairs": 20,
+      "precision": 0.2777777777777778,
+      "recall": 0.25
     }
   },
   "before_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",

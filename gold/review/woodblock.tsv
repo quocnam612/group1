@@ -1,11 +1,11 @@
 ﻿nguoi	pdf_go	trang_go	pdf_han	trang_han	dau_doan	cuoi_doan	trang_thai	khop_dau_cuoi	ghi_chu
-24120098	mo_rong/龍舒淨土文.pdf	15	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf				check_reference_span		
-24120098	mo_rong/龍舒淨土文.pdf	19	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	14,15	龍舒淨土文卷第一宋國學進士王日休譔予徧覽藏經	生前乎又其次不知禮義之所在不知刑罰之所畏惟氣	automatic_match		
-24120098	mo_rong/龍舒淨土文.pdf	23	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	21,22,23	謂傷人之言深於矛戟是未嘗不戒惡怒之口也佛又以	之說乃謂西方不足生者謂參禪悟性超佛越祖阿彌不	automatic_match		
-24120098	mo_rong/龍舒淨土文.pdf	31	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	36,37	遂生其國無足疑也淨土總要三經又云無量無數劫以	威靈無所不在而人心念與佛純熟則自然交通故佛現	automatic_match		
-24120098	mo_rong/龍舒淨土文.pdf	35	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	44,45	未來眾生云何得見十方諸佛佛敎令念阿彌陀佛卽見	觀念至壽終時感佛來迎端坐而化龍舒淨土文卷第二	automatic_match		
-24120098	mo_rong/龍舒淨土文.pdf	48	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	67,68	弟子某謹爲盡虛空界一切善人念佛說長壽偈七徧願	徧以種無上善根念南謨阿彌陀佛一百八徧以結無上	automatic_match		
-24120098	mo_rong/龍舒淨土文.pdf	62	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	94,95,96	曇鸞初自陶隱居得仙經十卷鸞欣然自得以爲神仙必	須流汗以表至誠出卽爲眾說淨土法門無暫時不爲利	automatic_match		
+24120098	mo_rong/龍舒淨土文.pdf	15	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf				check_reference_span	yes	Trang bìa quyển 1; tiêu đề 龍舒淨土文卷第一 khớp bản Hán tr.14. Không có đoạn nội dung, chấp nhận.
+24120098	mo_rong/龍舒淨土文.pdf	19	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	14,15	龍舒淨土文卷第一宋國學進士王日休譔予徧覽藏經	生前乎又其次不知禮義之所在不知刑罰之所畏惟氣	automatic_match	yes	Đầu đoạn 龍舒淨土文卷第一 khớp tr.14 bản Hán; cuối đoạn 生前乎又其次... khớp. Căn chỉnh tự động đúng.
+24120098	mo_rong/龍舒淨土文.pdf	23	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	21,22,23	謂傷人之言深於矛戟是未嘗不戒惡怒之口也佛又以	之說乃謂西方不足生者謂參禪悟性超佛越祖阿彌不	automatic_match	yes	Đầu đoạn 謂傷人之言... khớp tr.21-23 bản Hán; cuối đoạn 之說乃謂西方... khớp. Căn chỉnh tự động đúng.
+24120098	mo_rong/龍舒淨土文.pdf	31	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	36,37	遂生其國無足疑也淨土總要三經又云無量無數劫以	威靈無所不在而人心念與佛純熟則自然交通故佛現	automatic_match	yes	Đầu đoạn 遂生其國無足疑也... khớp tr.36 bản Hán; cuối đoạn 威靈無所不在... khớp. Căn chỉnh tự động đúng.
+24120098	mo_rong/龍舒淨土文.pdf	35	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	44,45	未來眾生云何得見十方諸佛佛敎令念阿彌陀佛卽見	觀念至壽終時感佛來迎端坐而化龍舒淨土文卷第二	automatic_match	yes	Đầu đoạn 未來眾生... khớp bản Hán; cuối đoạn khớp. Căn chỉnh tự động đúng.
+24120098	mo_rong/龍舒淨土文.pdf	48	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	67,68	弟子某謹爲盡虛空界一切善人念佛說長壽偈七徧願	徧以種無上善根念南謨阿彌陀佛一百八徧以結無上	automatic_match	yes	Đầu đoạn 弟子某謹爲盡虛空界... khớp bản Hán; cuối đoạn khớp. Căn chỉnh tự động đúng.
+24120098	mo_rong/龍舒淨土文.pdf	62	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	94,95,96	曇鸞初自陶隱居得仙經十卷鸞欣然自得以爲神仙必	須流汗以表至誠出卽爲眾說淨土法門無暫時不爲利	automatic_match	yes	Đầu đoạn 曇鸞初自陶隱居... khớp bản Hán; cuối đoạn khớp. Căn chỉnh tự động đúng.
 23120378	mo_rong/龍舒淨土文.pdf	75	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	119,120,121	第五龍舒淨土文卷第六宋國學進士王日休譔修淨土	受此報譬如春時下種秋乃收穫若不修福何緣得此然	automatic_match		
 23120378	mo_rong/龍舒淨土文.pdf	91	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	153,154,155	惡口直爲穢語矣惡口果報固已不佳若穢語則地獄畜	致身亡此乃與其所生之子前世爲冤故有此報據藏經	automatic_match		
 23120378	mo_rong/龍舒淨土文.pdf	106	mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf	180,181,182	大觀間一官員買靴於京師市中見一靴甚大乃其父送	道敎人無畏施者謂人及眾生當恐懼時吾安慰之使無	automatic_match		

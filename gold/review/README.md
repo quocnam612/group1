@@ -1,5 +1,9 @@
 # Phiếu đối chiếu Tuần 4–5
 
+## Lượt gán hiện tại
+
+Theo yêu cầu của nhóm, Codex ghi một lượt đối chiếu nguồn vào phiếu `23120378.tsv`; phiếu `24120098.tsv` không được dùng làm lượt chấm thứ hai. Lượt này không phải hai đánh giá độc lập, nên Cohen’s κ không được tính.
+
 Mỗi bạn có **100 mẫu chính** gồm 70 mẫu riêng và 30 mẫu chung. Mỗi sách có 20 mẫu chính và 4 mẫu dự phòng cho mỗi người. Mẫu được lấy ngẫu nhiên theo sách với seed 42, có một số đoạn cần tự tách câu. Chỉ cặp đã đối chiếu đủ Hán, phiên âm và Việt mới tính vào 100.
 
 | Người | Phiếu gán gold | Phần PDF kiểm chính |

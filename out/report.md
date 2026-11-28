@@ -19,11 +19,11 @@ So sánh trên cùng phạm vi bốn sách trước bước khử trùng.
 
 | Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |
 | --- | ---: | ---: | ---: | ---: |
-| Phần chính, v1 | chưa đo | chưa đo | 0 | 0 |
-| Phần chính, v2 | chưa đo | chưa đo | 0 | 0 |
-| Long Thư, v2 | chưa đo | chưa đo | 0 | 0 |
+| Phần chính, v1 | 100.00% | 82.50% | 66 | 80 |
+| Phần chính, v2 | 100.00% | 95.00% | 76 | 80 |
+| Long Thư, v2 | 27.78% | 25.00% | 18 | 20 |
 
-Nam 0/100, Trí 0/100. Đã gán độc lập 0/30 mẫu chung; Cohen’s κ chưa tính được.
+Một lượt gán (Codex: 100 cặp gold); mẫu chung được gán một lần 30/30; Cohen’s κ không tính vì không có hai lượt độc lập.
 Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.
 Ngưỡng cuối kỳ là precision ≥90%, recall ≥80% và κ ≥0,8.
 

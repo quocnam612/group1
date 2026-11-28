@@ -44,9 +44,16 @@ def publish(out, review_dir):
     agreement = review.get("agreement", {})
     kappa = agreement.get("cohen_kappa")
     pairs = agreement.get("per_annotator", {})
-    pretty_kappa = f"{kappa:.3f}" if kappa is not None else "chưa tính được"
-    lines.extend(["", f"Nam {pairs.get('24120098', 0)}/100, Trí {pairs.get('23120378', 0)}/100. "
-                  f"Đã gán độc lập {agreement.get('shared_reviews', 0)}/30 mẫu chung; Cohen’s κ {pretty_kappa}.",
+    if agreement.get("single_reviewer_mode"):
+        reviewer_summary = ", ".join(f"{name}: {count} cặp gold" for name, count in sorted(pairs.items())) or "chưa có cặp gold"
+        agreement_summary = (f"Một lượt gán ({reviewer_summary}); "
+                             f"mẫu chung được gán một lần {agreement.get('single_shared_reviews', 0)}/30; "
+                             "Cohen’s κ không tính vì không có hai lượt độc lập.")
+    else:
+        pretty_kappa = f"{kappa:.3f}" if kappa is not None else "chưa tính được"
+        agreement_summary = (f"Nam {pairs.get('24120098', 0)}/100, Trí {pairs.get('23120378', 0)}/100. "
+                             f"Đã gán độc lập {agreement.get('shared_reviews', 0)}/30 mẫu chung; Cohen’s κ {pretty_kappa}.")
+    lines.extend(["", agreement_summary,
                   "Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.",
                   "Ngưỡng cuối kỳ là precision ≥90%, recall ≥80% và κ ≥0,8.",
                   "", "## Phần mở rộng Tuần 5", "",

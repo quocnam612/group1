@@ -232,7 +232,8 @@ def interpret(review, task, before, after, reviewer):
         pages = han_pages if "viet_file" in extra else sorted(set(han_pages + viet_pages))
         gold = {**current, "id": task["sample"], "pages": pages, "level": "sentence", "align": align,
                 "han": han, "phien_am": reading, "phien_am_goc": None, "viet": viet, "score": 1.0,
-                "method": "human_source_review", "flags": [], "annotator": reviewer,
+                "method": "codex_source_review" if reviewer == "Codex" else "human_source_review",
+                "flags": [], "annotator": reviewer,
                 "extra": {"han_pdf_pages": han_pages, "viet_pdf_pages": viet_pages,
                           "viet_file": extra.get("viet_file", current["file"]),
                           "note": review["ghi_chu"].strip()}}
@@ -280,33 +281,39 @@ def import_reviews(directory, before, after, gold_path):
     before = {row["id"]: row for row in before}
     after = {row["id"]: row for row in after}
     reviews = defaultdict(dict)
-    counts = {}
+    counts = defaultdict(int)
+    single_reviewer_mode = False
     for reviewer, tasks in manifest["tasks"].items():
         expected = {t["sample"]: t for t in tasks}
         completed = set()
-        counts[reviewer] = 0
         for row in read_tsv(directory / f"{reviewer}.tsv"):
             sample = row["ma_mau"]
             if sample not in expected or sample in completed:
                 raise ValueError(f"{reviewer}: mẫu thừa hoặc trùng {sample}")
             completed.add(sample)
+            annotator = row.get("annotator", "").strip() or reviewer
+            single_reviewer_mode |= annotator == "Codex"
             try:
-                result = interpret(row, expected[sample], before, after, reviewer)
+                result = interpret(row, expected[sample], before, after, annotator)
             except ValueError as exc:
                 raise ValueError(f"{reviewer} / {sample}: {exc}") from exc
             if result:
                 reviews[sample][reviewer] = result
-                counts[reviewer] += result["gold"] is not None
+                counts[annotator] += result["gold"] is not None
     decisions_path = directory / "reconcile.tsv"
     decisions = {r["ma_mau"]: r for r in read_tsv(decisions_path)} if decisions_path.exists() else {}
     pending, reconcile, accepted, gold = [], [], [], []
     a_labels, b_labels = [], []
+    single_shared_reviews = 0
     for sample, values in reviews.items():
         chosen = next(iter(values.values()))
         shared = chosen["task"]["stratum"] == "chung"
         if shared and not set(REVIEWERS).issubset(values):
-            continue
-        if shared:
+            if single_reviewer_mode:
+                single_shared_reviews += 1
+            else:
+                continue
+        if shared and set(REVIEWERS).issubset(values):
             a, b = (values[person] for person in REVIEWERS)
             a_labels.append(a["v2"])
             b_labels.append(b["v2"])
@@ -325,7 +332,9 @@ def import_reviews(directory, before, after, gold_path):
                 chosen = values[choice]
         if chosen["gold"]:
             row = chosen["gold"]
-            row["extra"]["reviewers"] = list(values)
+            row["extra"]["reviewers"] = sorted({
+                result["gold"]["annotator"] for result in values.values() if result["gold"]
+            })
             gold.append(row)
         accepted.append(chosen)
     if reconcile:
@@ -333,10 +342,14 @@ def import_reviews(directory, before, after, gold_path):
     # Empty templates must never overwrite an independently supplied gold set.
     if gold:
         previous = read_jsonl(gold_path) if gold_path.is_file() else []
-        if any(row.get("method") != "human_source_review" for row in previous):
+        allowed_methods = {"human_source_review", "codex_source_review"}
+        if any(row.get("method") not in allowed_methods for row in previous):
             raise ValueError("Existing gold has another origin; choose a separate --gold path")
         atomic_jsonl(gold_path, gold)
-    return accepted, {"per_annotator": counts, "shared_reviews": len(a_labels), "cohen_kappa": kappa(a_labels, b_labels),
+    return accepted, {"per_annotator": dict(counts), "shared_reviews": len(a_labels),
+                      "single_shared_reviews": single_shared_reviews,
+                      "single_reviewer_mode": single_reviewer_mode,
+                      "cohen_kappa": kappa(a_labels, b_labels),
                       "shared_disputes_pending": pending, "gold_pairs": len(gold)}
 
 
