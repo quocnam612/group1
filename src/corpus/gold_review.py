@@ -15,11 +15,11 @@ from .output import SLUGS, atomic_jsonl, validate
 
 REVIEWERS = ("24120098", "23120378")
 NAMES = dict(zip(REVIEWERS, ("Nguyễn Quốc Nam", "Nguyễn An Trí")))
-EDIT_FIELDS = ("quyet_dinh", "han_gold", "phien_am_gold", "viet_gold", "ghep_gold",
-               "trang_han_gold", "trang_viet_gold", "v1_dung", "v2_dung", "ghi_chu")
-TASK_FIELDS = ("ma_mau", "phan", "sach", "loai_dich", "pdf_han", "trang_han", "pdf_viet", "trang_viet",
-               "id_v1", "cap_v1", "han_v1", "viet_v1", "id_v2", "cap_v2",
-               "han_v2", "phien_am_v2", "viet_v2", "co_v2", *EDIT_FIELDS)
+EDIT_FIELDS = ("quyet_dinh", "v2_dung", "han_gold", "phien_am_gold", "viet_gold",
+               "ghep_gold", "v1_dung", "trang_han_gold", "trang_viet_gold", "ghi_chu")
+TASK_FIELDS = ("sach", "trang_pdf", "phan", "loai_dich", "cap_v2", "han_v2", "phien_am_v2",
+               "viet_v2", *EDIT_FIELDS, "ma_mau")
+BASELINE_FIELDS = ("ma_mau", "sach", "trang_pdf", "loai_dich", "han_v1", "viet_v1", "khac_v2")
 RECONCILE_FIELDS = ("ma_mau", "sach", "nam", "tri", "chon", "ghi_chu")
 
 
@@ -119,36 +119,71 @@ def page_list(pages):
     return ",".join(map(str, pages))
 
 
-def tsv_row(task, before, after):
-    current, old = after[task["v2"]], before.get(task["v1"], {})
-    extra = current["extra"]
+def pdf_pages(row):
+    extra = row["extra"]
+    return extra.get("han_pdf_pages", row["pages"]), extra.get("viet_pdf_pages", row["pages"])
+
+
+def pdf_page_label(row):
+    han, viet = pdf_pages(row)
+    if han == viet and row["file"] == row["extra"].get("viet_file", row["file"]):
+        return page_list(han)
+    return f"Hán {page_list(han) or '—'} | Việt {page_list(viet) or '—'}"
+
+
+def tsv_row(task, after):
+    current = after[task["v2"]]
     return {"ma_mau": task["sample"], "phan": task["stratum"], "sach": current["book"],
-            "loai_dich": current["viet_type"], "pdf_han": current["file"],
-            "trang_han": page_list(extra.get("han_pdf_pages", current["pages"])),
-            "pdf_viet": extra.get("viet_file", current["file"]),
-            "trang_viet": page_list(extra.get("viet_pdf_pages", current["pages"])),
-            "id_v1": task["v1"] or "", "cap_v1": old.get("level", ""), "han_v1": old.get("han", ""),
-            "viet_v1": old.get("viet", ""), "id_v2": task["v2"], "cap_v2": current["level"],
-            "han_v2": current["han"], "phien_am_v2": current["phien_am"], "viet_v2": current["viet"],
-            "co_v2": ",".join(current["flags"])}
+            "trang_pdf": pdf_page_label(current), "loai_dich": current["viet_type"],
+            "cap_v2": current["level"], "han_v2": current["han"],
+            "phien_am_v2": current["phien_am"], "viet_v2": current["viet"]}
 
 
-def prepare(before, after, directory, midpoints, seed, identities):
-    tasks = choices(before, after, midpoints, seed)
-    manifest_path = directory / "tasks.json"
-    if manifest_path.exists():
-        saved = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if saved["identities"] != identities:
-            raise ValueError("The gold task corpus changed. Continue grading the frozen snapshot or use a new review folder.")
-        return saved
-    before_by_id = {row["id"]: row for row in before}
-    after_by_id = {row["id"]: row for row in after}
+def write_review_sheets(directory, tasks, before, after):
+    book_order = {book: i for i, book in enumerate(SLUGS)}
+
+    def order(task):
+        row = after[task["v2"]]
+        han, _ = pdf_pages(row)
+        return task["stratum"] == "du_phong", book_order[row["book"]], han, task["sample"]
+
     for reviewer, members in tasks.items():
         path = directory / f"{reviewer}.tsv"
         if not path.exists():
-            write_tsv(path, TASK_FIELDS, (tsv_row(t, before_by_id, after_by_id) for t in members))
-    manifest = {"identity_version": 1, "identities": identities, "seed": seed, "tasks": tasks}
-    save_json(manifest_path, manifest)
+            write_tsv(path, TASK_FIELDS, (tsv_row(task, after) for task in sorted(members, key=order)))
+
+    reference = directory / "tham_chieu_v1.tsv"
+    if not reference.exists():
+        rows = {}
+        for members in tasks.values():
+            for task in members:
+                old = before.get(task["v1"])
+                if old and old["level"] == "sentence":
+                    current = after[task["v2"]]
+                    different = normalized_pair(old["han"], old["viet"]) != normalized_pair(
+                        current["han"], current["viet"])
+                    rows[task["sample"]] = {"ma_mau": task["sample"], "sach": old["book"],
+                                            "trang_pdf": pdf_page_label(old), "loai_dich": old["viet_type"],
+                                            "han_v1": old["han"], "viet_v1": old["viet"],
+                                            "khac_v2": "yes" if different else ""}
+        write_tsv(reference, BASELINE_FIELDS, (rows[sample] for sample in sorted(rows)))
+
+
+def prepare(before, after, directory, midpoints, seed, identities):
+    manifest_path = directory / "tasks.json"
+    existing = manifest_path.exists()
+    if existing:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest["identities"] != identities:
+            raise ValueError("The gold task corpus changed. Continue grading the frozen snapshot or use a new review folder.")
+    else:
+        manifest = {"identity_version": 1, "identities": identities, "seed": seed,
+                    "tasks": choices(before, after, midpoints, seed)}
+    before_by_id = {row["id"]: row for row in before}
+    after_by_id = {row["id"]: row for row in after}
+    write_review_sheets(directory, manifest["tasks"], before_by_id, after_by_id)
+    if not existing:
+        save_json(manifest_path, manifest)
     return manifest
 
 
@@ -191,8 +226,9 @@ def interpret(review, task, before, after, reviewer):
         if not re.fullmatch(r"[12]-[12]", align):
             raise ValueError("ghep_gold phải là 1-1, 1-2, 2-1 hoặc 2-2")
         extra = current["extra"]
-        han_pages = parse_pages(review["trang_han_gold"], extra.get("han_pdf_pages", current["pages"]))
-        viet_pages = parse_pages(review["trang_viet_gold"], extra.get("viet_pdf_pages", current["pages"]))
+        source_han_pages, source_viet_pages = pdf_pages(current)
+        han_pages = parse_pages(review["trang_han_gold"], source_han_pages)
+        viet_pages = parse_pages(review["trang_viet_gold"], source_viet_pages)
         pages = han_pages if "viet_file" in extra else sorted(set(han_pages + viet_pages))
         gold = {**current, "id": task["sample"], "pages": pages, "level": "sentence", "align": align,
                 "han": han, "phien_am": reading, "phien_am_goc": None, "viet": viet, "score": 1.0,
