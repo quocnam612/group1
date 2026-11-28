@@ -279,7 +279,7 @@ out/
 `score = exp(-chi phí Gale–Church/số đơn vị)` là điểm theo độ dài. Độ phủ so với
 nguyên văn đã trích xuất. Bản tham chiếu OCR dành riêng cho đánh giá.
 
-## Corpus v2 — Tuần 4 và 5
+## Corpus — Tuần 4 và 5
 
 ```sh
 source .venv-ocr/bin/activate
@@ -298,17 +298,50 @@ từ Poppler và thiết bị GOT cho mẫu khắc gỗ ở `config.yaml`.
   hiện trong câu dịch. Bốn đoạn giữ bản v1 vì phương án mới để sót một vế.
   Chữ Hán ở cấp câu tăng **23,69% → 59,64%** (+35,95 điểm phần trăm).
   [Mô hình chấm câu cổ văn](https://huggingface.co/raynardj/classical-chinese-punctuation-guwen-biaodian)
-- **Long Thư.** Đọc 226 trang Hán–phiên âm và OCR Tesseract 155 trang dịch Việt.
-  Dùng CMap và tọa độ để giải 248 mã CID và gộp glyph trùng ở cùng vị trí.
-  Căn theo quyển, tiêu đề, độ dài và mốc từ vựng. Lưu trang từng PDF trong
-  `extra`. Đoạn khác ấn bản có cờ để rà lại.
+- **Long Thư.** Đọc 226 trang Hán–phiên âm và 155 trang dịch Việt.
+  Dùng CMap và tọa độ để giải 248 mã CID Hán và gộp glyph chồng vị trí.
+  Khôi phục chữ Việt từ bảng `cmap` của phông TrueType nhúng. Tesseract giữ
+  vai trò nhận bố cục và dự phòng khi trang còn glyph chưa giải mã được.
+  Căn theo quyển, tiêu đề, số mục và nội dung hai bản. Dấu chấm, dấu phẩy
+  của phiên âm hướng dẫn tách vế Hán. Vế Việt giữ dấu câu trong bản dịch.
+  Mỗi cặp lưu trang Hán, phiên âm và Việt trong `extra` để tra từng PDF.
 - **Khắc gỗ.** Đọc 14 trang với Tesseract, PaddleOCR và GOT-OCR2. Dùng bản
   Hán–phiên âm định vị 12 đoạn khớp. Micro CER Hán trên **4.158 chữ** là
   13,97% / 5,46% / 10,05% và voting 5,75%. Paddle tốt nhất trên mẫu này.
   [Phiếu khắc gỗ](gold/review/woodblock.tsv)
-- **Đầu ra.** Giữ 7.000 cặp sau khi gộp 96 bản ghi trùng cùng loại dịch
-  và phiên âm. Các vị trí in lặp vẫn nằm trong provenance. Hai dị biệt âm
-  in đã đối chiếu ảnh PDF được ghi ở `source_errors.tsv`.
+- **Đầu ra.** Gộp cặp trùng cùng loại dịch và phiên âm, giữ các vị trí
+  in lặp. Hai dị biệt âm in đã đối chiếu ảnh PDF được ghi ở `source_errors.tsv`.
+
+### Căn lại riêng Long Thư
+
+```sh
+source .venv-ocr/bin/activate
+python -u src/finalize_corpus.py --stage long-thu
+```
+
+Lệnh đọc lại hai bản từ dữ liệu trích xuất đã lưu, dùng Multilingual E5
+chọn ứng viên và Qwen3-Reranker chấm độ khớp nội dung. Câu trích gần trùng
+phiên âm và đứng ngay trước “Nghĩa là” được giữ riêng để ưu tiên ghép với lời giải nghĩa.
+Cấu hình, revision
+và thiết bị nằm trong `final.long_thu.edition_alignment`. Cấu hình mặc định
+chạy reranker trên CUDA. Điểm của các ứng viên đã chấm được lưu trong `.cache/`.
+[Multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small),
+[Qwen3-Reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B)
+
+Lệnh dùng snapshot v1 và v2 mà phiếu gold đang tham chiếu. Cập nhật Long Thư
+trong `out/corpus.jsonl` và các bảng kết quả đi kèm. Nếu chưa có snapshot, dùng
+`python src/finalize_corpus.py --stage data` để tạo trong `.cache/corpus-final/`.
+Tra Hán ở `extra.han_pdf_pages`, phiên âm ở `extra.phien_am_pdf_pages` trong
+cùng PDF và dịch ở `extra.viet_pdf_pages` trong PDF còn lại. Phiên âm có dấu câu
+nằm ở `phien_am_goc`. Các phần thiếu vế tương ứng có cờ `han_only` hoặc `viet_only`.
+
+Corpus hiện hành có **8.246 bản ghi**, gồm **3.714 bản ghi Long Thư**. Phục hồi
+được chữ Việt trên **155/155 trang**. So khớp hai vế và trang nguồn trên 14 cặp
+gold đã xác nhận tìm được **3/14** ở v2, **10/14** ở lần căn dùng chữ OCR và
+**11/14** ở bản hiện hành. Trên 20 mẫu Nam đã kiểm, kết quả qua ba lần lần lượt
+là **5/20**, **13/20** và **16/20**. Tỷ lệ chữ Hán có vế dịch tăng từ 75,94%
+lên 76,43% so với lần căn trước. Precision của bản hiện hành cần chấm trên
+các dự đoán mới. [Bảng kết quả](out/report.md)
 
 Mẫu gold đã chia sẵn cho **Nam và Trí**. Mỗi người gán 100 cặp phân tầng theo
 sách, gồm 30 cặp chung để chấm độc lập. Sau khi điền phiếu, chạy
@@ -345,16 +378,26 @@ Số liệu v1 và v2 nằm trong [out/report.md](out/report.md).
   Còn 626 cặp có `reading_mismatch`, 27 `han_only`, 20 `viet_only` và 99 cờ
   trùng cần xem xét. Tám crop GOT chạm giới hạn token; ba công cụ còn lại không có.
 - **Tuần 4–5.** Đã chạy cải tiến, mở rộng Long Thư, đo CER tự động và khử
-  trùng. Phiếu gán gold, cặp có cờ và ranh giới bản khắc gỗ đang chờ hai
-  thành viên đối chiếu PDF.
+  trùng. Nam đã gán 100/100 cặp, với 70 mẫu riêng đã xuất vào bộ gold.
+  Còn phiếu Trí, đối chiếu 30 mẫu chung và kiểm ranh giới bản khắc gỗ.
 
-| Chỉ số cuối kỳ | Hiện tại | Yêu cầu |
+Precision và recall tạm tính trên 70 cặp riêng của Nam, gồm 56 cặp phần
+chính và 14 cặp Long Thư. Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
+
+| Phạm vi | Precision | Recall |
+| --- | ---: | ---: |
+| Bốn sách chính, v1 | 96,00% (48/50) | 85,71% (48/56) |
+| Bốn sách chính, v2 | 100,00% (53/53) | 94,64% (53/56) |
+| Long Thư, v2 | 25,00% (3/12) | 21,43% (3/14) |
+| **Toàn bộ, v2** | **86,15% (56/65)** | **80,00% (56/70)** |
+
+| Chỉ số corpus | Hiện tại | Yêu cầu |
 | --- | --- | --- |
 | CER OCR theo Hán/Việt | Voting Hán 8,61%, Việt 0,80% trên 11 trang | Đã thấp hơn từng công cụ trên mẫu hiệu chỉnh |
-| Precision / recall căn chỉnh | Chưa đo trên gold | ≥90% / ≥80% |
-| Độ phủ chữ Hán | Thống kê trên phần trích xuất ở `out/report.md`; chưa kiểm tay toàn PDF | ≥85% phần được giao |
+| Precision / recall căn chỉnh | Toàn bộ v2 tạm đạt 86,15% / 80,00% | ≥90% / ≥80% |
+| Độ phủ chữ Hán | Giữ toàn bộ chữ Hán đã trích xuất trong phạm vi corpus. Cần kiểm thêm số chữ Hán trên PDF nguồn | ≥85% phần được giao |
 | Tỉ lệ Hán cấp câu của v2, trước khử trùng | Kinh Thi 97,22%; Vi Chánh 59,64%; Đạo Đức Kinh 100%; Tăng Quảng 100% | Thơ ≥95%; Vi Chánh tăng ≥30 điểm phần trăm so với baseline |
-| Gold / độ đồng thuận | Đã chia mẫu cho hai người, chờ gán tay | ≥100 cặp/người; 30 cặp chung, Cohen's κ ≥0,8 |
+| Gold / độ đồng thuận | Nam 100/100, Trí 0/100. Chờ chấm mẫu chung để tính κ | ≥100 cặp/người, 30 cặp chung, Cohen's κ ≥0,8 |
 
 Điều kiện cấp câu theo chữ Hán: sách thơ ≥95%; Vi Chánh tăng ít nhất
 30 điểm phần trăm so với baseline. Không dùng tỉ lệ số cặp trong bảng trên

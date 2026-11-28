@@ -19,6 +19,8 @@ class Unit:
     pages: list = field(default_factory=list)
     flags: list = field(default_factory=list)
     source_index: int | None = None
+    sentence_end: bool = True
+    reading_pages: list = field(default_factory=list)
 
 
 @dataclass
@@ -33,6 +35,7 @@ class Segment:
     viet_pages: list = field(default_factory=list)
     viet_indices: list = field(default_factory=list)
     metadata: dict = field(default_factory=dict)
+    viet_sentence_ends: list = field(default_factory=list)
 
 
 def is_heading(text):

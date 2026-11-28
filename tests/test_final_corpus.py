@@ -7,8 +7,12 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from corpus.gold_review import TASK_FIELDS, import_reviews, interpret, kappa, review_metrics, write_tsv
-from corpus.longthu import han_line_chars
+from corpus.align import Link
+from corpus.gold_review import (TASK_FIELDS, exact_long_thu_matches, import_reviews, interpret,
+                               kappa, review_metrics, write_tsv)
+from corpus.longthu import Section, build_viet_sections, han_line_chars, reading_clauses, section_anchors, vietnamese_clauses
+from corpus.longthu_align import (gap_proposals, inline_reading_units, score_signature, score_translations,
+                                 store_scores, translation_key)
 from corpus.output import align_segments
 from corpus.quality import deduplicate
 from corpus.refine_prose import add_boundaries
@@ -47,6 +51,66 @@ class FinalCorpusTests(unittest.TestCase):
         segment = Segment("extra", [], ["Lời nói đầu."], [14], viet_pages=[[6]])
         row = align_segments([segment], book, 1, "gale_church")[0][0]
         self.assertEqual((row["file"], row["source_layer"], row["pages"]), ("mo_rong/Viet.pdf", "ocr", [6]))
+
+    def test_printed_reading_boundaries_keep_each_editions_punctuation_and_pages(self):
+        block = {"han": ["民惟。邦本。"], "pages": [10], "reading": ["dân", "duy", "bang", "bản"],
+                 "reading_text": ["Dân duy,", "bang bản."], "reading_pages": [11, 11, 12, 12]}
+        han = reading_clauses(block, [0, 1, 2, 3])
+        self.assertEqual([(u.text, u.sentence_end) for u in han], [("民惟。", False), ("邦本。", True)])
+        viet, pages, ends = vietnamese_clauses(["1. Dân là gốc", "của nước!"], [14, 15])
+        self.assertEqual((viet, pages, ends), (["1. Dân là gốc của nước!"], [[14, 15]], [True]))
+        book = {"book": "Long Thư Tịnh Độ Văn", "file": "mo_rong/Han.pdf", "viet_file": "mo_rong/Viet.pdf",
+                "type": "text_horizontal"}
+        segment = Segment("long-thu", han, viet, [10], viet_pages=pages, viet_sentence_ends=ends)
+        row = align_segments([segment], book, 1, "test", linker=lambda *_: [Link(0, 2, 0, 1, 0., (1, 1))])[0][0]
+        self.assertEqual((row["align"], row["phien_am_goc"], row["viet"]),
+                         ("1-1", "Dân duy, bang bản.", "1. Dân là gốc của nước!"))
+        self.assertEqual(row["extra"]["phien_am_pdf_pages"], [11, 12])
+        self.assertEqual(row["extra"]["han_pdf_pages"], [10])
+        self.assertEqual(row["extra"]["viet_pdf_pages"], [14, 15])
+        wrong_page = dict(row, id="wrong", extra=dict(row["extra"], viet_pdf_pages=[16]))
+        self.assertEqual(exact_long_thu_matches([wrong_page], [row])["matches"], 0)
+        self.assertEqual(exact_long_thu_matches([row], [row])["matches"], 1)
+
+    def test_volume_boundary_midpage_keeps_tail_with_preceding_volume(self):
+        records = [{"page": page, "lines": [{"text": text, "confidence": 99} for text in lines]}
+                   for page, lines in [(5, ["Mở đầu."]), (6, ["Kết quyển trước.", "HÉT QUYỀN 1",
+                                                               "II - QUYÊN 2", "Mở quyển sau."])]]
+        sections = build_viet_sections(records, {"viet_first_preface": 5, "viet_volume_starts": [5, 6]},
+                                       edition_boundaries=True)
+        self.assertEqual(sections[1][0].viet, ["Mở đầu.", "Kết quyển trước."])
+        self.assertEqual(sections[2][0].viet, ["Mở quyển sau."])
+
+    def test_printed_ordinals_prevent_a_similar_title_from_matching_the_wrong_chapter(self):
+        han = [Section(None), Section(1, "大菩薩修淨土法門四 Đại Bồ Tát tu Tịnh Độ Pháp Môn Tứ"),
+               Section(2, "修持法門六 Tu Trì Pháp Môn Lục")]
+        viet = [Section(None), Section(4, "TU TRÌ PHÁP MÔN THỨ TƯ")]
+        self.assertEqual(section_anchors(han, viet, 4, printed_ordinals=True), [(1, 1)])
+
+    def test_reranker_reuses_cached_pairs_after_shortlist_changes(self):
+        options = {"model": "reranker", "revision": "pinned", "device": "cuda:0", "max_tokens": 384}
+        pair = ("民惟邦本。", "Dân là gốc của nước.")
+        other = ("非爲大賢而何。", "Không phải kẻ đại hiền chớ chi?")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scores.npz"
+            store_scores(path, score_signature(options), {translation_key(pair): 3.25, translation_key(other): 1.0})
+            self.assertEqual(score_translations([pair], options, Path(directory), path), {pair: 3.25})
+
+    def test_inline_reading_requires_a_matching_quote_and_a_gloss(self):
+        reading = Unit("民惟邦本本固邦寧", "dân duy bang bản bản cố bang ninh".split())
+        quote = ["“Dân duy bang bản,", "bản cố bang ninh”."]
+        viet = ["Lời xưa dạy rằng:", *quote, "Nghĩa là:", "Dân là gốc của nước."]
+        self.assertEqual(inline_reading_units(Segment("test", [reading], viet)), {1, 2})
+        self.assertEqual(inline_reading_units(Segment("test", [reading], quote)), set())
+
+    def test_gap_proposal_keeps_accepted_neighbors_in_place(self):
+        segment = Segment("test", [Unit("其一。"), Unit("民惟邦本。"), Unit("其三。")],
+                          ["Một.", "Dân là gốc của nước.", "Ba."])
+        links = [Link(0, 1, 0, 1, 0.), Link(1, 2, 1, 1, 0.),
+                 Link(2, 2, 1, 2, 0.), Link(2, 3, 2, 3, 0.)]
+        self.assertEqual(gap_proposals(segment, links, {}),
+                         [(1, 3, (1, 2, 1, 2), ("民惟邦本。", "Dân là gốc của nước."))])
+        self.assertEqual(gap_proposals(segment, links[:-1], {}), [])
 
     def test_blank_review_templates_do_not_make_gold(self):
         row = self.candidate()

@@ -1,7 +1,7 @@
 {
   "v1_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
   "v2_evaluation_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
-  "final_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
+  "final_sha256": "b91a68638c9724bc83ab570bc341d328c6a955a603762e6b03e86a66f32f46c1",
   "v1": {
     "Kinh Thi (Quyển I)": {
       "pairs": 2505,
@@ -119,14 +119,14 @@
     "Vi Chánh": 10289,
     "Đạo Đức Kinh": 5272,
     "Tăng Quảng Hiền Văn": 3825,
-    "Long Thư Tịnh Độ Văn": 40250
+    "Long Thư Tịnh Độ Văn": 40270
   },
   "source_han_retained": {
     "Kinh Thi (Quyển I)": 5067,
     "Vi Chánh": 10289,
     "Đạo Đức Kinh": 5272,
     "Tăng Quảng Hiền Văn": 3825,
-    "Long Thư Tịnh Độ Văn": 40250
+    "Long Thư Tịnh Độ Văn": 40270
   },
   "final": {
     "Kinh Thi (Quyển I)": {
@@ -178,24 +178,25 @@
       "han_paired": 3825
     },
     "Long Thư Tịnh Độ Văn": {
-      "pairs": 2468,
-      "sentence": 624,
-      "reading_mismatch": 74,
-      "han_only": 451,
-      "viet_only": 199,
-      "length_ratio": 262,
-      "missing_reading_pairs": 56,
+      "pairs": 3714,
+      "sentence": 2817,
+      "reading_mismatch": 17,
+      "han_only": 403,
+      "viet_only": 486,
+      "length_ratio": 19,
+      "missing_reading_pairs": 17,
       "han": 40250,
-      "han_in_sentence": 5660,
-      "han_paired": 36153
+      "han_in_sentence": 30584,
+      "han_paired": 30759
     }
   },
   "deduplicated_pairs": {
     "Kinh Thi (Quyển I)": 87,
-    "Đạo Đức Kinh": 9
+    "Đạo Đức Kinh": 9,
+    "Long Thư Tịnh Độ Văn": 4
   },
-  "pairs_before_dedup": 7096,
-  "pairs": 7000,
+  "pairs_before_dedup": 8346,
+  "pairs": 8246,
   "punctuation": {
     "segments_split": 82,
     "added_boundaries": 150,
@@ -395,5 +396,194 @@
     },
     "han_source_chars": 40250
   },
-  "review_queue_rows": 1678
+  "review_queue_rows": 1686,
+  "long_thu_realignment": {
+    "extraction": {
+      "han_pages": 226,
+      "viet_ocr_pages": 155,
+      "han_extraction": {
+        "pdf_sha256": "90376c8e4f5dace05023544194e1ef6b6782ac8936116d4c858fb030ef1647db",
+        "cmap_sha256": "6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82",
+        "pdfplumber": "0.11.10",
+        "rules": 3
+      },
+      "han_glyphs": {
+        "reattached_glyphs": 113,
+        "mapped_cid": 248
+      },
+      "pho_projected": 40211,
+      "viet_ocr": {
+        "pdf_sha256": "f5b2c44ba8a269fe175edf855857330b9b3d78932b204ae6ee7a02d079a05005",
+        "ocr": {
+          "version": "tesseract 5.5.4",
+          "models": {
+            "vie": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45"
+          }
+        },
+        "dpi": 240,
+        "psm": 6,
+        "renderer": "pdftoppm version 26.10.0",
+        "schema": 2
+      },
+      "sections": {
+        "0": {
+          "han_sections": 13,
+          "viet_sections": 4,
+          "heading_anchors": 0
+        },
+        "1": {
+          "han_sections": 12,
+          "viet_sections": 10,
+          "heading_anchors": 9
+        },
+        "2": {
+          "han_sections": 8,
+          "viet_sections": 8,
+          "heading_anchors": 7
+        },
+        "3": {
+          "han_sections": 10,
+          "viet_sections": 10,
+          "heading_anchors": 9
+        },
+        "4": {
+          "han_sections": 16,
+          "viet_sections": 16,
+          "heading_anchors": 15
+        },
+        "5": {
+          "han_sections": 31,
+          "viet_sections": 31,
+          "heading_anchors": 30
+        },
+        "6": {
+          "han_sections": 38,
+          "viet_sections": 38,
+          "heading_anchors": 37
+        },
+        "7": {
+          "han_sections": 8,
+          "viet_sections": 9,
+          "heading_anchors": 7
+        },
+        "8": {
+          "han_sections": 19,
+          "viet_sections": 18,
+          "heading_anchors": 14
+        },
+        "9": {
+          "han_sections": 17,
+          "viet_sections": 17,
+          "heading_anchors": 16
+        },
+        "10": {
+          "han_sections": 11,
+          "viet_sections": 11,
+          "heading_anchors": 10
+        },
+        "11": {
+          "han_sections": 9,
+          "viet_sections": 4,
+          "heading_anchors": 1
+        }
+      },
+      "alignment_parameters": {
+        "dich_sat": {
+          "ratio": 1.512739353353563,
+          "variance": 25.0
+        }
+      },
+      "han_source_chars": 40270,
+      "edition_alignment": {
+        "recover_viet_text": true,
+        "model": "intfloat/multilingual-e5-small",
+        "revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+        "device": "cpu",
+        "threads": 4,
+        "batch_size": 48,
+        "max_tokens": 160,
+        "max_clauses": 6,
+        "reading_weight": 0.25,
+        "min_similarity": 0.78,
+        "reranker": {
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+          "device": "cuda:0",
+          "threads": 4,
+          "batch_size": 48,
+          "max_tokens": 384,
+          "candidates": 4,
+          "min_logit": 0.5,
+          "soft_boundary_penalty": 0.065,
+          "skip_inline_readings": true,
+          "recover_gaps": true
+        }
+      },
+      "viet_unicode_recovery": {
+        "text_pages": 155,
+        "ocr_fallback_pages": [],
+        "settings": {
+          "schema": 1,
+          "pdf_sha256": "f5b2c44ba8a269fe175edf855857330b9b3d78932b204ae6ee7a02d079a05005",
+          "fonttools": "4.68.0",
+          "pdfplumber": "0.11.10",
+          "pdfminer": "20260107",
+          "ocr": {
+            "pdf_sha256": "f5b2c44ba8a269fe175edf855857330b9b3d78932b204ae6ee7a02d079a05005",
+            "ocr": {
+              "version": "tesseract 5.5.4",
+              "models": {
+                "vie": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45"
+              }
+            },
+            "dpi": 240,
+            "psm": 6,
+            "renderer": "pdftoppm version 26.10.0",
+            "schema": 2
+          },
+          "layout": "653cbe4447bf910caf9f4c1b75816570ceacc9be04fc7664cf9df819459d2ca0"
+        }
+      }
+    },
+    "before_dedup": {
+      "pairs": 3718,
+      "sentence": 2821,
+      "reading_mismatch": 17,
+      "han_only": 403,
+      "viet_only": 486,
+      "length_ratio": 19,
+      "missing_reading_pairs": 17,
+      "han": 40270,
+      "han_in_sentence": 30604,
+      "han_paired": 30779
+    },
+    "exact_gold_matches": {
+      "v2": {
+        "matches": 3,
+        "gold_pairs": 14,
+        "matched_ids": [
+          "g-g1-long-thu-33211f26140e",
+          "g-g1-long-thu-c09ff7aa9aee",
+          "g-g1-long-thu-da65b3feed91"
+        ]
+      },
+      "realigned": {
+        "matches": 11,
+        "gold_pairs": 14,
+        "matched_ids": [
+          "g-g1-long-thu-eb3c5621aa00",
+          "g-g1-long-thu-2b1960380c2e",
+          "g-g1-long-thu-61b25cdff8d5",
+          "g-g1-long-thu-cf1d5c743ba4",
+          "g-g1-long-thu-1c8bc4973011",
+          "g-g1-long-thu-d18229028601",
+          "g-g1-long-thu-33211f26140e",
+          "g-g1-long-thu-bbd9213efba9",
+          "g-g1-long-thu-aa32d077a53e",
+          "g-g1-long-thu-c09ff7aa9aee",
+          "g-g1-long-thu-da65b3feed91"
+        ]
+      }
+    }
+  }
 }

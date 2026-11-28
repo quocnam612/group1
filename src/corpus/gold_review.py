@@ -51,6 +51,33 @@ def normalized_pair(han, viet):
     return h, v
 
 
+def exact_long_thu_matches(rows, gold):
+    """Count known sentence pairs recovered at the two source locations."""
+    book = "Long Thư Tịnh Độ Văn"
+    by_text = defaultdict(list)
+    for row in rows:
+        occurrences = [row, *row["extra"].get("other_occurrences", [])]
+        for occurrence in occurrences:
+            if occurrence["book"] != book or occurrence["level"] != "sentence":
+                continue
+            source = occurrence["extra"]
+            han = occurrence.get("han_as_printed", row["han"])
+            key = (occurrence["file"], source["viet_file"], normalized_pair(han, row["viet"]))
+            by_text[key].append((set(source["han_pdf_pages"]), set(source["viet_pdf_pages"])))
+    matched = []
+    total = 0
+    for ref in gold:
+        if ref["book"] != book or ref["level"] != "sentence":
+            continue
+        total += 1
+        source = ref["extra"]
+        hp, vp = set(source["han_pdf_pages"]), set(source["viet_pdf_pages"])
+        key = (ref["file"], source["viet_file"], normalized_pair(ref["han"], ref["viet"]))
+        if any(hp & h and vp & v for h, v in by_text[key]):
+            matched.append(ref["id"])
+    return {"matches": len(matched), "gold_pairs": total, "matched_ids": matched}
+
+
 def old_candidate(row, by_segment, by_page):
     key = (row["book"], row["viet_type"], row["extra"].get("segment"))
     candidates = by_segment.get(key, [])
@@ -352,11 +379,11 @@ def review_metrics(reviews, before, after):
                        *normalized_pair(row["han"], row["viet"]))
                 search[key].append(set(origin["pages"]))
     totals = {}
-    for scope in ("main", "extension"):
-        selected = [r for r in reviews if versions["v2"][r["task"]["v2"]]["file"].startswith(
-            "chinh/" if scope == "main" else "mo_rong/")]
+    scopes = {"main": ("chinh/",), "extension": ("mo_rong/",), "all": ("chinh/", "mo_rong/")}
+    for scope, source_dirs in scopes.items():
+        selected = [r for r in reviews if versions["v2"][r["task"]["v2"]]["file"].startswith(source_dirs)]
         for version, rows in versions.items():
-            if scope == "extension" and version == "v1":
+            if scope != "main" and version == "v1":
                 continue
             checked, matched = set(), set()
             gold = 0

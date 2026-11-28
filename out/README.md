@@ -22,8 +22,8 @@ Lệnh đọc `config.yaml`; thêm `--skip-ocr` để chỉ tính lại voting/C
 `viewer.html` cũ thuộc chế độ archive và chưa phản ánh các JSON mới.
 
 Corpus v1 Tuần 3 có 4.494 cặp, lưu tại commit `9b3b3d1`.
-Corpus v2 ở [corpus.jsonl](corpus.jsonl) có **7.000 cặp**, gồm phần chính và
-Long Thư. Bảng trước/sau, mức độ giữ chữ Hán và CER khắc gỗ ở [report.md](report.md).
+Corpus hiện hành ở [corpus.jsonl](corpus.jsonl) gồm phần chính và Long Thư.
+Bảng trước/sau, kết quả căn lại Long Thư và CER khắc gỗ ở [report.md](report.md).
 
 `layers/` giữ dữ liệu tầng theo trang. Long Thư có hai file cho hai PDF.
 `evaluation/` giữ JSON đo cấu trúc, gold và CER. Phiếu rà cặp ở

@@ -12,19 +12,22 @@ import sys
 import yaml
 
 from ocr import ROOT
-from pages import save_json
-from corpus.gold_review import prepare as prepare_reviews, read_jsonl, write_tsv
+from pages import page_lock, save_json
+from corpus.gold_review import exact_long_thu_matches, prepare as prepare_reviews, read_jsonl, write_tsv
 from corpus.longthu import build_han_sections, build_viet_sections, extract_han, make_segments, populate_han
-from corpus.longthu_ocr import digest, read_translation
+from corpus.longthu_ocr import digest, read_translation, recover_translation
 from corpus.normalize import han_body, han_len, is_han
 from corpus.output import SLUGS, align_segments, atomic_jsonl, validate
 from corpus.quality import (apply_patches, deduplicate, flag_confirmed_source_errors,
                             restore_repeated_readings, stats)
 from corpus.refine_prose import refine_segments
-from corpus.segments import text_segments
+from corpus.segments import join_lines, text_segments
 from corpus.text import extract_book
 
 TESSERACT = ROOT / ".cache/ocr/tesseract"
+LONG_THU = "Long Thư Tịnh Độ Văn"
+MAIN_PAGES = {"Kinh Thi (Quyển I)": 346, "Vi Chánh": 330, "Đạo Đức Kinh": 231,
+              "Tăng Quảng Hiền Văn": 122}
 
 
 def manifest_paths(config):
@@ -115,16 +118,21 @@ def refine_main(config, cache, baseline):
     return main, metadata, recovered
 
 
-def extend(config, cache, manifest, baseline, out):
+def extend(config, cache, manifest, baseline, out, *, alignment=None):
     han_entry, viet_entry = manifest["text_horizontal"], manifest["text_broken"]
     options = config["final"]["long_thu"]
     dataset = extract_han(data_file(config, han_entry), options["cmap"], cache / "han.json")
-    viet = read_translation(data_file(config, viet_entry), viet_entry["source_pages"][1], cache, TESSERACT,
-                            dpi=options["viet_dpi"])
+    viet_pdf = data_file(config, viet_entry)
+    ocr = read_translation(viet_pdf, viet_entry["source_pages"][1], cache, TESSERACT, dpi=options["viet_dpi"])
+    viet = ocr
+    recovered = None
+    if alignment and alignment.get("recover_viet_text"):
+        recovered = recover_translation(viet_pdf, ocr, cache / "viet_unicode.json")
+        viet = recovered["pages"]
     if len(dataset["pages"]) != han_entry["source_pages"][1] or any(not p["lines"] for p in viet):
         raise ValueError("Incomplete Long Thư Han/Vietnamese extraction")
-    source, blocks = build_han_sections(dataset["pages"], options)
-    translation = build_viet_sections(viet, options)
+    source, blocks = build_han_sections(dataset["pages"], options, reading_boundaries=alignment is not None)
+    translation = build_viet_sections(viet, options, edition_boundaries=alignment is not None)
     votes = {}
     for row in baseline:
         if any(x in row["flags"] for x in ("reading_mismatch", "odd_reading")):
@@ -134,25 +142,64 @@ def extend(config, cache, manifest, baseline, out):
             if syllable != "〓":
                 votes.setdefault(char, Counter())[syllable] += 1
     lex = {c: evidence.most_common(1)[0][0] for c, evidence in votes.items()}
-    count = populate_han(source, blocks, known=lex)
-    segments, headings = make_segments(source, translation, options)
-    book = dict(han_entry, book="Long Thư Tịnh Độ Văn", viet_file=viet_entry["file"],
+    count = populate_han(source, blocks, known=lex, reading_boundaries=alignment is not None)
+    segments, headings = make_segments(source, translation, options, reading_boundaries=alignment is not None)
+    book = dict(han_entry, book=LONG_THU, viet_file=viet_entry["file"],
                 viet_page_offset=viet_entry.get("page_offset", 0))
-    rows, parameters = align_segments(segments, book, config["group"],
-                                      "gale_church+headings+reading_anchors+tesseract(vie)", use_reading_anchors=True)
+    if recovered:
+        book["viet_text_pages"] = {p["page"] for p in viet} - set(recovered["ocr_fallback_pages"])
+    if alignment is None:
+        rows, parameters = align_segments(segments, book, config["group"],
+                                          "gale_church+headings+reading_anchors+tesseract(vie)",
+                                          use_reading_anchors=True)
+    else:
+        from corpus.longthu_align import encode_editions, rerank_editions, semantic_links
+
+        revision = "v4" if recovered else "v3"
+        for segment in segments:
+            segment.id = f"long-thu-{revision}-" + segment.id.removeprefix("long-thu-")
+        model_cache = ROOT / ".cache/ocr/huggingface/hub"
+        model_name = alignment["model"].rsplit("/", 1)[-1]
+        vectors = encode_editions(segments, alignment, model_cache, cache / f"embeddings-{model_name}.npz")
+        method = f"headings+printed_punctuation+{model_name}+reading_anchors"
+        if recovered:
+            method += "+embedded_font"
+        if ranker := alignment.get("reranker"):
+            links = rerank_editions(segments, vectors, alignment, model_cache, cache / "edition_rerank.npz")
+            method += "+" + ranker["model"].rsplit("/", 1)[-1]
+            rows, parameters = align_segments(segments, book, config["group"], method,
+                                              linker=lambda segment, _: links[segment.id])
+        else:
+            rows, parameters = align_segments(segments, book, config["group"], method,
+                                              linker=lambda segment, ratio: semantic_links(segment, ratio, vectors, alignment))
+        by_segment = defaultdict(list)
+        for row in rows:
+            by_segment[row["extra"]["segment"]].append(row)
+        for segment in segments:
+            paired = by_segment[segment.id]
+            if ("".join(r["han"] for r in paired) != "".join(u.text for u in segment.han)
+                    or join_lines(r["viet"] for r in paired if r["viet"]) != join_lines(segment.viet)):
+                raise ValueError(f"Long Thư alignment changed the source stream in {segment.id}")
     atomic_jsonl(out / "layers/long-thu-han.jsonl", (
         {"file": han_entry["file"], "pdf_page": p["page"], "lines": p["lines"]} for p in dataset["pages"]))
     atomic_jsonl(out / "layers/long-thu-viet.jsonl", (
-        {"file": viet_entry["file"], "pdf_page": p["page"], "lines": p["lines"]} for p in viet))
-    metadata = {"han_pages": len(dataset["pages"]), "viet_ocr_pages": len(viet), "han_extraction": dataset["settings"],
-                "han_glyphs": dataset["counts"], "pho_projected": count, "viet_ocr": viet[0]["settings"],
+        {"file": viet_entry["file"], "pdf_page": p["page"], "lines": p["lines"],
+         **({"source_layer": "text" if p["page"] in book["viet_text_pages"] else "ocr"} if recovered else {})}
+        for p in viet))
+    metadata = {"han_pages": len(dataset["pages"]), "viet_ocr_pages": len(ocr), "han_extraction": dataset["settings"],
+                "han_glyphs": dataset["counts"], "pho_projected": count, "viet_ocr": ocr[0]["settings"],
                 "sections": headings, "alignment_parameters": parameters,
                 "han_source_chars": sum(han_len(u.text) for values in source.values() for section in values for u in section.han)}
+    if alignment is not None:
+        metadata["edition_alignment"] = alignment
+    if recovered:
+        metadata["viet_unicode_recovery"] = {"text_pages": len(book["viet_text_pages"]),
+                                              "ocr_fallback_pages": recovered["ocr_fallback_pages"],
+                                              "settings": recovered["settings"]}
     return rows, metadata
 
 
-def compare_coverage(baseline, refined, extra, final, config, out):
-    before, after = stats(baseline), stats(refined + extra)
+def source_counts(config, out):
     source_counts = {}
     for book, slug in SLUGS.items():
         if slug == "long-thu":
@@ -161,13 +208,17 @@ def compare_coverage(baseline, refined, extra, final, config, out):
         limit = config["corpus"]["first_body_page"][slug]
         source_counts[book] = sum(han_len(han_body(text, preserve_unknown=slug == "kinh-thi"))
                                   for page in layers if page["pdf_page"] >= limit for text in page["layers"]["han"])
+    return source_counts
+
+
+def retained_counts(rows):
     retained = Counter()
-    for row in final:
+    for row in rows:
         if row["viet_type"] == "dich_sat":
             retained[row["book"]] += han_len(row["han"])
             for origin in row["extra"].get("other_occurrences", []):
                 retained[origin["book"]] += han_len(origin["han_as_printed"])
-    return before, after, source_counts, dict(retained)
+    return dict(retained)
 
 
 def queue(rows, directory, source_sizes):
@@ -198,6 +249,44 @@ def queue(rows, directory, source_sizes):
     return len(prioritized)
 
 
+def publish_data(rows, metrics, config, out):
+    revisions = metrics.get("long_thu_realignment")
+    long_thu = revisions["extraction"] if revisions else metrics["long_thu"]
+    sizes = MAIN_PAGES | {LONG_THU: long_thu["han_pages"], "long_thu_viet": long_thu["viet_ocr_pages"]}
+    patches = apply_patches(rows, ROOT / "patches/corpus.tsv")
+    validate(rows)
+    corpus_path = out / "corpus.jsonl"
+    atomic_jsonl(corpus_path, rows)
+    queue_size = queue(rows, ROOT / config["final"]["review_dir"], sizes)
+    metrics.update(final_sha256=digest(corpus_path), source_han_retained=retained_counts(rows),
+                   final=stats(rows), pairs=len(rows), manual_patches=patches, review_queue_rows=queue_size)
+    save_json(out / "evaluation/corpus_metrics.json", metrics)
+    print(f"Exported {len(rows)} corpus rows; {sum(metrics['deduplicated_pairs'].values())} repeated rows preserved as provenance",
+          flush=True)
+    return metrics
+
+
+def realign_long_thu(config, manifest, cache, out, baseline, frozen, metrics):
+    alignment = config["final"]["long_thu"].get("edition_alignment")
+    if not alignment:
+        raise ValueError("Set final.long_thu.edition_alignment in config.yaml")
+    extension, metadata = extend(config, cache / "long-thu", manifest, baseline, out, alignment=alignment)
+    flag_confirmed_source_errors(extension, out / "source_errors.tsv")
+    validate(extension)
+    rows, duplicates = deduplicate(extension)
+    # Preserve the four books from the frozen evaluation corpus, including IDs.
+    main = [row for row in frozen if row["book"] != LONG_THU]
+    final = main + rows
+    metrics["source_han_extracted"][LONG_THU] = metadata["han_source_chars"]
+    metrics["deduplicated_pairs"] = {book: n for book, n in metrics["deduplicated_pairs"].items()
+                                     if book != LONG_THU} | duplicates
+    metrics["pairs_before_dedup"] = len(final) + sum(metrics["deduplicated_pairs"].values())
+    metrics["long_thu_realignment"] = {"extraction": metadata, "before_dedup": stats(extension)[LONG_THU]}
+    if retained_counts(rows).get(LONG_THU) != metadata["han_source_chars"]:
+        raise ValueError("Deduplicating Long Thư lost source Han characters")
+    return publish_data(final, metrics, config, out)
+
+
 def build_data(config, manifest, cache, out, baseline_path=None):
     old_path, baseline = freeze_baseline(config, cache, baseline_path)
     main, punctuation, recovered = refine_main(config, cache, baseline)
@@ -207,33 +296,36 @@ def build_data(config, manifest, cache, out, baseline_path=None):
     validate(merged)
     final, duplicates = deduplicate(merged)
     validate(final)
-    sizes = {"Kinh Thi (Quyển I)": 346, "Vi Chánh": 330, "Đạo Đức Kinh": 231,
-             "Tăng Quảng Hiền Văn": 122, "Long Thư Tịnh Độ Văn": metadata["han_pages"],
-             "long_thu_viet": metadata["viet_ocr_pages"]}
-    corpus_path = out / "corpus.jsonl"
+    sizes = MAIN_PAGES | {LONG_THU: metadata["han_pages"]}
+    midpoints = {book: (pages+1)//2 for book, pages in sizes.items()}
     # Keep the automatically generated v2 as the benchmark even if a later
     # human source patch changes the submission corpus.
     pending = cache / "candidate.tmp.jsonl"
     atomic_jsonl(pending, final)
     rev_dir = ROOT / config["final"]["review_dir"]
     ids = {"v1": digest(old_path), "v2": digest(pending)}
-    prepare_reviews(baseline, final, rev_dir, {book: (sizes[book]+1)//2 for book in SLUGS}, config["seed"], ids)
+    prepare_reviews(baseline, final, rev_dir, midpoints, config["seed"], ids)
     pending.replace(cache / "candidate.jsonl")
-    before, after, source, kept = compare_coverage(baseline, main, extension, final, config, out)
-    source["Long Thư Tịnh Độ Văn"] = metadata["han_source_chars"]
-    patches = apply_patches(final, ROOT / "patches/corpus.tsv")
-    validate(final)
-    atomic_jsonl(corpus_path, final)
-    queue_size = queue(final, rev_dir, sizes)
+    source = source_counts(config, out)
+    source[LONG_THU] = metadata["han_source_chars"]
     result = {"v1_sha256": ids["v1"], "v2_evaluation_sha256": ids["v2"],
-              "final_sha256": digest(corpus_path), "v1": before, "v2_before_dedup": after,
-              "source_han_extracted": source, "source_han_retained": kept, "final": stats(final),
-              "deduplicated_pairs": duplicates, "pairs_before_dedup": len(merged), "pairs": len(final),
-              "punctuation": punctuation, "reading_recovered": recovered, "manual_patches": patches,
-              "long_thu": metadata, "review_queue_rows": queue_size}
-    save_json(out / "evaluation/corpus_metrics.json", result)
-    print(f"Exported {len(final)} corpus rows; {sum(duplicates.values())} repeated rows preserved as provenance", flush=True)
-    return result
+              "v1": stats(baseline), "v2_before_dedup": stats(merged), "source_han_extracted": source,
+              "deduplicated_pairs": duplicates, "pairs_before_dedup": len(merged),
+              "punctuation": punctuation, "reading_recovered": recovered, "long_thu": metadata}
+    if config["final"]["long_thu"].get("edition_alignment"):
+        return realign_long_thu(config, manifest, cache, out, baseline, final, result)
+    return publish_data(final, result, config, out)
+
+
+def rerun_long_thu(config, manifest, cache, out):
+    result = json.loads((out / "evaluation/corpus_metrics.json").read_text(encoding="utf-8"))
+    review = ROOT / config["final"]["review_dir"]
+    paths = {"v1": cache / "baseline.jsonl", "v2": cache / "candidate.jsonl"}
+    identities = {name: digest(path) for name, path in paths.items()}
+    approved = json.loads((review / "tasks.json").read_text(encoding="utf-8"))["identities"]
+    if identities != approved or result["v2_evaluation_sha256"] != identities["v2"]:
+        raise ValueError("Long Thư needs the v1 and v2 snapshots pinned in gold/review/tasks.json")
+    realign_long_thu(config, manifest, cache, out, read_jsonl(paths["v1"]), read_jsonl(paths["v2"]), result)
 
 
 def wood_layout(config, entries, cache):
@@ -279,19 +371,32 @@ def score_wood(config, entries, cache, out):
 
 def report(config, cache, out):
     output = out / "evaluation/gold_metrics.json"
+    review = ROOT / config["final"]["review_dir"]
+    gold = review.parent / "gold.jsonl"
     subprocess.run([sys.executable, str(ROOT / "eval/eval.py"), "--before", str(cache / "baseline.jsonl"),
-                    "--after", str(cache / "candidate.jsonl"),
-                    "--reviews", str(ROOT / config["final"]["review_dir"]),
+                    "--after", str(cache / "candidate.jsonl"), "--reviews", str(review), "--gold", str(gold),
                     "--output", str(output)], check=True)
+    metrics_path = out / "evaluation/corpus_metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    if realigned := metrics.get("long_thu_realignment"):
+        final = out / "corpus.jsonl"
+        if digest(final) != metrics["final_sha256"]:
+            raise ValueError("Corpus and statistics refer to different exports")
+        gold_rows = read_jsonl(gold) if gold.exists() else []
+        realigned["exact_gold_matches"] = {
+            "v2": exact_long_thu_matches(read_jsonl(cache / "candidate.jsonl"), gold_rows),
+            "realigned": exact_long_thu_matches(read_jsonl(final), gold_rows),
+        }
+        save_json(metrics_path, metrics)
     from corpus.final_report import publish
-    publish(out, ROOT / config["final"]["review_dir"])
+    publish(out, review)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "config.yaml")
     parser.add_argument("--baseline", type=Path, help="Week 3 corpus snapshot for shallow checkouts")
-    parser.add_argument("--stage", choices=("all", "data", "wood-engine", "wood-score", "report"), default="all")
+    parser.add_argument("--stage", choices=("all", "data", "long-thu", "wood-engine", "wood-score", "report"), default="all")
     parser.add_argument("--engine", choices=("paddleocr", "got-ocr2", "tesseract"))
     args = parser.parse_args()
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -309,19 +414,21 @@ def main():
                 os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
             engine_outputs(args.engine, wood, wood_layout(config, entries, wood), TESSERACT, device, config["seed"])
             return
-        if args.stage in ("all", "data"):
-            build_data(config, entries, cache, out, args.baseline)
-        if args.stage == "all":
-            from corpus.woodblock import ENGINES
-            cache.mkdir(parents=True, exist_ok=True)
-            with (cache / "run.log").open("a", encoding="utf-8") as stream:
-                for engine in ENGINES:
-                    cmd = [sys.executable, __file__, "--config", str(args.config), "--stage", "wood-engine", "--engine", engine]
-                    print(f"Reviewing woodblock OCR cache/output for {engine}", flush=True)
-                    subprocess.run(cmd, check=True, stdout=stream, stderr=subprocess.STDOUT)
-        if args.stage in ("all", "wood-score"):
-            score_wood(config, entries, wood, out)
-        if args.stage in ("all", "data", "wood-score", "report"):
+        with page_lock(out / "corpus.jsonl"):
+            if args.stage in ("all", "data"):
+                build_data(config, entries, cache, out, args.baseline)
+            if args.stage == "long-thu":
+                rerun_long_thu(config, entries, cache, out)
+            if args.stage == "all":
+                from corpus.woodblock import ENGINES
+                cache.mkdir(parents=True, exist_ok=True)
+                with (cache / "run.log").open("a", encoding="utf-8") as stream:
+                    for engine in ENGINES:
+                        cmd = [sys.executable, __file__, "--config", str(args.config), "--stage", "wood-engine", "--engine", engine]
+                        print(f"Reviewing woodblock OCR cache/output for {engine}", flush=True)
+                        subprocess.run(cmd, check=True, stdout=stream, stderr=subprocess.STDOUT)
+            if args.stage in ("all", "wood-score"):
+                score_wood(config, entries, wood, out)
             report(config, cache, out)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Error: {exc}\n")

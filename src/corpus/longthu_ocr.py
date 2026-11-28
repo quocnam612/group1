@@ -4,6 +4,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
+from importlib.metadata import version
 import io
 import json
 import os
@@ -13,6 +14,7 @@ import subprocess
 import tempfile
 
 from pages import save_json
+from .normalize import norm_viet
 
 
 def digest(path):
@@ -24,6 +26,72 @@ def render(pdf, page, dpi, destination):
     destination = Path(destination)
     subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi), "-png",
                     "-gray", "-singlefile", str(pdf), str(destination.with_suffix(""))], check=True)
+
+
+def recover_translation(pdf, ocr_pages, checkpoint):
+    """Use the font's Unicode cmap when the PDF ToUnicode maps ink to spaces."""
+    import pdfplumber
+    from fontTools.ttLib import TTFont, TTLibError
+    from pdfminer.cmapdb import FileUnicodeMap
+    from pdfminer.pdffont import PDFCIDFont
+    from pdfminer.pdfinterp import PDFResourceManager
+    from pdfminer.psparser import literal_name
+
+    signature = {"schema": 1, "pdf_sha256": digest(pdf), "fonttools": version("fonttools"),
+                 "pdfplumber": version("pdfplumber"), "pdfminer": version("pdfminer.six"),
+                 "ocr": ocr_pages[0]["settings"], "layout": hashlib.sha256(
+                     json.dumps(ocr_pages, ensure_ascii=False).encode()).hexdigest()}
+    if checkpoint.exists():
+        saved = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if saved["settings"] == signature:
+            return saved
+
+    class EmbeddedUnicodeFonts(PDFResourceManager):
+        recovered = 0
+
+        def get_font(self, objid, spec):
+            font = super().get_font(objid, spec)
+            if (isinstance(font, PDFCIDFont) and hasattr(font, "fontfile")
+                    and literal_name(spec.get("CIDToGIDMap", "")) == "Identity"):
+                mapping = FileUnicodeMap()
+                try:
+                    with TTFont(io.BytesIO(font.fontfile.get_data())) as ttf:
+                        for code, name in sorted((ttf.getBestCmap() or {}).items(), reverse=True):
+                            if chr(code).isprintable():
+                                mapping.add_cid2unichr(ttf.getGlyphID(name), code)
+                except TTLibError:
+                    return font
+                if mapping.cid2unichr:
+                    font.unicode_map = mapping
+                    self.recovered += 1
+            return font
+
+    recovered, fallback = [], []
+    with pdfplumber.open(pdf) as document:
+        manager = document.rsrcmgr = EmbeddedUnicodeFonts()
+        for page, raw in zip(document.pages, ocr_pages, strict=True):
+            if page.page_number != raw["page"]:
+                raise ValueError("Long Thư translation page numbering changed")
+            rows = page.dedupe_chars(tolerance=.2).extract_text_lines(y_tolerance=2, return_chars=False)
+            lines = []
+            scale = 72 / raw["settings"]["dpi"]
+            for row in rows:
+                text = norm_viet(row["text"])
+                if not text or re.fullmatch(r"Trang\s+\d+", text, re.IGNORECASE):
+                    continue
+                nearby = [line for line in raw["lines"] if abs(line["top"]*scale-row["top"]) <= 5]
+                para = nearby[0]["paragraph"] if len(nearby) == 1 else None
+                lines.append({"text": text, "top": row["top"], "left": row["x0"],
+                              "paragraph": para, "confidence": None})
+            if (not manager.recovered or not lines or any(re.search(r"\(cid:\d+\)|〓", line["text"]) for line in lines)
+                    or sum(len(line["text"]) for line in lines) < .9*sum(len(line["text"]) for line in raw["lines"])):
+                fallback.append(raw["page"])
+                lines = [dict(line, left=line["left"]*scale, top=line["top"]*scale) for line in raw["lines"]]
+            recovered.append({"page": raw["page"], "lines": lines})
+            page.close()
+    result = {"settings": signature, "pages": recovered, "ocr_fallback_pages": fallback}
+    save_json(checkpoint, result)
+    return result
 
 
 class Tesseract:

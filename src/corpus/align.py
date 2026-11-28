@@ -21,6 +21,8 @@ class Link:
     viet_start: int
     viet_end: int
     cost: float
+    sentence_counts: tuple[int, int] | None = None
+    score: float | None = None
 
 
 def length_cost(han, viet, ratio, variance):

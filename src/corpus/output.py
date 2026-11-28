@@ -32,7 +32,7 @@ def sentences(text, han=False):
     return max(1, len([s for s in re.split(stops, text) if s.strip(' ”“\"\'」』')]))
 
 
-def align_segments(segments, book, group, method, use_reading_anchors=False):
+def align_segments(segments, book, group, method, use_reading_anchors=False, *, linker=None):
     parameters = {kind: estimate_parameters([("".join(u.text for u in s.han), join_lines(s.viet))
                                              for s in segments if s.viet_type == kind])
                   for kind in {s.viet_type for s in segments}}
@@ -56,14 +56,16 @@ def align_segments(segments, book, group, method, use_reading_anchors=False):
         if use_reading_anchors:
             from .anchors import reading_bonus
             lexical_bonus = reading_bonus(segment.han, vu)
-        links = gale_church(hu, vu, ratio, variance, anchors=anchors,
-                           unmatched_han=missing_han, unmatched_viet=missing_viet,
-                           lexical_bonus=lexical_bonus)
-        # Without Han sentence boundaries, keep one honest paragraph instead of
-        # labelling a long source block plus orphan Vietnamese sentences as 1:1.
-        if (not segment.verse and len(hu) == 1 and len(vu) > 2
-                and han_len(hu[0]) > 30):
-            links = [Link(0, 1, 0, len(vu), sum(l.cost for l in links))]
+        if linker is not None:
+            links = linker(segment, ratio)
+        else:
+            links = gale_church(hu, vu, ratio, variance, anchors=anchors,
+                               unmatched_han=missing_han, unmatched_viet=missing_viet,
+                               lexical_bonus=lexical_bonus)
+            # Keep an unsplit long Han block at paragraph level.
+            if (not segment.verse and len(hu) == 1 and len(vu) > 2
+                    and han_len(hu[0]) > 30):
+                links = [Link(0, 1, 0, len(vu), sum(l.cost for l in links))]
         for link in links:
             selected = segment.han[link.han_start:link.han_end]
             han = "".join(u.text for u in selected)
@@ -85,10 +87,14 @@ def align_segments(segments, book, group, method, use_reading_anchors=False):
             if "〓" in readings:
                 flags.add("reading_mismatch")
             a, b = link.han_end-link.han_start, link.viet_end-link.viet_start
-            small = (a <= 2 and b <= 2 and sentences(han, True) <= 2 and sentences(viet) <= 2)
-            if not segment.verse and han_len(han) > 60 and not re.search(r"[。！？]", han):
-                small = False
-                flags.add("sentence_boundary_uncertain")
+            if link.sentence_counts is not None:
+                a, b = link.sentence_counts
+                small = a <= 2 and b <= 2
+            else:
+                small = (a <= 2 and b <= 2 and sentences(han, True) <= 2 and sentences(viet) <= 2)
+                if not segment.verse and han_len(han) > 60 and not re.search(r"[。！？]", han):
+                    small = False
+                    flags.add("sentence_boundary_uncertain")
             level = "sentence" if small and han and viet else "paragraph"
             han_pages = sorted({p for u in selected for p in u.pages})
             translation_pages = ({p for ps in segment.viet_pages[link.viet_start:link.viet_end] for p in ps}
@@ -98,11 +104,15 @@ def align_segments(segments, book, group, method, use_reading_anchors=False):
                      else sorted(set(han_pages or segment.pages) | translation_pages))
             file = book["file"]
             source_layer = "ocr" if book["type"] == "scan" else "text"
+            viet_source = "ocr"
+            if translation_pages and "viet_text_pages" in book:
+                restored = translation_pages.intersection(book["viet_text_pages"])
+                viet_source = "text" if restored == translation_pages else "mixed" if restored else "ocr"
             page_offset = book.get("page_offset", 0)
             if separate_sources and not han:
                 # A Vietnamese-only row belongs to its real source PDF.
                 file = book["viet_file"]
-                source_layer = "ocr"
+                source_layer = "text" if viet_source == "text" else "ocr"
                 pages = sorted(translation_pages)
                 page_offset = book.get("viet_page_offset", 0)
             extra = dict(segment.metadata, segment=segment.id, pdf_pages=pages,
@@ -113,9 +123,15 @@ def align_segments(segments, book, group, method, use_reading_anchors=False):
                 # translation has its own PDF numbering and file provenance.
                 extra.update(han_pdf_pages=han_pages, han_file=book["file"], viet_file=book["viet_file"],
                              viet_pdf_pages=sorted(translation_pages))
+                if "viet_text_pages" in book and translation_pages:
+                    extra["viet_source_layer"] = viet_source
+                reading_pages = {p for u in selected for p in u.reading_pages}
+                if reading_pages:
+                    extra["phien_am_pdf_pages"] = sorted(reading_pages)
             identity = f"{book['file']}:{segment.id}:{link.han_start}:{link.han_end}:{link.viet_start}:{link.viet_end}:{segment.viet_type}"
             id_ = f"g{group}-{SLUGS[book['book']]}-{hashlib.sha256(identity.encode()).hexdigest()[:12]}"
             phien_am = " ".join(readings).lower()
+            score = link.score if link.score is not None else math.exp(-max(0., link.cost)/max(a+b, 1))
             row = {"id": id_, "group": group, "book": book["book"], "file": file,
                    "pages": [p+page_offset for p in pages], "level": level,
                    "align": f"{a}-{b}", "han": han, "phien_am": phien_am,
@@ -123,7 +139,7 @@ def align_segments(segments, book, group, method, use_reading_anchors=False):
                    "viet": norm_viet(viet), "viet_type": segment.viet_type,
                    "source_layer": source_layer,
                    "method": method+("+verse_indices" if anchors else ""),
-                   "score": round(max(0., min(1., math.exp(-max(0., link.cost)/max(a+b, 1)))), 4),
+                   "score": round(max(0., min(1., score)), 4),
                    "flags": sorted(flags),
                    "extra": extra}
             rows.append(row)

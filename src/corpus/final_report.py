@@ -18,6 +18,10 @@ def publish(out, review_dir):
     wood_file = folder / "long_thu_cer.json"
     wood = json.loads(wood_file.read_text(encoding="utf-8")) if wood_file.is_file() else None
     before, revised, after = metrics["v1"], metrics["v2_before_dedup"], metrics["final"]
+    long_thu = metrics.get("long_thu_realignment")
+    paired_counts = dict(revised)
+    if long_thu:
+        paired_counts["Long Thư Tịnh Độ Văn"] = long_thu["before_dedup"]
     lines = ["# Corpus Hán–Việt — Tuần 4 và 5", "",
              f"Corpus hiện có **{metrics['pairs']:,} cặp** từ phần chính và Long Thư Tịnh Độ Văn.",
              f"Gộp **{sum(metrics['deduplicated_pairs'].values())} cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrences`.",
@@ -37,7 +41,8 @@ def publish(out, review_dir):
                   "", "## Chấm gold", "",
                   "| Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |",
                   "| --- | ---: | ---: | ---: | ---: |"])
-    names = {"main_v1": "Phần chính, v1", "main_v2": "Phần chính, v2", "extension_v2": "Long Thư, v2"}
+    names = {"main_v1": "Phần chính, v1", "main_v2": "Phần chính, v2", "extension_v2": "Long Thư, v2",
+             "all_v2": "Toàn bộ, v2"}
     for name, score in review["alignment"].items():
         lines.append(f"| {names.get(name, name)} | {pct(score['precision'])} | {pct(score['recall'])} | "
                      f"{score['reviewed_predictions']} | {score['gold_pairs']} |")
@@ -48,17 +53,54 @@ def publish(out, review_dir):
     lines.extend(["", f"Nam {pairs.get('24120098', 0)}/100, Trí {pairs.get('23120378', 0)}/100. "
                   f"Đã gán độc lập {agreement.get('shared_reviews', 0)}/30 mẫu chung; Cohen’s κ {pretty_kappa}.",
                   "Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.",
-                  "Ngưỡng cuối kỳ là precision ≥90%, recall ≥80% và κ ≥0,8.",
+                  "Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.",
                   "", "## Phần mở rộng Tuần 5", "",
                   f"Đã xử lý {metrics['long_thu']['han_pages']} trang Hán–phiên âm và "
-                  f"OCR {metrics['long_thu']['viet_ocr_pages']} trang dịch Việt. "
-                  "Ghép theo quyển và mốc tiêu đề, rồi dùng Gale–Church với mốc từ vựng. "
-                  "Hai PDF có hệ phân trang riêng, lưu trong `extra.han_pdf_pages` và `extra.viet_pdf_pages`.",
-                  "", "| Sách | Cặp giữ lại | Hán giữ / Hán trích xuất | Hán có dịch / Hán trích xuất |",
+                  f"OCR {metrics['long_thu']['viet_ocr_pages']} trang dịch Việt."])
+    if long_thu:
+        extraction = long_thu["extraction"]
+        lines.extend(["", "### Phương pháp", ""])
+        if recovery := extraction.get("viet_unicode_recovery"):
+            lines.append(f"Phục hồi chữ Việt trên **{recovery['text_pages']}/{extraction['viet_ocr_pages']} trang** "
+                         "từ bảng Unicode của phông TrueType nhúng. Tesseract cung cấp vị trí khối và bản dự phòng "
+                         "cho trang còn glyph chưa giải mã được. [FontTools](https://fonttools.readthedocs.io/en/latest/ttLib/ttFont.html)")
+        lines.extend(["Dùng quyển, tiêu đề và số mục in làm mốc. Dấu câu phiên âm xác định ranh giới vế Hán. "
+                      "Vế Việt giữ dấu câu của bản dịch. Multilingual E5 tìm ứng viên và Qwen3-Reranker chấm độ khớp nội dung. "
+                      "Quy hoạch động chọn đường ghép theo thứ tự nguồn và cho phép giữ riêng vế thiếu đối ứng.",
+                      "", "### Khó khăn và cách xử lý", "",
+                      "- **Lớp chữ PDF.** Ghép các glyph Hán theo tọa độ và giải mã CID. Trong bản Việt, bảng `ToUnicode` "
+                      "làm mất nhiều chữ khi sao chép. Việc đọc bảng `cmap` của phông nhúng khôi phục chữ, dấu thanh và dấu câu.",
+                      "- **Hai ấn bản khác phân trang.** Một trang Việt có thể chứa cuối quyển cũ và đầu quyển mới. "
+                      "Nhận dòng “Hết quyển”, dùng số mục làm mốc và lưu riêng trang Hán, phiên âm, Việt trong `extra`.",
+                      "- **Phạm vi câu khác nhau.** Bản dịch có chỗ diễn giải dài, trích lại phiên âm hoặc gộp nhiều vế thành một câu. "
+                      "Công cụ xét các phương án có độ dài khác nhau và giữ bản in của mỗi vế."])
+        ranker = extraction["edition_alignment"].get("reranker", {})
+        if ranker.get("skip_inline_readings"):
+            lines.append("- **Phiên âm chen trong bản dịch.** Giữ riêng câu trích gần trùng phiên âm Hán Việt "
+                         "khi ngay sau đó có lời dẫn “Nghĩa là”, để ghép nguyên văn Hán với phần giải nghĩa.")
+        if ranker.get("recover_gaps"):
+            lines.append("- **Vùng chưa ghép.** Chấm lại các khoảng ngắn còn cả Hán và Việt giữa hai cặp đã ghép. "
+                         "Lượt này dùng ngưỡng cao hơn và giữ nguyên các cặp hai bên.")
+        lines.extend(["", "### Kết quả", ""])
+        base = revised["Long Thư Tịnh Độ Văn"]
+        current = long_thu["before_dedup"]
+        lines.append(f"Tỷ lệ chữ Hán có vế Việt giảm từ {pct(base['han_paired'], base['han'])} xuống "
+                     f"{pct(current['han_paired'], current['han'])}. Những vế thiếu căn cứ để ghép được giữ riêng.")
+        exact = long_thu.get("exact_gold_matches")
+        if exact and exact["realigned"]["gold_pairs"]:
+            old, new = exact["v2"], exact["realigned"]
+            lines.extend(["", f"Trong {new['gold_pairs']} cặp gold Long Thư đã xác nhận, số cặp tự động khớp "
+                          f"hai vế và trang nguồn là {old['matches']} ở v2 và {new['matches']} ở bản căn mới. "
+                          "Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR. "
+                          "Precision của bản căn mới cần chấm thêm trên chính các dự đoán mới."])
+    else:
+        lines.append("Ghép theo quyển và mốc tiêu đề, rồi dùng Gale–Church với mốc từ vựng. "
+                     "Hai PDF có hệ phân trang riêng, lưu trong `extra.han_pdf_pages` và `extra.viet_pdf_pages`.")
+    lines.extend(["", "| Sách | Cặp giữ lại | Hán giữ / Hán trích xuất | Hán có dịch / Hán trích xuất |",
                   "| --- | ---: | ---: | ---: |"])
     for book, source_count in metrics["source_han_extracted"].items():
         lines.append(f"| {book} | {after[book]['pairs']} | {metrics['source_han_retained'][book]}/{source_count} | "
-                     f"{pct(revised[book]['han_paired'], source_count)} |")
+                     f"{pct(paired_counts[book]['han_paired'], source_count)} |")
     lines.append("")
     lines.append("Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. "
                  "Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng. "
