@@ -1,0 +1,399 @@
+{
+  "v1_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
+  "v2_evaluation_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
+  "final_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
+  "v1": {
+    "Kinh Thi (Quyển I)": {
+      "pairs": 2505,
+      "sentence": 2438,
+      "reading_mismatch": 619,
+      "han_only": 27,
+      "viet_only": 20,
+      "length_ratio": 52,
+      "missing_reading_pairs": 275,
+      "han": 5067,
+      "han_in_sentence": 4926,
+      "han_paired": 4958
+    },
+    "Vi Chánh": {
+      "pairs": 190,
+      "sentence": 84,
+      "reading_mismatch": 2,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 2,
+      "han": 10289,
+      "han_in_sentence": 2437,
+      "han_paired": 10289
+    },
+    "Đạo Đức Kinh": {
+      "pairs": 1090,
+      "sentence": 1090,
+      "reading_mismatch": 5,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 5,
+      "han": 5272,
+      "han_in_sentence": 5272,
+      "han_paired": 5272
+    },
+    "Tăng Quảng Hiền Văn": {
+      "pairs": 709,
+      "sentence": 709,
+      "reading_mismatch": 0,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 0,
+      "han": 3825,
+      "han_in_sentence": 3825,
+      "han_paired": 3825
+    }
+  },
+  "v2_before_dedup": {
+    "Kinh Thi (Quyển I)": {
+      "pairs": 2505,
+      "sentence": 2438,
+      "reading_mismatch": 619,
+      "han_only": 27,
+      "viet_only": 20,
+      "length_ratio": 52,
+      "missing_reading_pairs": 275,
+      "han": 5067,
+      "han_in_sentence": 4926,
+      "han_paired": 4958
+    },
+    "Vi Chánh": {
+      "pairs": 324,
+      "sentence": 248,
+      "reading_mismatch": 9,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 2,
+      "missing_reading_pairs": 3,
+      "han": 10289,
+      "han_in_sentence": 6136,
+      "han_paired": 10289
+    },
+    "Đạo Đức Kinh": {
+      "pairs": 1090,
+      "sentence": 1090,
+      "reading_mismatch": 5,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 5,
+      "han": 5272,
+      "han_in_sentence": 5272,
+      "han_paired": 5272
+    },
+    "Tăng Quảng Hiền Văn": {
+      "pairs": 709,
+      "sentence": 709,
+      "reading_mismatch": 0,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 0,
+      "han": 3825,
+      "han_in_sentence": 3825,
+      "han_paired": 3825
+    },
+    "Long Thư Tịnh Độ Văn": {
+      "pairs": 2468,
+      "sentence": 624,
+      "reading_mismatch": 74,
+      "han_only": 451,
+      "viet_only": 199,
+      "length_ratio": 262,
+      "missing_reading_pairs": 56,
+      "han": 40250,
+      "han_in_sentence": 5660,
+      "han_paired": 36153
+    }
+  },
+  "source_han_extracted": {
+    "Kinh Thi (Quyển I)": 5067,
+    "Vi Chánh": 10289,
+    "Đạo Đức Kinh": 5272,
+    "Tăng Quảng Hiền Văn": 3825,
+    "Long Thư Tịnh Độ Văn": 40250
+  },
+  "source_han_retained": {
+    "Kinh Thi (Quyển I)": 5067,
+    "Vi Chánh": 10289,
+    "Đạo Đức Kinh": 5272,
+    "Tăng Quảng Hiền Văn": 3825,
+    "Long Thư Tịnh Độ Văn": 40250
+  },
+  "final": {
+    "Kinh Thi (Quyển I)": {
+      "pairs": 2418,
+      "sentence": 2351,
+      "reading_mismatch": 608,
+      "han_only": 27,
+      "viet_only": 20,
+      "length_ratio": 51,
+      "missing_reading_pairs": 275,
+      "han": 4796,
+      "han_in_sentence": 4655,
+      "han_paired": 4687
+    },
+    "Vi Chánh": {
+      "pairs": 324,
+      "sentence": 248,
+      "reading_mismatch": 9,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 2,
+      "missing_reading_pairs": 3,
+      "han": 10289,
+      "han_in_sentence": 6136,
+      "han_paired": 10289
+    },
+    "Đạo Đức Kinh": {
+      "pairs": 1081,
+      "sentence": 1081,
+      "reading_mismatch": 5,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 5,
+      "han": 5236,
+      "han_in_sentence": 5236,
+      "han_paired": 5236
+    },
+    "Tăng Quảng Hiền Văn": {
+      "pairs": 709,
+      "sentence": 709,
+      "reading_mismatch": 0,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 0,
+      "han": 3825,
+      "han_in_sentence": 3825,
+      "han_paired": 3825
+    },
+    "Long Thư Tịnh Độ Văn": {
+      "pairs": 2468,
+      "sentence": 624,
+      "reading_mismatch": 74,
+      "han_only": 451,
+      "viet_only": 199,
+      "length_ratio": 262,
+      "missing_reading_pairs": 56,
+      "han": 40250,
+      "han_in_sentence": 5660,
+      "han_paired": 36153
+    }
+  },
+  "deduplicated_pairs": {
+    "Kinh Thi (Quyển I)": 87,
+    "Đạo Đức Kinh": 9
+  },
+  "pairs_before_dedup": 7096,
+  "pairs": 7000,
+  "punctuation": {
+    "segments_split": 82,
+    "added_boundaries": 150,
+    "model": {
+      "model": "raynardj/classical-chinese-punctuation-guwen-biaodian",
+      "revision": "df9601e08f001f8a18fd6bcd80f87d00b2f53d94"
+    },
+    "confidence": 0.75,
+    "boundaries_by_segment": {
+      "text-00000": 1,
+      "text-00002": 1,
+      "text-00003": 6,
+      "text-00004": 1,
+      "text-00005": 1,
+      "text-00006": 2,
+      "text-00008": 4,
+      "text-00009": 5,
+      "text-00010": 1,
+      "text-00012": 2,
+      "text-00015": 1,
+      "text-00021": 1,
+      "text-00023": 3,
+      "text-00024": 2,
+      "text-00026": 1,
+      "text-00027": 2,
+      "text-00031": 1,
+      "text-00039": 1,
+      "text-00041": 1,
+      "text-00042": 1,
+      "text-00043": 1,
+      "text-00046": 1,
+      "text-00053": 1,
+      "text-00054": 4,
+      "text-00058": 1,
+      "text-00062": 1,
+      "text-00063": 2,
+      "text-00065": 1,
+      "text-00070": 1,
+      "text-00071": 5,
+      "text-00073": 2,
+      "text-00074": 4,
+      "text-00075": 2,
+      "text-00077": 1,
+      "text-00080": 1,
+      "text-00082": 2,
+      "text-00084": 2,
+      "text-00085": 1,
+      "text-00087": 2,
+      "text-00088": 1,
+      "text-00091": 4,
+      "text-00092": 3,
+      "text-00093": 2,
+      "text-00096": 1,
+      "text-00097": 2,
+      "text-00101": 3,
+      "text-00106": 2,
+      "text-00107": 5,
+      "text-00109": 2,
+      "text-00113": 1,
+      "text-00115": 2,
+      "text-00119": 1,
+      "text-00122": 2,
+      "text-00126": 1,
+      "text-00127": 1,
+      "text-00129": 5,
+      "text-00130": 1,
+      "text-00133": 1,
+      "text-00134": 1,
+      "text-00136": 1,
+      "text-00140": 1,
+      "text-00142": 1,
+      "text-00144": 3,
+      "text-00153": 1,
+      "text-00154": 1,
+      "text-00155": 4,
+      "text-00157": 2,
+      "text-00163": 1,
+      "text-00165": 2,
+      "text-00166": 3,
+      "text-00168": 3,
+      "text-00171": 6,
+      "text-00172": 1,
+      "text-00173": 1,
+      "text-00178": 1,
+      "text-00181": 1,
+      "text-00182": 1,
+      "text-00183": 1,
+      "text-00184": 2,
+      "text-00185": 1,
+      "text-00186": 1,
+      "text-00188": 1
+    },
+    "proposed_boundaries": 154,
+    "fallback_segments": [
+      "text-00000",
+      "text-00021",
+      "text-00026",
+      "text-00136"
+    ]
+  },
+  "reading_recovered": 18,
+  "manual_patches": 0,
+  "long_thu": {
+    "han_pages": 226,
+    "viet_ocr_pages": 155,
+    "han_extraction": {
+      "pdf_sha256": "90376c8e4f5dace05023544194e1ef6b6782ac8936116d4c858fb030ef1647db",
+      "cmap_sha256": "6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82",
+      "pdfplumber": "0.11.10",
+      "rules": 3
+    },
+    "han_glyphs": {
+      "reattached_glyphs": 113,
+      "mapped_cid": 248
+    },
+    "pho_projected": 39944,
+    "viet_ocr": {
+      "pdf_sha256": "f5b2c44ba8a269fe175edf855857330b9b3d78932b204ae6ee7a02d079a05005",
+      "ocr": {
+        "version": "tesseract 5.5.4",
+        "models": {
+          "vie": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45"
+        }
+      },
+      "dpi": 240,
+      "psm": 6,
+      "renderer": "pdftoppm version 26.10.0",
+      "schema": 2
+    },
+    "sections": {
+      "0": {
+        "han_sections": 13,
+        "viet_sections": 4,
+        "heading_anchors": 0
+      },
+      "1": {
+        "han_sections": 13,
+        "viet_sections": 10,
+        "heading_anchors": 9
+      },
+      "2": {
+        "han_sections": 8,
+        "viet_sections": 8,
+        "heading_anchors": 7
+      },
+      "3": {
+        "han_sections": 10,
+        "viet_sections": 10,
+        "heading_anchors": 9
+      },
+      "4": {
+        "han_sections": 16,
+        "viet_sections": 15,
+        "heading_anchors": 13
+      },
+      "5": {
+        "han_sections": 33,
+        "viet_sections": 31,
+        "heading_anchors": 29
+      },
+      "6": {
+        "han_sections": 38,
+        "viet_sections": 38,
+        "heading_anchors": 37
+      },
+      "7": {
+        "han_sections": 8,
+        "viet_sections": 9,
+        "heading_anchors": 7
+      },
+      "8": {
+        "han_sections": 22,
+        "viet_sections": 17,
+        "heading_anchors": 13
+      },
+      "9": {
+        "han_sections": 17,
+        "viet_sections": 18,
+        "heading_anchors": 14
+      },
+      "10": {
+        "han_sections": 11,
+        "viet_sections": 11,
+        "heading_anchors": 10
+      },
+      "11": {
+        "han_sections": 9,
+        "viet_sections": 4,
+        "heading_anchors": 1
+      }
+    },
+    "alignment_parameters": {
+      "dich_sat": {
+        "ratio": 1.509922663520776,
+        "variance": 25.0
+      }
+    },
+    "han_source_chars": 40250
+  },
+  "review_queue_rows": 1678
+}

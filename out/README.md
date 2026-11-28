@@ -21,10 +21,14 @@ Chạy lại bằng `python src/ocr_week2_pipeline.py` trong `.venv-ocr`.
 Lệnh đọc `config.yaml`; thêm `--skip-ocr` để chỉ tính lại voting/CER.
 `viewer.html` cũ thuộc chế độ archive và chưa phản ánh các JSON mới.
 
-Tuần 3: `corpus.jsonl` đã có **4.494 cặp từ đủ bốn sách phần chính**.
-Bốn OCR đều hoàn tất 346 trang Kinh Thi; ba sách text hoàn tất 683 trang.
-Thống kê và các cờ cần kiểm tra ở [report.md](report.md); đánh giá trên gold ở Tuần 4.
-`layers/<book>.jsonl` giữ dữ liệu tầng theo trang, mỗi sách một file.
-Ảnh, OCR thô, metadata và checkpoint mới nằm trong `.cache/corpus-v1/`.
-`source_errors.tsv` dành cho lỗi sách gốc đã xác nhận.
+Corpus v1 Tuần 3 có 4.494 cặp, lưu tại commit `9b3b3d1`.
+Corpus v2 ở [corpus.jsonl](corpus.jsonl) có **7.000 cặp**, gồm phần chính và
+Long Thư. Bảng trước/sau, mức độ giữ chữ Hán và CER khắc gỗ ở [report.md](report.md).
+
+`layers/` giữ dữ liệu tầng theo trang. Long Thư có hai file cho hai PDF.
+`evaluation/` giữ JSON đo cấu trúc, gold và CER. Phiếu rà cặp ở
+[gold/review](../gold/review/README.md). [source_errors.tsv](source_errors.tsv)
+có hai dị biệt âm in đã kiểm trên bản gốc.
+
+Ảnh, OCR thô, log và checkpoint nằm trong `.cache/corpus-v1/` và `.cache/corpus-final/`.
 Ảnh/crop và model cache được gitignore. Hướng dẫn chi tiết ở [README root](../README.md).

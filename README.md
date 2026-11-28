@@ -16,11 +16,11 @@ các cặp chữ Hán, phiên âm Hán Việt và bản dịch Việt theo hư�
 | Phần | Sách / file | Trang PDF được giao | Cách xử lý |
 | --- | --- | --- | --- |
 | Chính | Kinh Thi, Quyển I | 1–346 | OCR; tách Hán, phiên âm, dịch nghĩa, dịch thơ và chú giải |
-| Chính | Vi Chánh | 1–330 | Lớp text in dọc; cần cải thiện căn chỉnh cấp câu |
+| Chính | Vi Chánh | 1–330 | Lớp text in dọc; v2 thêm ranh giới câu và mốc từ vựng |
 | Chính | Đạo Đức Kinh | 1–231 | Lớp text in dọc |
 | Chính | Tăng Quảng Hiền Văn | 1–122 | Lớp text in dọc |
 | Mở rộng | Long Thư — Hán + phiên âm | 1–226 | Lớp text in ngang; căn chỉnh với bản dịch Việt |
-| Mở rộng | LongThuTinhDo — bản dịch Việt | 1–155 | Font hỏng bảng mã; cần OCR |
+| Mở rộng | LongThuTinhDo — bản dịch Việt | 1–155 | Font hỏng bảng mã; OCR tiếng Việt |
 | Mở rộng | Long Thư — bản khắc gỗ | 1–148 | Đối chiếu, đánh giá OCR chữ Hán |
 
 Các đường dẫn trong config tính từ root project. Trường `pages` của đầu ra
@@ -222,12 +222,12 @@ crop và `regions.json`. Corpus và căn chỉnh câu dùng pipeline Tuần 3 d�
 
 ## Corpus v1 — Tuần 3
 
-Phạm vi là **bốn sách phần chính**: Kinh Thi 346 trang, Vi Chánh 330 trang,
-Đạo Đức Kinh 231 trang và Tăng Quảng Hiền Văn 122 trang. Phần mở rộng để Tuần 5.
+Corpus v1 gồm Kinh Thi 346 trang, Vi Chánh 330 trang, Đạo Đức Kinh 231 trang
+và Tăng Quảng Hiền Văn 122 trang. Tạo lại bản v1 trong thư mục riêng:
 
 ```sh
 source .venv-ocr/bin/activate
-python src/build_corpus.py
+python src/build_corpus.py --out-dir .cache/corpus-v1/export
 ```
 
 Lệnh trích xuất text → dò bố cục scan → chạy riêng từng công cụ OCR → voting
@@ -244,7 +244,7 @@ python src/build_corpus.py --stage status
 tail -f .cache/corpus-v1/run.log
 
 # Xuất lại corpus từ checkpoint, không chạy OCR
-python src/build_corpus.py --stage assemble
+python src/build_corpus.py --stage assemble --out-dir .cache/corpus-v1/export
 ```
 
 Các lựa chọn để xử lý điểm khó:
@@ -276,10 +276,44 @@ out/
 .cache/corpus-v1/             # ảnh, crop, OCR thô, metadata, checkpoint và log
 ```
 
-`score = exp(-chi phí Gale–Church/số đơn vị)` là điểm theo độ dài, không phải
-precision. Độ phủ trong bản v1 so với nguyên văn đã trích xuất; chưa thay thế
-việc kiểm tra không sót chữ trong PDF. Khi Kinh Thi còn chạy, báo cáo ghi rõ
-corpus chưa đủ phần chính. Không dùng bản tham chiếu OCR để tạo nội dung corpus.
+`score = exp(-chi phí Gale–Church/số đơn vị)` là điểm theo độ dài. Độ phủ so với
+nguyên văn đã trích xuất. Bản tham chiếu OCR dành riêng cho đánh giá.
+
+## Corpus v2 — Tuần 4 và 5
+
+```sh
+source .venv-ocr/bin/activate
+python src/finalize_corpus.py
+```
+
+Lệnh lấy v1 từ commit `9b3b3d1`, cải tiến Vi Chánh, xử lý Long Thư, gộp
+cặp trùng và cập nhật các bảng đánh giá trong `out/`. Với checkout thiếu
+lịch sử, dùng `--baseline` trỏ tới corpus v1 đủ bốn sách. Giữ các lớp v1 ở
+`out/layers/`. Tesseract cần thêm `chi_tra_vert`. Chạy
+`python3 scripts/setup_tesseract.py` để cài cục bộ. Cấu hình CMap Adobe-Japan1
+từ Poppler và thiết bị GOT cho mẫu khắc gỗ ở `config.yaml`.
+
+- **Vi Chánh.** Thêm 150 ranh giới câu bằng một mô hình có sẵn, kiểm tra
+  nguyên vẹn 10.289 chữ Hán. Gale–Church ưu tiên cụm 2–3 âm Hán Việt xuất
+  hiện trong câu dịch. Bốn đoạn giữ bản v1 vì phương án mới để sót một vế.
+  Chữ Hán ở cấp câu tăng **23,69% → 59,64%** (+35,95 điểm phần trăm).
+  [Mô hình chấm câu cổ văn](https://huggingface.co/raynardj/classical-chinese-punctuation-guwen-biaodian)
+- **Long Thư.** Đọc 226 trang Hán–phiên âm và OCR Tesseract 155 trang dịch Việt.
+  Dùng CMap và tọa độ để giải 248 mã CID và gộp glyph trùng ở cùng vị trí.
+  Căn theo quyển, tiêu đề, độ dài và mốc từ vựng. Lưu trang từng PDF trong
+  `extra`. Đoạn khác ấn bản có cờ để rà lại.
+- **Khắc gỗ.** Đọc 14 trang với Tesseract, PaddleOCR và GOT-OCR2. Dùng bản
+  Hán–phiên âm định vị 12 đoạn khớp. Micro CER Hán trên **4.158 chữ** là
+  13,97% / 5,46% / 10,05% và voting 5,75%. Paddle tốt nhất trên mẫu này.
+  [Phiếu khắc gỗ](gold/review/woodblock.tsv)
+- **Đầu ra.** Giữ 7.000 cặp sau khi gộp 96 bản ghi trùng cùng loại dịch
+  và phiên âm. Các vị trí in lặp vẫn nằm trong provenance. Hai dị biệt âm
+  in đã đối chiếu ảnh PDF được ghi ở `source_errors.tsv`.
+
+Mẫu gold đã chia sẵn cho **Nam và Trí**. Mỗi người gán 100 cặp phân tầng theo
+sách, gồm 30 cặp chung để chấm độc lập. Sau khi điền phiếu, chạy
+`python src/finalize_corpus.py --stage report` để gộp gold và đo precision,
+recall, κ. [Cách gán và phân công](gold/review/README.md)
 
 ## Kết quả và tiến độ
 
@@ -292,7 +326,7 @@ corpus chưa đủ phần chính. Không dùng bản tham chiếu OCR để tạ
 
 Có 1.886 cặp không gắn cờ (khoảng 89%); đây không phải precision căn chỉnh.
 Số liệu trên là **baseline demo**, lấy từ `tutorials/han_viet_corpus_demo/out/report.md`.
-Tiến độ và số liệu corpus v1 hiện tại nằm trong [out/report.md](out/report.md).
+Số liệu v1 và v2 nằm trong [out/report.md](out/report.md).
 
 - **Tuần 1:** ghi nhận 24 trang của 4 sách chính; chi tiết ở
   `tutorials/reports/week1_page_review.md` và `report.pdf`.
@@ -310,16 +344,17 @@ Tiến độ và số liệu corpus v1 hiện tại nằm trong [out/report.md](
   Schema, NFC, số âm/chữ và hash nguồn đã kiểm tra; 75 kiểm thử đều qua.
   Còn 626 cặp có `reading_mismatch`, 27 `han_only`, 20 `viet_only` và 99 cờ
   trùng cần xem xét. Tám crop GOT chạm giới hạn token; ba công cụ còn lại không có.
-- **Tuần 4–5:** bộ gold căn chỉnh, precision/recall, cải tiến và phần mở rộng.
-  `gold/gold.jsonl`, `eval/eval.py` và danh sách lỗi nguồn cần hoàn thiện ở các bước này.
+- **Tuần 4–5.** Đã chạy cải tiến, mở rộng Long Thư, đo CER tự động và khử
+  trùng. Phiếu gán gold, cặp có cờ và ranh giới bản khắc gỗ đang chờ hai
+  thành viên đối chiếu PDF.
 
 | Chỉ số cuối kỳ | Hiện tại | Yêu cầu |
 | --- | --- | --- |
 | CER OCR theo Hán/Việt | Voting Hán 8,61%, Việt 0,80% trên 11 trang | Đã thấp hơn từng công cụ trên mẫu hiệu chỉnh |
 | Precision / recall căn chỉnh | Chưa đo trên gold | ≥90% / ≥80% |
 | Độ phủ chữ Hán | Thống kê trên phần trích xuất ở `out/report.md`; chưa kiểm tay toàn PDF | ≥85% phần được giao |
-| Tỉ lệ Hán cấp câu của v1 | Kinh Thi 97,22%; Vi Chánh 23,69%; Đạo Đức Kinh 100%; Tăng Quảng 100% | Thơ ≥95%; Vi Chánh tăng ≥30 điểm phần trăm so với baseline |
-| Gold / độ đồng thuận | Chưa gán | ≥100 cặp/người; 30 cặp chung, Cohen's κ ≥0,8 |
+| Tỉ lệ Hán cấp câu của v2, trước khử trùng | Kinh Thi 97,22%; Vi Chánh 59,64%; Đạo Đức Kinh 100%; Tăng Quảng 100% | Thơ ≥95%; Vi Chánh tăng ≥30 điểm phần trăm so với baseline |
+| Gold / độ đồng thuận | Đã chia mẫu cho hai người, chờ gán tay | ≥100 cặp/người; 30 cặp chung, Cohen's κ ≥0,8 |
 
 Điều kiện cấp câu theo chữ Hán: sách thơ ≥95%; Vi Chánh tăng ít nhất
 30 điểm phần trăm so với baseline. Không dùng tỉ lệ số cặp trong bảng trên
@@ -329,7 +364,8 @@ Tiến độ và số liệu corpus v1 hiện tại nằm trong [out/report.md](
 
 - `out/corpus.jsonl`: corpus theo schema chung; trường bổ sung đặt trong `extra`.
 - `gold/gold.jsonl`: cặp gán tay cùng schema, thêm `annotator`.
-- `eval/eval.py`: đánh giá precision/recall khi triển khai.
+- `eval/eval.py`: chấm precision/recall cấp câu trên gold, so cùng mẫu cho hai bản và tính κ.
+- `out/evaluation/`: số liệu trước/sau, thống kê gold và micro CER Long Thư.
 - `out/source_errors.tsv`: lỗi trong sách nguồn; sửa tay lưu riêng vào `patches/*.tsv`.
 - `report.pdf`: báo cáo các tuần, phân biệt phần đã hoàn thành và đang xử lý.
 

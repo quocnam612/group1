@@ -119,6 +119,7 @@ def run_logged(command, cache):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT/"config.yaml")
+    parser.add_argument("--out-dir", type=Path, help="Write a separate corpus v1 snapshot")
     parser.add_argument("--stage", choices=("all", "text", "prepare", "ocr", "assemble", "status"), default="all")
     parser.add_argument("--engine", choices=("paddleocr", "got-ocr2", "qwen2.5-vl", "tesseract"))
     parser.add_argument("--pages", type=page_numbers, help="Restrict scan pages for a layout/OCR smoke check")
@@ -130,7 +131,7 @@ def main():
             raise ValueError("--engine requires --stage ocr")
         config, books = load(args.config)
         cache = ROOT/config.get("corpus", {}).get("cache_dir", ".cache/corpus-v1")
-        out = ROOT/config.get("out_dir", "out")
+        out = (ROOT/args.out_dir if args.out_dir else ROOT/config.get("out_dir", "out"))
         if args.dry_run or args.stage == "status":
             print(json.dumps(status(config, books, cache), ensure_ascii=False, indent=2))
             if args.dry_run:
@@ -140,7 +141,11 @@ def main():
         driver_lock = None
         snapshot = cache/"config.snapshot.yaml"
         if snapshot.exists() and checksum(snapshot) != checksum(args.config):
-            raise ValueError("Configuration differs from this corpus run; use a fresh cache directory")
+            snapshot_config = yaml.safe_load(snapshot.read_text(encoding="utf-8"))
+            snapshot_config.pop("final", None)
+            legacy_config = {k: v for k, v in config.items() if k not in ("final", "_config_path")}
+            if snapshot_config != legacy_config:
+                raise ValueError("Configuration differs from this corpus run; use a fresh cache directory")
         if args.stage == "all":
             import fcntl
             driver_lock = (cache/"pipeline.lock").open("a")
@@ -166,6 +171,8 @@ def main():
                 save_json(cache/"job.json", {"pid": os.getpid(), "stage": stage, "engine": engine,
                                             "updated_at": datetime.now(timezone.utc).isoformat()})
                 command = [sys.executable, str(Path(__file__).resolve()), "--config", str(snapshot), "--stage", stage]
+                if args.out_dir:
+                    command += ["--out-dir", str(out)]
                 if engine:
                     command += ["--engine", engine]
                 if args.pages and stage != "text":

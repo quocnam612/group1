@@ -13,7 +13,8 @@ from .normalize import han_len, norm_viet, normalization_flags, vi_len
 from .segments import join_lines
 
 SLUGS = {"Kinh Thi (Quyển I)": "kinh-thi", "Vi Chánh": "vi-chanh",
-         "Đạo Đức Kinh": "dao-duc-kinh", "Tăng Quảng Hiền Văn": "tang-quang-hien-van"}
+         "Đạo Đức Kinh": "dao-duc-kinh", "Tăng Quảng Hiền Văn": "tang-quang-hien-van",
+         "Long Thư Tịnh Độ Văn": "long-thu"}
 
 
 def atomic_jsonl(path, rows):
@@ -31,7 +32,7 @@ def sentences(text, han=False):
     return max(1, len([s for s in re.split(stops, text) if s.strip(' ”“\"\'」』')]))
 
 
-def align_segments(segments, book, group, method):
+def align_segments(segments, book, group, method, use_reading_anchors=False):
     parameters = {kind: estimate_parameters([("".join(u.text for u in s.han), join_lines(s.viet))
                                              for s in segments if s.viet_type == kind])
                   for kind in {s.viet_type for s in segments}}
@@ -51,8 +52,13 @@ def align_segments(segments, book, group, method):
             anchors = [(i, destinations[number]) for i, number in enumerate(hi) if number in destinations]
             missing_han = [i for i, number in enumerate(hi) if number not in destinations]
             missing_viet = [i for i, number in enumerate(vi) if number not in hi]
+        lexical_bonus = None
+        if use_reading_anchors:
+            from .anchors import reading_bonus
+            lexical_bonus = reading_bonus(segment.han, vu)
         links = gale_church(hu, vu, ratio, variance, anchors=anchors,
-                           unmatched_han=missing_han, unmatched_viet=missing_viet)
+                           unmatched_han=missing_han, unmatched_viet=missing_viet,
+                           lexical_bonus=lexical_bonus)
         # Without Han sentence boundaries, keep one honest paragraph instead of
         # labelling a long source block plus orphan Vietnamese sentences as 1:1.
         if (not segment.verse and len(hu) == 1 and len(vu) > 2
@@ -84,26 +90,42 @@ def align_segments(segments, book, group, method):
                 small = False
                 flags.add("sentence_boundary_uncertain")
             level = "sentence" if small and han and viet else "paragraph"
-            pages = sorted({p for u in selected for p in u.pages}) or segment.pages
+            han_pages = sorted({p for u in selected for p in u.pages})
             translation_pages = ({p for ps in segment.viet_pages[link.viet_start:link.viet_end] for p in ps}
                                  if segment.viet_pages else set(segment.pages))
-            pages = sorted(set(pages)|translation_pages)
+            separate_sources = "viet_file" in book
+            pages = ((han_pages or segment.pages) if separate_sources
+                     else sorted(set(han_pages or segment.pages) | translation_pages))
+            file = book["file"]
+            source_layer = "ocr" if book["type"] == "scan" else "text"
+            page_offset = book.get("page_offset", 0)
+            if separate_sources and not han:
+                # A Vietnamese-only row belongs to its real source PDF.
+                file = book["viet_file"]
+                source_layer = "ocr"
+                pages = sorted(translation_pages)
+                page_offset = book.get("viet_page_offset", 0)
+            extra = dict(segment.metadata, segment=segment.id, pdf_pages=pages,
+                         han_units=[link.han_start, link.han_end], viet_units=[link.viet_start, link.viet_end],
+                         verse_units=segment.verse)
+            if separate_sources:
+                # The shared schema addresses the Han source. The separate
+                # translation has its own PDF numbering and file provenance.
+                extra.update(han_pdf_pages=han_pages, han_file=book["file"], viet_file=book["viet_file"],
+                             viet_pdf_pages=sorted(translation_pages))
             identity = f"{book['file']}:{segment.id}:{link.han_start}:{link.han_end}:{link.viet_start}:{link.viet_end}:{segment.viet_type}"
             id_ = f"g{group}-{SLUGS[book['book']]}-{hashlib.sha256(identity.encode()).hexdigest()[:12]}"
             phien_am = " ".join(readings).lower()
-            row = {"id": id_, "group": group, "book": book["book"], "file": book["file"],
-                   "pages": [p+book.get("page_offset", 0) for p in pages], "level": level,
+            row = {"id": id_, "group": group, "book": book["book"], "file": file,
+                   "pages": [p+page_offset for p in pages], "level": level,
                    "align": f"{a}-{b}", "han": han, "phien_am": phien_am,
                    "phien_am_goc": original if original != phien_am else None,
                    "viet": norm_viet(viet), "viet_type": segment.viet_type,
-                   "source_layer": "ocr" if book["type"] == "scan" else "text",
+                   "source_layer": source_layer,
                    "method": method+("+verse_indices" if anchors else ""),
                    "score": round(max(0., min(1., math.exp(-max(0., link.cost)/max(a+b, 1)))), 4),
                    "flags": sorted(flags),
-                   "extra": {"segment": segment.id, "pdf_pages": pages,
-                             "han_units": [link.han_start, link.han_end],
-                             "viet_units": [link.viet_start, link.viet_end],
-                             "verse_units": segment.verse}}
+                   "extra": extra}
             rows.append(row)
     return rows, {kind: {"ratio": values[0], "variance": values[1]} for kind, values in parameters.items()}
 

@@ -1,0 +1,154 @@
+{
+  "sampling": "shared source-window tasks with explicitly reviewed candidate IDs",
+  "human_review_complete": false,
+  "agreement": {
+    "per_annotator": {
+      "24120098": 0,
+      "23120378": 0
+    },
+    "shared_reviews": 0,
+    "cohen_kappa": null,
+    "shared_disputes_pending": [],
+    "gold_pairs": 0
+  },
+  "alignment": {
+    "main_v1": {
+      "correct_predictions": 0,
+      "reviewed_predictions": 0,
+      "gold_found": 0,
+      "gold_pairs": 0,
+      "precision": null,
+      "recall": null
+    },
+    "main_v2": {
+      "correct_predictions": 0,
+      "reviewed_predictions": 0,
+      "gold_found": 0,
+      "gold_pairs": 0,
+      "precision": null,
+      "recall": null
+    },
+    "extension_v2": {
+      "correct_predictions": 0,
+      "reviewed_predictions": 0,
+      "gold_found": 0,
+      "gold_pairs": 0,
+      "precision": null,
+      "recall": null
+    }
+  },
+  "before_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
+  "after_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
+  "before_books": {
+    "Kinh Thi (Quyển I)": {
+      "pairs": 2505,
+      "sentence": 2438,
+      "reading_mismatch": 619,
+      "han_only": 27,
+      "viet_only": 20,
+      "length_ratio": 52,
+      "missing_reading_pairs": 293,
+      "han": 5067,
+      "han_in_sentence": 4926,
+      "han_paired": 4958
+    },
+    "Vi Chánh": {
+      "pairs": 190,
+      "sentence": 84,
+      "reading_mismatch": 2,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 2,
+      "han": 10289,
+      "han_in_sentence": 2437,
+      "han_paired": 10289
+    },
+    "Đạo Đức Kinh": {
+      "pairs": 1090,
+      "sentence": 1090,
+      "reading_mismatch": 5,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 5,
+      "han": 5272,
+      "han_in_sentence": 5272,
+      "han_paired": 5272
+    },
+    "Tăng Quảng Hiền Văn": {
+      "pairs": 709,
+      "sentence": 709,
+      "reading_mismatch": 0,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 0,
+      "han": 3825,
+      "han_in_sentence": 3825,
+      "han_paired": 3825
+    }
+  },
+  "after_books": {
+    "Kinh Thi (Quyển I)": {
+      "pairs": 2418,
+      "sentence": 2351,
+      "reading_mismatch": 608,
+      "han_only": 27,
+      "viet_only": 20,
+      "length_ratio": 51,
+      "missing_reading_pairs": 275,
+      "han": 4796,
+      "han_in_sentence": 4655,
+      "han_paired": 4687
+    },
+    "Vi Chánh": {
+      "pairs": 324,
+      "sentence": 248,
+      "reading_mismatch": 9,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 2,
+      "missing_reading_pairs": 3,
+      "han": 10289,
+      "han_in_sentence": 6136,
+      "han_paired": 10289
+    },
+    "Đạo Đức Kinh": {
+      "pairs": 1081,
+      "sentence": 1081,
+      "reading_mismatch": 5,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 5,
+      "han": 5236,
+      "han_in_sentence": 5236,
+      "han_paired": 5236
+    },
+    "Tăng Quảng Hiền Văn": {
+      "pairs": 709,
+      "sentence": 709,
+      "reading_mismatch": 0,
+      "han_only": 0,
+      "viet_only": 0,
+      "length_ratio": 0,
+      "missing_reading_pairs": 0,
+      "han": 3825,
+      "han_in_sentence": 3825,
+      "han_paired": 3825
+    },
+    "Long Thư Tịnh Độ Văn": {
+      "pairs": 2468,
+      "sentence": 624,
+      "reading_mismatch": 74,
+      "han_only": 451,
+      "viet_only": 199,
+      "length_ratio": 262,
+      "missing_reading_pairs": 56,
+      "han": 40250,
+      "han_in_sentence": 5660,
+      "han_paired": 36153
+    }
+  }
+}

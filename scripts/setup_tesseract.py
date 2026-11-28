@@ -17,6 +17,7 @@ MODELS_SHA256 = {
     "vie": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45",
     "chi_tra": "1aa60488574cafa69486d919284f079ca9b68fcc7f6ad8dc1ff1b318dfd97028",
 }
+VERTICAL_SHA256 = "bbe518f94b9e3852109113507357bfe7e257834d88d2d1ead44178046bcd2181"
 
 
 def checksum(path):
@@ -51,6 +52,9 @@ def main():
         download(url, target, MODELS_SHA256[language])
         models[language] = {"revision": REVISION, "sha256": checksum(target)}
         print("Downloaded model:", language, flush=True)
+    vertical = PREFIX / "tessdata/chi_tra_vert.traineddata"
+    download(f"https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/{REVISION}/{vertical.name}",
+             vertical, VERTICAL_SHA256)
     env = os.environ.copy()
     env["LD_LIBRARY_PATH"] = str(PREFIX / "usr/lib")+os.pathsep+env.get("LD_LIBRARY_PATH", "")
     version = subprocess.run([str(PREFIX / "usr/bin/tesseract"), "--version"], env=env,

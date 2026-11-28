@@ -88,4 +88,25 @@ corpus:
     dao-duc-kinh: 6
     tang-quang-hien-van: 3
 
+final:
+  cache_dir: .cache/corpus-final
+  baseline_revision: 9b3b3d1
+  review_dir: gold/review
+  punctuation:
+    model: raynardj/classical-chinese-punctuation-guwen-biaodian
+    revision: df9601e08f001f8a18fd6bcd80f87d00b2f53d94
+    confidence: 0.75
+    min_han: 28
+    device: cpu
+  long_thu:
+    cmap: /usr/share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-UCS2
+    han_volume_starts: [14, 33, 46, 63, 88, 120, 158, 167, 179, 201, 213]
+    han_excluded_pages: [1, 13, 225, 226]
+    viet_volume_starts: [16, 39, 47, 58, 69, 89, 113, 119, 124, 141, 148]
+    viet_first_preface: 6
+    viet_dpi: 240
+    wood_pages: [15, 19, 23, 31, 35, 48, 62, 75, 91, 106, 115, 122, 126, 135]
+    wood_dpi: 300
+    wood_got_device: cuda:0
+
 out_dir: out/

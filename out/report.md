@@ -1,41 +1,60 @@
-# Corpus v1 — Tuần 3
+# Corpus Hán–Việt — Tuần 4 và 5
 
-Trạng thái: **đủ phần chính**.
+Corpus hiện có **7,000 cặp** từ phần chính và Long Thư Tịnh Độ Văn.
+Gộp **96 cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrences`.
 
-Tổng 4,494 cặp; 4,321 cặp cấp câu.
+## Trước và sau cải tiến Tuần 4
 
-| Sách | Trang đã xử lý/tổng | Cặp | Chữ Hán nguồn | Chữ Hán được giữ | Độ phủ | Hán cấp câu | Trạng thái |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Kinh Thi (Quyển I) | 346/346 | 2505 | 5067 | 5067 | 100.00% | 97.22% | Đủ trang |
-| Vi Chánh | 330/330 | 190 | 10289 | 10289 | 100.00% | 23.69% | Đủ trang |
-| Đạo Đức Kinh | 231/231 | 1090 | 5272 | 5272 | 100.00% | 100.00% | Đủ trang |
-| Tăng Quảng Hiền Văn | 122/122 | 709 | 3825 | 3825 | 100.00% | 100.00% | Đủ trang |
+| Sách | Cặp v1 → v2 | Cặp cấp câu v1 → v2 | Chữ Hán cấp câu v1 → v2 |
+| --- | ---: | ---: | ---: |
+| Kinh Thi (Quyển I) | 2505 → 2505 | 97.33% → 97.33% | 97.22% → 97.22% |
+| Vi Chánh | 190 → 324 | 44.21% → 76.54% | 23.69% → 59.64% |
+| Đạo Đức Kinh | 1090 → 1090 | 100.00% → 100.00% | 100.00% → 100.00% |
+| Tăng Quảng Hiền Văn | 709 → 709 | 100.00% → 100.00% | 100.00% → 100.00% |
 
-Độ phủ tính trên nguyên văn đã trích xuất, sau khi loại bìa/mục lục được ghi nhận; chưa phải kiểm tay toàn bộ PDF.
-Một đoạn Hán có cả dịch sát và dịch thơ chỉ được đếm một lần khi tính độ phủ. Không dùng số cặp làm tỉ lệ chữ Hán cấp câu.
+Vi Chánh dùng mô hình chấm câu cổ văn có sẵn (ngưỡng 0.75), Gale–Church và mốc từ vựng lấy từ cụm âm Hán Việt xuất hiện trong bản dịch. Thêm 150 ranh giới; chuỗi chữ Hán trước/sau đã kiểm khớp nguyên vẹn.
+So sánh trên cùng phạm vi bốn sách trước bước khử trùng.
 
-## Cần kiểm tra
+## Chấm gold
 
-| Cờ | Số cặp |
-| --- | ---: |
-| ocr_disagreement | 2505 |
-| reading_mismatch | 626 |
-| low_ocr_confidence | 453 |
-| unpaired_viet | 350 |
-| han_bounds_from_parallel_viet_needs_review | 297 |
-| fragmented_han_detection | 194 |
-| unassigned_layout | 132 |
-| duplicate | 99 |
-| unpaired_han | 66 |
-| length_ratio | 52 |
-| han_only | 27 |
-| viet_only | 20 |
-| mixed_script_keep_intact | 9 |
-| ocr_truncated | 8 |
+| Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |
+| --- | ---: | ---: | ---: | ---: |
+| Phần chính, v1 | chưa đo | chưa đo | 0 | 0 |
+| Phần chính, v2 | chưa đo | chưa đo | 0 | 0 |
+| Long Thư, v2 | chưa đo | chưa đo | 0 | 0 |
 
-`score` là exp(-chi phí Gale–Church/số đơn vị), chỉ là điểm theo độ dài, không phải precision hoặc xác suất đã hiệu chuẩn.
-Âm không lấy được được ghi `〓` và gắn `reading_mismatch`; không điền âm đoán. Bản âm nguồn ở `phien_am_goc`.
-Không tự gán nghi vấn OCR thành lỗi sách gốc trong `source_errors.tsv`.
-Bộ gold căn chỉnh, precision/recall và cải tiến thuộc Tuần 4; bộ gold OCR Tuần 2 được giữ nguyên.
+Nam 0/100, Trí 0/100. Đã gán độc lập 0/30 mẫu chung; Cohen’s κ chưa tính được.
+Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.
+Ngưỡng cuối kỳ là precision ≥90%, recall ≥80% và κ ≥0,8.
 
-Cấu hình chạy: `.cache/corpus-v1/run.json`.
+## Phần mở rộng Tuần 5
+
+Đã xử lý 226 trang Hán–phiên âm và OCR 155 trang dịch Việt. Ghép theo quyển và mốc tiêu đề, rồi dùng Gale–Church với mốc từ vựng. Hai PDF có hệ phân trang riêng, lưu trong `extra.han_pdf_pages` và `extra.viet_pdf_pages`.
+
+| Sách | Cặp giữ lại | Hán giữ / Hán trích xuất | Hán có dịch / Hán trích xuất |
+| --- | ---: | ---: | ---: |
+| Kinh Thi (Quyển I) | 2418 | 5067/5067 | 97.85% |
+| Vi Chánh | 324 | 10289/10289 | 100.00% |
+| Đạo Đức Kinh | 1081 | 5272/5272 | 100.00% |
+| Tăng Quảng Hiền Văn | 709 | 3825/3825 | 100.00% |
+| Long Thư Tịnh Độ Văn | 2468 | 40250/40250 | 89.82% |
+
+Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng. Độ phủ trên bản in cần đối chiếu thêm để phát hiện vùng bị bỏ sót lúc trích xuất.
+
+## CER chữ Hán bản khắc gỗ Long Thư
+
+Đọc 14 trang mẫu, tự tìm được đoạn tương ứng cho 12 trang với tổng 4,158 chữ Hán tham chiếu. Bảng tính micro CER từ tổng phép chèn, xóa, thay trên cùng các đoạn đối chiếu.
+
+| Công cụ | Lỗi / ký tự tham chiếu | Micro CER |
+| --- | ---: | ---: |
+| tesseract | 581/4158 | 13.97% |
+| paddleocr | 227/4158 | 5.46% |
+| got-ocr2 | 418/4158 | 10.05% |
+| voting | 239/4158 | 5.75% |
+
+Kết quả trên các đoạn khớp tự động. Phiếu `gold/review/woodblock.tsv` ghi vị trí để hai bạn kiểm tra đầu/cuối đoạn và sai khác giữa hai bản in.
+Đã đối chiếu đầu/cuối 0/14 trang. Có 0/12 đoạn khớp tự động đã được xác nhận.
+
+## Cặp cần xem lại
+
+Có 1678 dòng trong `gold/review/flagged.tsv` đã chia người xử lý. Các dòng có ký hiệu 〓 được xếp lên trước. Dịch thêm, thiếu đoạn giữa hai ấn bản và bản in sai cần đối chiếu với PDF; chỉ lỗi bản gốc đã xác nhận mới ghi ở `source_errors.tsv`.

@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import re
 
-from .normalize import han_body, han_len, norm_han, norm_reading, norm_viet, vi_len
+from .normalize import han_body, han_len, is_han, norm_han, norm_reading, norm_viet, vi_len
 
 NUMBER = re.compile(r"^\s*(\d+)\s*[.)、,:]\s*")
 HAN_SPLIT = re.compile(r"(?<=[。！？；])")
@@ -32,6 +32,7 @@ class Segment:
     flags: list = field(default_factory=list)
     viet_pages: list = field(default_factory=list)
     viet_indices: list = field(default_factory=list)
+    metadata: dict = field(default_factory=dict)
 
 
 def is_heading(text):
@@ -61,7 +62,7 @@ def column_unit(column, page):
     return Unit(han, tokens, original, [page], flags)
 
 
-def split_han_units(units, verse):
+def split_han_units(units, verse, breaks=None):
     if verse:
         return units
     text = "".join(u.text for u in units)
@@ -71,7 +72,13 @@ def split_han_units(units, verse):
     source_flags = [u.flags for u in units for _ in u.text]
     original_tokens = original.split()
     out, index, character_index = [], 0, 0
-    for part in HAN_SPLIT.split(text):
+    if breaks is None:
+        parts = HAN_SPLIT.split(text)
+    else:
+        positions = [i for i, char in enumerate(text) if is_han(char)]
+        offsets = [0] + [positions[n] for n in breaks if 0 < n < len(positions)] + [len(text)]
+        parts = [text[a:b] for a, b in zip(offsets, offsets[1:])]
+    for part in parts:
         count = han_len(part)
         if count:
             pages = sorted({p for ps in source_pages[character_index:character_index+len(part)] for p in ps})

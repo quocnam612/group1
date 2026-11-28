@@ -1,0 +1,1454 @@
+{
+  "identity_version": 1,
+  "identities": {
+    "v1": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
+    "v2": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652"
+  },
+  "seed": 42,
+  "tasks": {
+    "24120098": [
+      {
+        "sample": "g-g1-kinh-thi-07213fdf05e5",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-07213fdf05e5",
+        "v1": "g1-kinh-thi-07213fdf05e5"
+      },
+      {
+        "sample": "g-g1-kinh-thi-c0a82452cb7c",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-c0a82452cb7c",
+        "v1": "g1-kinh-thi-c0a82452cb7c"
+      },
+      {
+        "sample": "g-g1-kinh-thi-4abb67890b5c",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-4abb67890b5c",
+        "v1": "g1-kinh-thi-4abb67890b5c"
+      },
+      {
+        "sample": "g-g1-kinh-thi-eb1b990f709b",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-eb1b990f709b",
+        "v1": "g1-kinh-thi-eb1b990f709b"
+      },
+      {
+        "sample": "g-g1-kinh-thi-094b9e1b07aa",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-094b9e1b07aa",
+        "v1": "g1-kinh-thi-094b9e1b07aa"
+      },
+      {
+        "sample": "g-g1-kinh-thi-d9f1c0ace315",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-d9f1c0ace315",
+        "v1": "g1-kinh-thi-d9f1c0ace315"
+      },
+      {
+        "sample": "g-g1-kinh-thi-448198743c41",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-448198743c41",
+        "v1": "g1-kinh-thi-448198743c41"
+      },
+      {
+        "sample": "g-g1-kinh-thi-3c3519e7cb18",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-3c3519e7cb18",
+        "v1": "g1-kinh-thi-3c3519e7cb18"
+      },
+      {
+        "sample": "g-g1-kinh-thi-26b3a43d261f",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-26b3a43d261f",
+        "v1": "g1-kinh-thi-26b3a43d261f"
+      },
+      {
+        "sample": "g-g1-kinh-thi-bd9cbb2c5809",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-bd9cbb2c5809",
+        "v1": "g1-kinh-thi-bd9cbb2c5809"
+      },
+      {
+        "sample": "g-g1-kinh-thi-9d5f70de0914",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-9d5f70de0914",
+        "v1": "g1-kinh-thi-9d5f70de0914"
+      },
+      {
+        "sample": "g-g1-kinh-thi-20b8f42b0333",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-20b8f42b0333",
+        "v1": "g1-kinh-thi-20b8f42b0333"
+      },
+      {
+        "sample": "g-g1-kinh-thi-1d50346bb80f",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-1d50346bb80f",
+        "v1": "g1-kinh-thi-1d50346bb80f"
+      },
+      {
+        "sample": "g-g1-kinh-thi-afb0c855435b",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-afb0c855435b",
+        "v1": "g1-kinh-thi-afb0c855435b"
+      },
+      {
+        "sample": "g-g1-kinh-thi-c092c7cccca3",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-c092c7cccca3",
+        "v1": "g1-kinh-thi-c092c7cccca3"
+      },
+      {
+        "sample": "g-g1-kinh-thi-e755ecc2253c",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-e755ecc2253c",
+        "v1": "g1-kinh-thi-e755ecc2253c"
+      },
+      {
+        "sample": "g-g1-kinh-thi-8d066628fb38",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-8d066628fb38",
+        "v1": "g1-kinh-thi-8d066628fb38"
+      },
+      {
+        "sample": "g-g1-kinh-thi-1948fc0b5d47",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-1948fc0b5d47",
+        "v1": "g1-kinh-thi-1948fc0b5d47"
+      },
+      {
+        "sample": "g-g1-kinh-thi-96ad804e93eb",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-96ad804e93eb",
+        "v1": "g1-kinh-thi-96ad804e93eb"
+      },
+      {
+        "sample": "g-g1-kinh-thi-6ed3239ac327",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-6ed3239ac327",
+        "v1": "g1-kinh-thi-6ed3239ac327"
+      },
+      {
+        "sample": "g-g1-kinh-thi-09246ba7ca08",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-09246ba7ca08",
+        "v1": "g1-kinh-thi-09246ba7ca08"
+      },
+      {
+        "sample": "g-g1-kinh-thi-08c94bbe1100",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-08c94bbe1100",
+        "v1": "g1-kinh-thi-08c94bbe1100"
+      },
+      {
+        "sample": "g-g1-kinh-thi-1a4506f44f2d",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-1a4506f44f2d",
+        "v1": "g1-kinh-thi-1a4506f44f2d"
+      },
+      {
+        "sample": "g-g1-kinh-thi-3b01a6e96d3a",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-3b01a6e96d3a",
+        "v1": "g1-kinh-thi-3b01a6e96d3a"
+      },
+      {
+        "sample": "g-g1-vi-chanh-14094f496614",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-14094f496614",
+        "v1": "g1-vi-chanh-19d1fd59c171"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6d136cc158a7",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-6d136cc158a7",
+        "v1": "g1-vi-chanh-6d136cc158a7"
+      },
+      {
+        "sample": "g-g1-vi-chanh-fd6ec0dc8ba4",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-fd6ec0dc8ba4",
+        "v1": "g1-vi-chanh-fd6ec0dc8ba4"
+      },
+      {
+        "sample": "g-g1-vi-chanh-1ffbda689318",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-1ffbda689318",
+        "v1": "g1-vi-chanh-730ed92f7f12"
+      },
+      {
+        "sample": "g-g1-vi-chanh-0fd303caf3d3",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-0fd303caf3d3",
+        "v1": "g1-vi-chanh-0fd303caf3d3"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6f608655169a",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-6f608655169a",
+        "v1": "g1-vi-chanh-31fe84c41234"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6ccad203fa95",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-6ccad203fa95",
+        "v1": "g1-vi-chanh-f5185caebb21"
+      },
+      {
+        "sample": "g-g1-vi-chanh-a06c6f818b9f",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-a06c6f818b9f",
+        "v1": "g1-vi-chanh-149a7aa1ea5f"
+      },
+      {
+        "sample": "g-g1-vi-chanh-4f3e85b646f4",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-4f3e85b646f4",
+        "v1": "g1-vi-chanh-4f3e85b646f4"
+      },
+      {
+        "sample": "g-g1-vi-chanh-f3603e49ca41",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-f3603e49ca41",
+        "v1": "g1-vi-chanh-f3603e49ca41"
+      },
+      {
+        "sample": "g-g1-vi-chanh-204458d13756",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-204458d13756",
+        "v1": "g1-vi-chanh-7c7ace86372c"
+      },
+      {
+        "sample": "g-g1-vi-chanh-b7b00cde4b17",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-b7b00cde4b17",
+        "v1": "g1-vi-chanh-a33c3b209d3d"
+      },
+      {
+        "sample": "g-g1-vi-chanh-0ae6274eb16d",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-0ae6274eb16d",
+        "v1": "g1-vi-chanh-0ae6274eb16d"
+      },
+      {
+        "sample": "g-g1-vi-chanh-cb890135fd2d",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-cb890135fd2d",
+        "v1": "g1-vi-chanh-bee6fc394a86"
+      },
+      {
+        "sample": "g-g1-vi-chanh-86f3a982ca22",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-86f3a982ca22",
+        "v1": "g1-vi-chanh-86f3a982ca22"
+      },
+      {
+        "sample": "g-g1-vi-chanh-92d6b55f41b8",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-92d6b55f41b8",
+        "v1": "g1-vi-chanh-92d6b55f41b8"
+      },
+      {
+        "sample": "g-g1-vi-chanh-210a8433b421",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-210a8433b421",
+        "v1": "g1-vi-chanh-710ecab23e61"
+      },
+      {
+        "sample": "g-g1-vi-chanh-76a048704a05",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-76a048704a05",
+        "v1": "g1-vi-chanh-62527f136c4a"
+      },
+      {
+        "sample": "g-g1-vi-chanh-0d4814a7bc2a",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-0d4814a7bc2a",
+        "v1": "g1-vi-chanh-0d4814a7bc2a"
+      },
+      {
+        "sample": "g-g1-vi-chanh-95590bc4fa3e",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-95590bc4fa3e",
+        "v1": "g1-vi-chanh-95590bc4fa3e"
+      },
+      {
+        "sample": "g-g1-vi-chanh-560f43e14e4a",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-560f43e14e4a",
+        "v1": "g1-vi-chanh-560f43e14e4a"
+      },
+      {
+        "sample": "g-g1-vi-chanh-fb13a1195836",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-fb13a1195836",
+        "v1": "g1-vi-chanh-fb13a1195836"
+      },
+      {
+        "sample": "g-g1-vi-chanh-b320bbb87fdd",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-b320bbb87fdd",
+        "v1": "g1-vi-chanh-756bf3112e30"
+      },
+      {
+        "sample": "g-g1-vi-chanh-a79da17b967e",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-a79da17b967e",
+        "v1": "g1-vi-chanh-da90e9a07929"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7f7efd9cc5c1",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-7f7efd9cc5c1",
+        "v1": "g1-dao-duc-kinh-7f7efd9cc5c1"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-57391590ec8e",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-57391590ec8e",
+        "v1": "g1-dao-duc-kinh-57391590ec8e"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-e6d5c0972374",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-e6d5c0972374",
+        "v1": "g1-dao-duc-kinh-e6d5c0972374"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-84a7fca2571e",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-84a7fca2571e",
+        "v1": "g1-dao-duc-kinh-84a7fca2571e"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-459c119b3988",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-459c119b3988",
+        "v1": "g1-dao-duc-kinh-459c119b3988"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7e5d34d9c68b",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-7e5d34d9c68b",
+        "v1": "g1-dao-duc-kinh-7e5d34d9c68b"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-bfb5fa559c5e",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-bfb5fa559c5e",
+        "v1": "g1-dao-duc-kinh-bfb5fa559c5e"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-946a9c777e0f",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-946a9c777e0f",
+        "v1": "g1-dao-duc-kinh-946a9c777e0f"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-76ab04f9dee1",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-76ab04f9dee1",
+        "v1": "g1-dao-duc-kinh-76ab04f9dee1"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-aaa29c82b600",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-aaa29c82b600",
+        "v1": "g1-dao-duc-kinh-aaa29c82b600"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-1a8e15b324b6",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-1a8e15b324b6",
+        "v1": "g1-dao-duc-kinh-1a8e15b324b6"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7932e4999539",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-7932e4999539",
+        "v1": "g1-dao-duc-kinh-7932e4999539"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-0ef497ebd666",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-0ef497ebd666",
+        "v1": "g1-dao-duc-kinh-0ef497ebd666"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-a77154d7a3a5",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-a77154d7a3a5",
+        "v1": "g1-dao-duc-kinh-a77154d7a3a5"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-cb58a5f82c84",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-cb58a5f82c84",
+        "v1": "g1-dao-duc-kinh-cb58a5f82c84"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-932b005787f2",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-932b005787f2",
+        "v1": "g1-dao-duc-kinh-932b005787f2"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-21e0914fb38d",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-21e0914fb38d",
+        "v1": "g1-dao-duc-kinh-21e0914fb38d"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-6da46bae66a3",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-6da46bae66a3",
+        "v1": "g1-dao-duc-kinh-6da46bae66a3"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-a6dd2bcbc2e7",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-a6dd2bcbc2e7",
+        "v1": "g1-dao-duc-kinh-a6dd2bcbc2e7"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-6debde6c44d7",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-6debde6c44d7",
+        "v1": "g1-dao-duc-kinh-6debde6c44d7"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-f7dc13df6120",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-f7dc13df6120",
+        "v1": "g1-dao-duc-kinh-f7dc13df6120"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-c8aea4ab91fe",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-c8aea4ab91fe",
+        "v1": "g1-dao-duc-kinh-c8aea4ab91fe"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-e5daf03f19ed",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-e5daf03f19ed",
+        "v1": "g1-dao-duc-kinh-e5daf03f19ed"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-4a4874cb613c",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-4a4874cb613c",
+        "v1": "g1-dao-duc-kinh-4a4874cb613c"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c2811280805d",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-c2811280805d",
+        "v1": "g1-tang-quang-hien-van-c2811280805d"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-5dcf3514373f",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-5dcf3514373f",
+        "v1": "g1-tang-quang-hien-van-5dcf3514373f"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c9cb71fe4862",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-c9cb71fe4862",
+        "v1": "g1-tang-quang-hien-van-c9cb71fe4862"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-2a7379f01106",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-2a7379f01106",
+        "v1": "g1-tang-quang-hien-van-2a7379f01106"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-ece4f5d2fa76",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-ece4f5d2fa76",
+        "v1": "g1-tang-quang-hien-van-ece4f5d2fa76"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-69bd82aa439f",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-69bd82aa439f",
+        "v1": "g1-tang-quang-hien-van-69bd82aa439f"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-06dd532efefb",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-06dd532efefb",
+        "v1": "g1-tang-quang-hien-van-06dd532efefb"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-f9e5a741167a",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-f9e5a741167a",
+        "v1": "g1-tang-quang-hien-van-f9e5a741167a"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-2a82f2504b54",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-2a82f2504b54",
+        "v1": "g1-tang-quang-hien-van-2a82f2504b54"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-f9ec42c0cd52",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-f9ec42c0cd52",
+        "v1": "g1-tang-quang-hien-van-f9ec42c0cd52"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c3f53af42cd1",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-c3f53af42cd1",
+        "v1": "g1-tang-quang-hien-van-c3f53af42cd1"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-6437fe738a1d",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-6437fe738a1d",
+        "v1": "g1-tang-quang-hien-van-6437fe738a1d"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-eb5ecd3b6c24",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-eb5ecd3b6c24",
+        "v1": "g1-tang-quang-hien-van-eb5ecd3b6c24"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-7ed4c2ae0681",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-7ed4c2ae0681",
+        "v1": "g1-tang-quang-hien-van-7ed4c2ae0681"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-292bd79bf94c",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-292bd79bf94c",
+        "v1": "g1-tang-quang-hien-van-292bd79bf94c"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-6d83ad1cfcf6",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-6d83ad1cfcf6",
+        "v1": "g1-tang-quang-hien-van-6d83ad1cfcf6"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-a1860f92e8ee",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-a1860f92e8ee",
+        "v1": "g1-tang-quang-hien-van-a1860f92e8ee"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-3a25e707c02a",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-3a25e707c02a",
+        "v1": "g1-tang-quang-hien-van-3a25e707c02a"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-a81ef220399f",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-a81ef220399f",
+        "v1": "g1-tang-quang-hien-van-a81ef220399f"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-011a23da28f4",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-011a23da28f4",
+        "v1": "g1-tang-quang-hien-van-011a23da28f4"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-61541e3d4438",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-61541e3d4438",
+        "v1": "g1-tang-quang-hien-van-61541e3d4438"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-b9293b74d557",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-b9293b74d557",
+        "v1": "g1-tang-quang-hien-van-b9293b74d557"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-43821c717c4e",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-43821c717c4e",
+        "v1": "g1-tang-quang-hien-van-43821c717c4e"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-ba4866ec8a04",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-ba4866ec8a04",
+        "v1": "g1-tang-quang-hien-van-ba4866ec8a04"
+      },
+      {
+        "sample": "g-g1-long-thu-de187581d3e9",
+        "stratum": "chung",
+        "v2": "g1-long-thu-de187581d3e9",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-1e2fff039256",
+        "stratum": "chung",
+        "v2": "g1-long-thu-1e2fff039256",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-1f11598cd03c",
+        "stratum": "chung",
+        "v2": "g1-long-thu-1f11598cd03c",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-6636448c7c62",
+        "stratum": "chung",
+        "v2": "g1-long-thu-6636448c7c62",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-6f814f5efee5",
+        "stratum": "chung",
+        "v2": "g1-long-thu-6f814f5efee5",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-fe1b558dcb33",
+        "stratum": "chung",
+        "v2": "g1-long-thu-fe1b558dcb33",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-c09ff7aa9aee",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-c09ff7aa9aee",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-1c8bc4973011",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-1c8bc4973011",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-d18229028601",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-d18229028601",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-2ad451168196",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-2ad451168196",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-12f2fe617e1e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-12f2fe617e1e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-50263755246e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-50263755246e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-2b1960380c2e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-2b1960380c2e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-bbd9213efba9",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-bbd9213efba9",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-da65b3feed91",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-da65b3feed91",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-33211f26140e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-33211f26140e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-61b25cdff8d5",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-61b25cdff8d5",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-cf1d5c743ba4",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-cf1d5c743ba4",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-eb3c5621aa00",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-eb3c5621aa00",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-aa32d077a53e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-aa32d077a53e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-4f21f42cab0a",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-4f21f42cab0a",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-d6282f7cdfe9",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-d6282f7cdfe9",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-4487ca98c7f5",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-4487ca98c7f5",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-72cc83caf142",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-72cc83caf142",
+        "v1": null
+      }
+    ],
+    "23120378": [
+      {
+        "sample": "g-g1-kinh-thi-07213fdf05e5",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-07213fdf05e5",
+        "v1": "g1-kinh-thi-07213fdf05e5"
+      },
+      {
+        "sample": "g-g1-kinh-thi-c0a82452cb7c",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-c0a82452cb7c",
+        "v1": "g1-kinh-thi-c0a82452cb7c"
+      },
+      {
+        "sample": "g-g1-kinh-thi-4abb67890b5c",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-4abb67890b5c",
+        "v1": "g1-kinh-thi-4abb67890b5c"
+      },
+      {
+        "sample": "g-g1-kinh-thi-eb1b990f709b",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-eb1b990f709b",
+        "v1": "g1-kinh-thi-eb1b990f709b"
+      },
+      {
+        "sample": "g-g1-kinh-thi-094b9e1b07aa",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-094b9e1b07aa",
+        "v1": "g1-kinh-thi-094b9e1b07aa"
+      },
+      {
+        "sample": "g-g1-kinh-thi-d9f1c0ace315",
+        "stratum": "chung",
+        "v2": "g1-kinh-thi-d9f1c0ace315",
+        "v1": "g1-kinh-thi-d9f1c0ace315"
+      },
+      {
+        "sample": "g-g1-kinh-thi-4f91103b8b00",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-4f91103b8b00",
+        "v1": "g1-kinh-thi-4f91103b8b00"
+      },
+      {
+        "sample": "g-g1-kinh-thi-fd2ac3418a7b",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-fd2ac3418a7b",
+        "v1": "g1-kinh-thi-fd2ac3418a7b"
+      },
+      {
+        "sample": "g-g1-kinh-thi-d4498e423564",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-d4498e423564",
+        "v1": "g1-kinh-thi-d4498e423564"
+      },
+      {
+        "sample": "g-g1-kinh-thi-a84d51098f22",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-a84d51098f22",
+        "v1": "g1-kinh-thi-a84d51098f22"
+      },
+      {
+        "sample": "g-g1-kinh-thi-6f186d4cb22d",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-6f186d4cb22d",
+        "v1": "g1-kinh-thi-6f186d4cb22d"
+      },
+      {
+        "sample": "g-g1-kinh-thi-ef539678b874",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-ef539678b874",
+        "v1": "g1-kinh-thi-ef539678b874"
+      },
+      {
+        "sample": "g-g1-kinh-thi-59c3868b7d47",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-59c3868b7d47",
+        "v1": "g1-kinh-thi-59c3868b7d47"
+      },
+      {
+        "sample": "g-g1-kinh-thi-b1fdb43e89a4",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-b1fdb43e89a4",
+        "v1": "g1-kinh-thi-b1fdb43e89a4"
+      },
+      {
+        "sample": "g-g1-kinh-thi-e5eb1550789f",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-e5eb1550789f",
+        "v1": "g1-kinh-thi-e5eb1550789f"
+      },
+      {
+        "sample": "g-g1-kinh-thi-703973040d4d",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-703973040d4d",
+        "v1": "g1-kinh-thi-703973040d4d"
+      },
+      {
+        "sample": "g-g1-kinh-thi-015ee9f01634",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-015ee9f01634",
+        "v1": "g1-kinh-thi-015ee9f01634"
+      },
+      {
+        "sample": "g-g1-kinh-thi-3fa088e2ad42",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-3fa088e2ad42",
+        "v1": "g1-kinh-thi-3fa088e2ad42"
+      },
+      {
+        "sample": "g-g1-kinh-thi-a91906bdc99f",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-a91906bdc99f",
+        "v1": "g1-kinh-thi-a91906bdc99f"
+      },
+      {
+        "sample": "g-g1-kinh-thi-89f695e76a10",
+        "stratum": "rieng",
+        "v2": "g1-kinh-thi-89f695e76a10",
+        "v1": "g1-kinh-thi-89f695e76a10"
+      },
+      {
+        "sample": "g-g1-kinh-thi-3ede194a7b0c",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-3ede194a7b0c",
+        "v1": "g1-kinh-thi-3ede194a7b0c"
+      },
+      {
+        "sample": "g-g1-kinh-thi-57444f8a0187",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-57444f8a0187",
+        "v1": "g1-kinh-thi-57444f8a0187"
+      },
+      {
+        "sample": "g-g1-kinh-thi-885a104d44b6",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-885a104d44b6",
+        "v1": "g1-kinh-thi-885a104d44b6"
+      },
+      {
+        "sample": "g-g1-kinh-thi-271708bef5e8",
+        "stratum": "du_phong",
+        "v2": "g1-kinh-thi-271708bef5e8",
+        "v1": "g1-kinh-thi-271708bef5e8"
+      },
+      {
+        "sample": "g-g1-vi-chanh-14094f496614",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-14094f496614",
+        "v1": "g1-vi-chanh-19d1fd59c171"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6d136cc158a7",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-6d136cc158a7",
+        "v1": "g1-vi-chanh-6d136cc158a7"
+      },
+      {
+        "sample": "g-g1-vi-chanh-fd6ec0dc8ba4",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-fd6ec0dc8ba4",
+        "v1": "g1-vi-chanh-fd6ec0dc8ba4"
+      },
+      {
+        "sample": "g-g1-vi-chanh-1ffbda689318",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-1ffbda689318",
+        "v1": "g1-vi-chanh-730ed92f7f12"
+      },
+      {
+        "sample": "g-g1-vi-chanh-0fd303caf3d3",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-0fd303caf3d3",
+        "v1": "g1-vi-chanh-0fd303caf3d3"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6f608655169a",
+        "stratum": "chung",
+        "v2": "g1-vi-chanh-6f608655169a",
+        "v1": "g1-vi-chanh-31fe84c41234"
+      },
+      {
+        "sample": "g-g1-vi-chanh-84c3dddabde9",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-84c3dddabde9",
+        "v1": "g1-vi-chanh-84c3dddabde9"
+      },
+      {
+        "sample": "g-g1-vi-chanh-2442873a7ced",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-2442873a7ced",
+        "v1": "g1-vi-chanh-b53acb276f13"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6f96468bba72",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-6f96468bba72",
+        "v1": "g1-vi-chanh-6f96468bba72"
+      },
+      {
+        "sample": "g-g1-vi-chanh-2eed333da29a",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-2eed333da29a",
+        "v1": "g1-vi-chanh-589cb917cfdd"
+      },
+      {
+        "sample": "g-g1-vi-chanh-a0a65728e4a1",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-a0a65728e4a1",
+        "v1": "g1-vi-chanh-b6d409fecff9"
+      },
+      {
+        "sample": "g-g1-vi-chanh-6271c3289aa3",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-6271c3289aa3",
+        "v1": "g1-vi-chanh-6271c3289aa3"
+      },
+      {
+        "sample": "g-g1-vi-chanh-b0b8ed1fab4b",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-b0b8ed1fab4b",
+        "v1": "g1-vi-chanh-c20c6eaebeb8"
+      },
+      {
+        "sample": "g-g1-vi-chanh-83b401aed235",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-83b401aed235",
+        "v1": "g1-vi-chanh-9bb7003e2f21"
+      },
+      {
+        "sample": "g-g1-vi-chanh-d9526c7232bd",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-d9526c7232bd",
+        "v1": "g1-vi-chanh-d9526c7232bd"
+      },
+      {
+        "sample": "g-g1-vi-chanh-aacf352aa18d",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-aacf352aa18d",
+        "v1": "g1-vi-chanh-56f9f6e0f2bb"
+      },
+      {
+        "sample": "g-g1-vi-chanh-4f9c6120169e",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-4f9c6120169e",
+        "v1": "g1-vi-chanh-56a17399a867"
+      },
+      {
+        "sample": "g-g1-vi-chanh-ac5738fde901",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-ac5738fde901",
+        "v1": "g1-vi-chanh-1ecb2f6608e1"
+      },
+      {
+        "sample": "g-g1-vi-chanh-a6ebfbf17e9c",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-a6ebfbf17e9c",
+        "v1": "g1-vi-chanh-a6ebfbf17e9c"
+      },
+      {
+        "sample": "g-g1-vi-chanh-685afabc6306",
+        "stratum": "rieng",
+        "v2": "g1-vi-chanh-685afabc6306",
+        "v1": "g1-vi-chanh-685afabc6306"
+      },
+      {
+        "sample": "g-g1-vi-chanh-7ecec3edfa2e",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-7ecec3edfa2e",
+        "v1": "g1-vi-chanh-dcc51c232166"
+      },
+      {
+        "sample": "g-g1-vi-chanh-205618e74cc7",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-205618e74cc7",
+        "v1": "g1-vi-chanh-34920eab1c99"
+      },
+      {
+        "sample": "g-g1-vi-chanh-50ee20763ff1",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-50ee20763ff1",
+        "v1": "g1-vi-chanh-b14510ba9d84"
+      },
+      {
+        "sample": "g-g1-vi-chanh-fdf71a1d538f",
+        "stratum": "du_phong",
+        "v2": "g1-vi-chanh-fdf71a1d538f",
+        "v1": "g1-vi-chanh-fdf71a1d538f"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7f7efd9cc5c1",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-7f7efd9cc5c1",
+        "v1": "g1-dao-duc-kinh-7f7efd9cc5c1"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-57391590ec8e",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-57391590ec8e",
+        "v1": "g1-dao-duc-kinh-57391590ec8e"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-e6d5c0972374",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-e6d5c0972374",
+        "v1": "g1-dao-duc-kinh-e6d5c0972374"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-84a7fca2571e",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-84a7fca2571e",
+        "v1": "g1-dao-duc-kinh-84a7fca2571e"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-459c119b3988",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-459c119b3988",
+        "v1": "g1-dao-duc-kinh-459c119b3988"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7e5d34d9c68b",
+        "stratum": "chung",
+        "v2": "g1-dao-duc-kinh-7e5d34d9c68b",
+        "v1": "g1-dao-duc-kinh-7e5d34d9c68b"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-846b3f0d1fd0",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-846b3f0d1fd0",
+        "v1": "g1-dao-duc-kinh-846b3f0d1fd0"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-d3c335f8bf6f",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-d3c335f8bf6f",
+        "v1": "g1-dao-duc-kinh-d3c335f8bf6f"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-c38fb990d54f",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-c38fb990d54f",
+        "v1": "g1-dao-duc-kinh-c38fb990d54f"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-b43774baff5f",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-b43774baff5f",
+        "v1": "g1-dao-duc-kinh-b43774baff5f"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-75b6bbc2eb90",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-75b6bbc2eb90",
+        "v1": "g1-dao-duc-kinh-75b6bbc2eb90"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-453d3512c9a6",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-453d3512c9a6",
+        "v1": "g1-dao-duc-kinh-453d3512c9a6"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-f7663465dec6",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-f7663465dec6",
+        "v1": "g1-dao-duc-kinh-f7663465dec6"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-f26860686a65",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-f26860686a65",
+        "v1": "g1-dao-duc-kinh-f26860686a65"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-2b898afc745b",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-2b898afc745b",
+        "v1": "g1-dao-duc-kinh-2b898afc745b"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-158b814588ca",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-158b814588ca",
+        "v1": "g1-dao-duc-kinh-158b814588ca"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-36fa910b63d9",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-36fa910b63d9",
+        "v1": "g1-dao-duc-kinh-36fa910b63d9"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-4df05fc4fa31",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-4df05fc4fa31",
+        "v1": "g1-dao-duc-kinh-4df05fc4fa31"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-52c489cc830a",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-52c489cc830a",
+        "v1": "g1-dao-duc-kinh-52c489cc830a"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-cf9cdd0f5e21",
+        "stratum": "rieng",
+        "v2": "g1-dao-duc-kinh-cf9cdd0f5e21",
+        "v1": "g1-dao-duc-kinh-cf9cdd0f5e21"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-1fc3609952a5",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-1fc3609952a5",
+        "v1": "g1-dao-duc-kinh-1fc3609952a5"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-bdfbad24e344",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-bdfbad24e344",
+        "v1": "g1-dao-duc-kinh-bdfbad24e344"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-bc7830704a09",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-bc7830704a09",
+        "v1": "g1-dao-duc-kinh-bc7830704a09"
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-e8448799210d",
+        "stratum": "du_phong",
+        "v2": "g1-dao-duc-kinh-e8448799210d",
+        "v1": "g1-dao-duc-kinh-e8448799210d"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c2811280805d",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-c2811280805d",
+        "v1": "g1-tang-quang-hien-van-c2811280805d"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-5dcf3514373f",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-5dcf3514373f",
+        "v1": "g1-tang-quang-hien-van-5dcf3514373f"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c9cb71fe4862",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-c9cb71fe4862",
+        "v1": "g1-tang-quang-hien-van-c9cb71fe4862"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-2a7379f01106",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-2a7379f01106",
+        "v1": "g1-tang-quang-hien-van-2a7379f01106"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-ece4f5d2fa76",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-ece4f5d2fa76",
+        "v1": "g1-tang-quang-hien-van-ece4f5d2fa76"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-69bd82aa439f",
+        "stratum": "chung",
+        "v2": "g1-tang-quang-hien-van-69bd82aa439f",
+        "v1": "g1-tang-quang-hien-van-69bd82aa439f"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-f01ce1fdb3bd",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-f01ce1fdb3bd",
+        "v1": "g1-tang-quang-hien-van-f01ce1fdb3bd"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-bd11bc363743",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-bd11bc363743",
+        "v1": "g1-tang-quang-hien-van-bd11bc363743"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-e5341ce8eaef",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-e5341ce8eaef",
+        "v1": "g1-tang-quang-hien-van-e5341ce8eaef"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-474b117919fe",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-474b117919fe",
+        "v1": "g1-tang-quang-hien-van-474b117919fe"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-37751b8b8eb3",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-37751b8b8eb3",
+        "v1": "g1-tang-quang-hien-van-37751b8b8eb3"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-88c7aa02ff84",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-88c7aa02ff84",
+        "v1": "g1-tang-quang-hien-van-88c7aa02ff84"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-39c55cce03c4",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-39c55cce03c4",
+        "v1": "g1-tang-quang-hien-van-39c55cce03c4"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c5bedf41a19c",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-c5bedf41a19c",
+        "v1": "g1-tang-quang-hien-van-c5bedf41a19c"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c2e32e0be58c",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-c2e32e0be58c",
+        "v1": "g1-tang-quang-hien-van-c2e32e0be58c"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-007833ab697d",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-007833ab697d",
+        "v1": "g1-tang-quang-hien-van-007833ab697d"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-de0db7bf9ceb",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-de0db7bf9ceb",
+        "v1": "g1-tang-quang-hien-van-de0db7bf9ceb"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-7221c0b81304",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-7221c0b81304",
+        "v1": "g1-tang-quang-hien-van-7221c0b81304"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-b53e54d380be",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-b53e54d380be",
+        "v1": "g1-tang-quang-hien-van-b53e54d380be"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-05d4501d7d24",
+        "stratum": "rieng",
+        "v2": "g1-tang-quang-hien-van-05d4501d7d24",
+        "v1": "g1-tang-quang-hien-van-05d4501d7d24"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-2b5605d1a888",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-2b5605d1a888",
+        "v1": "g1-tang-quang-hien-van-2b5605d1a888"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-82ab6b4412dc",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-82ab6b4412dc",
+        "v1": "g1-tang-quang-hien-van-82ab6b4412dc"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-6ce2b96e28bb",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-6ce2b96e28bb",
+        "v1": "g1-tang-quang-hien-van-6ce2b96e28bb"
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-4dd4e720e687",
+        "stratum": "du_phong",
+        "v2": "g1-tang-quang-hien-van-4dd4e720e687",
+        "v1": "g1-tang-quang-hien-van-4dd4e720e687"
+      },
+      {
+        "sample": "g-g1-long-thu-de187581d3e9",
+        "stratum": "chung",
+        "v2": "g1-long-thu-de187581d3e9",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-1e2fff039256",
+        "stratum": "chung",
+        "v2": "g1-long-thu-1e2fff039256",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-1f11598cd03c",
+        "stratum": "chung",
+        "v2": "g1-long-thu-1f11598cd03c",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-6636448c7c62",
+        "stratum": "chung",
+        "v2": "g1-long-thu-6636448c7c62",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-6f814f5efee5",
+        "stratum": "chung",
+        "v2": "g1-long-thu-6f814f5efee5",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-fe1b558dcb33",
+        "stratum": "chung",
+        "v2": "g1-long-thu-fe1b558dcb33",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-8b08b82dc63e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-8b08b82dc63e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-7464138214f1",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-7464138214f1",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-28e591579ddd",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-28e591579ddd",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-4c81bd7ada5d",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-4c81bd7ada5d",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-9bfb3062bb2e",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-9bfb3062bb2e",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-f64bceffa44f",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-f64bceffa44f",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-4534c4a43558",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-4534c4a43558",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-15dce22ef0f0",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-15dce22ef0f0",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-6047acc3fd25",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-6047acc3fd25",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-0ae22cf66384",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-0ae22cf66384",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-a25682a4e2bb",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-a25682a4e2bb",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-9b45f61a0b37",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-9b45f61a0b37",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-45c11021a5b2",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-45c11021a5b2",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-43e5637a0d0a",
+        "stratum": "rieng",
+        "v2": "g1-long-thu-43e5637a0d0a",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-057b3829754a",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-057b3829754a",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-1aac46d963d9",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-1aac46d963d9",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-c687d6936d0d",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-c687d6936d0d",
+        "v1": null
+      },
+      {
+        "sample": "g-g1-long-thu-ada4905bfbb7",
+        "stratum": "du_phong",
+        "v2": "g1-long-thu-ada4905bfbb7",
+        "v1": null
+      }
+    ]
+  }
+}

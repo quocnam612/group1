@@ -32,7 +32,7 @@ def length_cost(han, viet, ratio, variance):
 
 
 def gale_church(han_units, viet_units, ratio=2., variance=6., priors=None, anchors=(),
-                unmatched_han=(), unmatched_viet=()):
+                unmatched_han=(), unmatched_viet=(), lexical_bonus=None):
     if not math.isfinite(ratio) or not math.isfinite(variance) or ratio <= 0 or variance <= 0:
         raise ValueError("Length ratio and variance must be finite and positive")
     priors = priors or PRIORS
@@ -65,6 +65,8 @@ def gale_church(han_units, viet_units, ratio=2., variance=6., priors=None, ancho
                 if a and any(j <= vj < nj for vj in unmatched_viet):
                     continue
                 cost = -math.log(prior)+length_cost(hl[ni]-hl[i], vl[nj]-vl[j], ratio, variance)
+                if lexical_bonus is not None and a and b:
+                    cost = max(0., cost - lexical_bonus(i, ni, j, nj))
                 candidate = costs[i][j]+cost
                 if candidate < costs[ni][nj]:
                     costs[ni][nj] = candidate
