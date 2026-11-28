@@ -317,6 +317,9 @@ def import_reviews(directory, before, after, gold_path):
             if sample not in expected or sample in completed:
                 raise ValueError(f"{reviewer}: mẫu thừa hoặc trùng {sample}")
             completed.add(sample)
+            annotator = (row.get("annotator") or "").strip()
+            if row["quyet_dinh"].strip() and annotator and annotator != reviewer:
+                raise ValueError(f"Mẫu {sample} trong phiếu {reviewer} mang nhãn người gán {annotator}.")
             try:
                 result = interpret(row, expected[sample], before, after, reviewer)
             except ValueError as exc:

@@ -126,6 +126,20 @@ class FinalCorpusTests(unittest.TestCase):
             self.assertIsNone(agreement["cohen_kappa"])
             self.assertFalse((path / "gold.jsonl").exists())
 
+    def test_human_gold_import_rejects_draft_with_codex_annotator(self):
+        row = self.candidate()
+        reviewer = "23120378"
+        task = {"sample": "sample", "stratum": "rieng", "v1": row["id"], "v2": row["id"]}
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name)
+            (path / "tasks.json").write_text(json.dumps({"tasks": {reviewer: [task]}}))
+            write_tsv(path / f"{reviewer}.tsv", (*TASK_FIELDS, "annotator"),
+                      [{"ma_mau": "sample", "quyet_dinh": "accept", "annotator": "Codex"}])
+            gold = path / "gold.jsonl"
+            with self.assertRaisesRegex(ValueError, "nhãn người gán Codex"):
+                import_reviews(path, [row], [row], gold)
+            self.assertFalse(gold.exists())
+
     def test_alignment_can_be_correct_when_ocr_spelling_differs(self):
         row = self.candidate()
         before = dict(row, id="before", level="paragraph")

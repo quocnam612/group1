@@ -9,6 +9,16 @@ Mỗi bạn có **100 mẫu chính** gồm 70 mẫu riêng và 30 mẫu chung. M
 
 Phiếu xếp mẫu chính theo sách và trang, với 20 mẫu dự phòng ở cuối. Hai bạn chấm các dòng `chung` độc lập rồi mới trao đổi để tính Cohen’s κ.
 
+## Rà bản nháp nhánh `TRI`
+
+[Phiếu nháp](tri_draft.tsv) giữ 100 mẫu đã điền và 20 mẫu dự phòng từ commit `cae9bcb`. Tài liệu ở commit đó ghi đây là lượt gán của Codex. Các trường quyết định, văn bản và ghi chú của cả 30 mẫu chung giống nhau trên hai phiếu. Cả 100 dòng trong file gold xuất ở nhánh đó đều bỏ trống `annotator`. Bản nháp được ghi rõ người gán là `Codex` và nằm ngoài lượt chấm tay chính thức.
+
+[Bảng rà từng mẫu](tri_audit.tsv) xếp theo số dòng trong phiếu nháp, đếm hàng tiêu đề là dòng 1. Cả 100 mẫu được kiểm tra với ID, snapshot và trang nguồn. Phần Kinh Thi được đối chiếu trên ảnh PDF. Với các sách còn lại, nhóm trích lại lớp chữ từ PDF và mở ảnh ở những vị trí cần phân biệt bố cục, chữ hoặc dấu thanh. Cột `trang_doi_chieu` ghi số trang PDF tìm được, kể cả trang phiên âm riêng của Long Thư. “Đã đối chiếu” ghi nhận phần khớp trong các bước rà trên. Lọc cột `ket_qua` để xem các dòng “Cần sửa” và “Cần xác nhận”.
+
+Khi chấm tay, mở phiếu mang MSSV và PDF. Với các dòng `chung`, hoàn tất lượt độc lập trước khi mở nhãn trong bảng rà. Các cột số liệu của báo cáo lấy từ phiếu mang MSSV.
+
+## Cách chấm theo PDF
+
 Mở sách ở **số trang PDF** ghi trong `trang_pdf`. Khi hai phần dùng chung trang, phiếu ghi trang một lần. Với Long Thư, đọc số trang Hán và Việt trên hai PDF tương ứng.
 
 | Sách | PDF trên máy |
@@ -37,7 +47,7 @@ Sau khi lưu phiếu, chạy ở root:
 
 Nếu có bất đồng, công cụ xuất `reconcile.tsv`. Hai bạn thống nhất và điền MSSV của bản gán được chọn ở cột `chon`, rồi chạy lại. Giữ nguyên các quyết định độc lập trong hai phiếu ban đầu. Công cụ tạo `gold/gold.jsonl` từ cặp do hai bạn xác nhận và ghi bảng precision/recall ở `out/report.md`; điểm κ dùng quyết định trước khi thống nhất. Nếu cả hai chỉ dùng một nhãn trong toàn bộ mẫu chung, κ không xác định và báo cáo sẽ ghi rõ.
 
-[flagged.tsv](flagged.tsv) là hàng đợi Tuần 5 có sẵn MSSV. Nam và Trí chia nửa mỗi sách như bảng trên. Ưu tiên kiểm các mẫu gold, rồi các dòng có `reading_placeholder`, `han_only`, `viet_only`. Kiểm đầu/cuối các đoạn khắc gỗ ở [woodblock.tsv](woodblock.tsv); Nam nhận PDF 1–74, Trí 75–148. Ghi `khop_dau_cuoi=yes/no` và khác biệt ấn bản vào ghi chú.
+[flagged.tsv](flagged.tsv) là hàng đợi Tuần 5 có sẵn MSSV. Chia nửa mỗi sách như bảng trên. Ưu tiên kiểm các mẫu gold, rồi các dòng có `reading_placeholder`, `han_only`, `viet_only`. Phiếu [woodblock.tsv](woodblock.tsv) có ghi chú rà ảnh các đoạn khắc gỗ. Xác nhận đầu và cuối đoạn trước khi điền `khop_dau_cuoi=yes/no` và ghi rõ khác biệt ấn bản. Phiếu ghi MSSV phụ trách các trang PDF 1–74 và 75–148.
 
 Lỗi chữ/âm đã xác nhận từ ảnh PDF ghi vào `out/source_errors.tsv`. Khi cần sửa đầu ra corpus, ghi ID, trường, giá trị trước/sau và căn cứ trong [patches/corpus.tsv](../../patches/corpus.tsv). Điền văn bản Unicode một dòng trong ô `before` và `after`. Chạy `python src/finalize_corpus.py --stage data` để áp dụng. Bộ chấm giữ bản v2 trước sửa tay để so sánh công bằng.
 

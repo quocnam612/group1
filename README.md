@@ -379,7 +379,9 @@ Số liệu v1 và v2 nằm trong [out/report.md](out/report.md).
   trùng cần xem xét. Tám crop GOT chạm giới hạn token; ba công cụ còn lại không có.
 - **Tuần 4–5.** Đã chạy cải tiến, mở rộng Long Thư, đo CER tự động và khử
   trùng. Nam đã gán 100/100 cặp, với 70 mẫu riêng đã xuất vào bộ gold.
-  Còn phiếu Trí, đối chiếu 30 mẫu chung và kiểm ranh giới bản khắc gỗ.
+  Đã rà 100 mẫu nháp từ nhánh `TRI`. Nhóm còn phiếu chấm tay thứ hai,
+  đối chiếu 30 mẫu chung và xác nhận ranh giới bản khắc gỗ.
+  [Bảng rà từng mẫu](gold/review/tri_audit.tsv)
 
 Precision và recall tạm tính trên 70 cặp riêng của Nam, gồm 56 cặp phần
 chính và 14 cặp Long Thư. Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
