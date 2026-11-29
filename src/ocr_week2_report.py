@@ -71,14 +71,14 @@ def metric(errors: int, characters: int) -> str:
 
 def render(engines, per_field, by_language, pages) -> str:
     lines = [
-        f"# OCR tuần 2 — CER trên trang PDF {min(pages)}–{max(pages)}",
+        f"# Tuần 2 — Kết quả OCR Kinh Thi trên PDF {min(pages)}–{max(pages)}",
         "",
-        f"Tập đánh giá gồm {len(pages)} trang: {', '.join(map(str, pages))}.",
-        "Nguồn: `Kinh Thi - Ta Quang Phát 1 (tr1-346).pdf`.",
+        f"Đánh giá {len(pages)} trang của `Kinh Thi - Ta Quang Phát 1 (tr1-346).pdf` "
+        f"({', '.join(map(str, pages))}). Bản chép và dự đoán theo trang dùng cùng các tầng.",
         "",
-        "## CER tách chữ Hán và tiếng Việt",
+        "## Micro CER theo hệ chữ",
         "",
-        "| Kết quả | Hán | Việt | Gộp Hán + Việt |",
+        "| Công cụ | Hán | Việt | Gộp Hán và Việt |",
         "| --- | ---: | ---: | ---: |",
     ]
     for engine in engines:
@@ -90,7 +90,7 @@ def render(engines, per_field, by_language, pages) -> str:
         )) + " |")
 
     lines.extend(["", "## CER theo tầng nội dung", "",
-                  "| Kết quả | " + " | ".join(FIELDS) + " |",
+                  "| Công cụ | " + " | ".join(FIELDS) + " |",
                   "| --- | " + " | ".join("---:" for _ in FIELDS) + " |"])
     for engine in engines:
         values = [metric(*per_field[engine, field]) for field in FIELDS]
@@ -98,9 +98,13 @@ def render(engines, per_field, by_language, pages) -> str:
 
     lines.extend([
         "",
-        "CER là khoảng cách Levenshtein ký tự chia cho số ký tự tham chiếu. Dữ liệu được chuẩn hóa NFC; khoảng trắng bị bỏ khi tính CER tách Hán/Việt để không tính khác biệt xuống dòng.",
-        "Chữ Hán gồm ký tự CJK trong mọi tầng, kể cả tiêu đề và chú giải; phần Việt gồm các ký tự còn lại. `can_kiem_tra` bị loại khỏi voting và CER.",
-        "Voting căn chỉnh chuỗi các công cụ bằng Levenshtein rồi chọn đa số ký tự, kể cả lựa chọn bỏ ký tự. Khi hòa, dùng công cụ có CER thấp hơn theo ngôn ngữ trên chính tập trang này; vì vậy đây là số liệu hiệu chỉnh, không phải holdout độc lập.",
+        "Micro CER chia tổng phép chèn, xóa và thay ký tự cho tổng số ký tự tham chiếu. "
+        "Phép đo theo hệ chữ chuẩn hóa NFC và bỏ khoảng trắng. Hán gồm ký tự CJK trong các tầng, "
+        "kể cả tiêu đề và chú giải. Phần Việt gồm ký tự còn lại. Tầng `can_kiem_tra` nằm ngoài phép đo.",
+        "",
+        "Voting căn chuỗi bằng Levenshtein rồi lấy ký tự có nhiều phiếu nhất, gồm cả phiếu bỏ ký tự. "
+        "Khi hòa, ưu tiên công cụ có CER thấp hơn cho hệ chữ tương ứng trên cùng mẫu. "
+        "Các số đo phản ánh tập đã dùng để hiệu chỉnh cấu hình.",
         "",
     ])
     return "\n".join(lines)
@@ -123,8 +127,8 @@ def main() -> None:
         settings = json.loads(settings_path.read_text(encoding="utf-8"))
         voters = settings.get("voters_by_language")
         if voters:
-            report += ("\nCông cụ voting Hán: "+", ".join(voters["han"])+".\n"
-                       "Công cụ voting Việt: "+", ".join(voters["vietnamese"])+".\n")
+            report += ("\nHán bỏ phiếu bằng "+", ".join(voters["han"])+". "
+                       "Việt bỏ phiếu bằng "+", ".join(voters["vietnamese"])+".\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report + "\n", encoding="utf-8")
     if hasattr(sys.stdout, "reconfigure"):

@@ -33,12 +33,20 @@ def publish(out, review_dir):
     paired_counts = dict(revised)
     if long_thu:
         paired_counts["Long Thư Tịnh Độ Văn"] = long_thu["before_dedup"]
-    lines = ["# Corpus Hán–Việt — Tuần 4 và 5", "",
-             f"Corpus hiện có **{metrics['pairs']:,} cặp** từ phần chính và Long Thư Tịnh Độ Văn.",
-             f"Gộp **{sum(metrics['deduplicated_pairs'].values())} cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrences`.",
-             "", "## Trước và sau cải tiến Tuần 4", "",
+    sentence = sum(book["sentence"] for book in after.values())
+    lines = ["# Kết quả corpus Hán–Việt — Nhóm 1", "",
+             f"Bản nộp có **{metrics['pairs']:,} bản ghi**, gồm **{sentence:,} cặp cấp câu**. "
+             f"Đã gộp {sum(metrics['deduplicated_pairs'].values())} bản ghi trùng và giữ vị trí in lặp trong `extra.other_occurrences`.",
+             "", "## 1. Thống kê bản nộp", "",
+             "| Sách | Bản ghi | Cặp cấp câu | Tỉ lệ cặp cấp câu | Tỉ lệ chữ Hán cấp câu |",
+             "| --- | ---: | ---: | ---: | ---: |"]
+    for book, final in after.items():
+        lines.append(f"| {book} | {final['pairs']} | {final['sentence']} | {pct(final['sentence'], final['pairs'])} | "
+                     f"{pct(final['han_in_sentence'], final['han'])} |")
+    lines.extend(["", "Tỉ lệ chữ Hán cấp câu đếm trên loại `dich_sat` để mỗi nguyên văn có nhiều bản dịch tính một lần.",
+             "", "## 2. Trước và sau cải tiến căn chỉnh", "",
              "| Sách | Cặp v1 → v2 | Cặp cấp câu v1 → v2 | Chữ Hán cấp câu v1 → v2 |",
-             "| --- | ---: | ---: | ---: |"]
+             "| --- | ---: | ---: | ---: |"])
     for book, base in before.items():
         new = revised[book]
         lines.append(f"| {book} | {base['pairs']} → {new['pairs']} | "
@@ -47,9 +55,9 @@ def publish(out, review_dir):
     punct = metrics["punctuation"]
     lines.extend(["", f"Vi Chánh dùng mô hình chấm câu cổ văn có sẵn (ngưỡng {punct['confidence']}), "
                   "Gale–Church và mốc từ vựng lấy từ cụm âm Hán Việt xuất hiện trong bản dịch. "
-                  f"Thêm {punct['added_boundaries']} ranh giới; chuỗi chữ Hán trước/sau đã kiểm khớp nguyên vẹn.",
-                  "So sánh trên cùng phạm vi bốn sách trước bước khử trùng.",
-                  "", "## Chấm gold trên v1 và v2", "",
+                  f"Thêm {punct['added_boundaries']} ranh giới. Chuỗi chữ Hán giữ đúng thứ tự sau khi bỏ dấu câu. "
+                  "Bảng so trên cùng phạm vi bốn sách trước bước khử trùng.",
+                  "", "## 3. Gold và phép đo căn chỉnh", "", "### Đối chiếu v1 và v2", "",
                   "| Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |",
                   "| --- | ---: | ---: | ---: | ---: |"])
     names = {"main_v1": "Phần chính, v1", "main_v2": "Phần chính, v2", "extension_v2": "Long Thư, v2",
@@ -61,14 +69,14 @@ def publish(out, review_dir):
     kappa = agreement.get("cohen_kappa")
     pairs = agreement.get("per_annotator", {})
     pretty_kappa = f"{kappa:.3f}" if kappa is not None else "chưa tính được"
-    lines.extend(["", f"Bộ chấm đã nhập {pairs.get('24120098', 0)}/100 quyết định từ phiếu Nam "
-                  f"và {pairs.get('23120378', 0)}/100 từ phiếu Trí. "
-                  f"Đã ghép được {agreement.get('shared_reviews', 0)}/30 mẫu chung từ hai phiếu. "
-                  f"Cohen’s κ {pretty_kappa}.",
-                  "Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.",
+    lines.extend(["", f"Đã nhập {pairs.get('24120098', 0)}/100 và {pairs.get('23120378', 0)}/100 quyết định từ hai phiếu. "
+                  f"Có {agreement.get('gold_pairs', 0)} cặp gold duy nhất và {agreement.get('shared_reviews', 0)}/30 mẫu chung. "
+                  f"Cohen’s κ trên nhãn ghép v2 là {pretty_kappa}.",
+                  "Precision tính trên ứng viên cấp câu tại các vị trí đã chấm. Recall dùng số cặp gold làm mẫu số. "
+                  "Với đánh giá thủ công, cặp giữ đúng hai ranh giới vẫn có thể đúng ghép dù còn lỗi OCR.",
                   "Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8."])
     if submitted and submitted["alignment"]:
-        lines.extend(["", "## Chấm trên corpus nộp", "",
+        lines.extend(["", "### Kết quả trên corpus nộp", "",
                       "| Bộ tham chiếu | Phạm vi | Precision | Recall |",
                       "| --- | --- | ---: | ---: |"])
         for prefix, sample in (("", "Gold đã chấm tay"), ("tri_", "Phiếu Trí điền theo từng hàng"),
@@ -104,7 +112,7 @@ def publish(out, review_dir):
                       f"Bản Long Thư hiện hành khớp hai vế và trang nguồn ở {lt['matches']}/{lt['gold_pairs']} mẫu nháp. "
                       f"Đã cập nhật {counts.get('Đã cập nhật', 0)} mẫu theo bảng rà.",
                       "[Số liệu lượt gán Codex](evaluation/tri_draft_metrics.json)"])
-    lines.extend(["", "## Phần mở rộng Tuần 5", "",
+    lines.extend(["", "## 4. Phần mở rộng Long Thư", "",
                   f"Đã xử lý {metrics['long_thu']['han_pages']} trang Hán–phiên âm và "
                   f"OCR {metrics['long_thu']['viet_ocr_pages']} trang dịch Việt."])
     if long_thu:
@@ -158,16 +166,16 @@ def publish(out, review_dir):
                   "Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng."])
     if coverage:
         scan = coverage["books"]["Kinh Thi (Quyển I)"]
-        lines.extend(["", "## Độ phủ chữ Hán theo PDF nguồn", "",
+        lines.extend(["", "## 5. Độ phủ chữ Hán theo PDF nguồn", "",
                       f"Ước tính **{pct(coverage['coverage'])}** với {coverage['retained_chars']:,}/"
                       f"{coverage['source_chars']:,} vị trí chữ Hán. "
                       f"Đếm glyph Hán trên bốn PDF có lớp chữ và đối chiếu {scan['sample_pages']}/"
-                      f"{scan['source_pages']} trang ảnh Kinh Thi theo bốn tầng. "
-                      "Bản khắc gỗ Long Thư được dùng để đối chiếu OCR.",
+                      f"{scan['source_pages']} trang ảnh thân bài Kinh Thi, lấy mẫu theo bốn nhóm kích thước. "
+                      "Ngưỡng của hướng dẫn là 85%. Bản khắc gỗ Long Thư dùng để đối chiếu OCR.",
                       "[Số liệu nguồn và danh sách trang kiểm tra](evaluation/source_coverage.json)"])
     if wood:
         found = sum(s["status"] == "automatic_match" for s in wood["samples"])
-        lines.extend(["", "## CER chữ Hán bản khắc gỗ Long Thư", "",
+        lines.extend(["", "## 6. CER chữ Hán bản khắc gỗ Long Thư", "",
                       f"Đọc {len(wood['samples'])} trang mẫu, tự tìm được đoạn tương ứng cho {found} trang "
                       f"với tổng {wood['reference_characters']:,} chữ Hán tham chiếu. "
                       "Bảng tính micro CER từ tổng phép chèn, xóa, thay trên cùng các đoạn đối chiếu.",
@@ -190,10 +198,10 @@ def publish(out, review_dir):
             by_model = ", ".join(f"{name} {pct(sum(s['errors'][name] for s in verified), n)}"
                                  for name in wood["micro_cer"])
             lines.append(f"Micro CER riêng trên {n:,} chữ ở các đoạn đã xác nhận là {by_model}.")
-    lines.extend(["", "## Cặp cần xem lại", "",
+    lines.extend(["", "## 7. Kiểm tra nguồn và cặp nghi ngờ", "",
                   f"Có {metrics['review_queue_rows']} dòng trong `gold/review/flagged.tsv` đã chia người xử lý. "
                   "Các dòng có ký hiệu 〓 được xếp lên trước. Dịch thêm, thiếu đoạn giữa hai ấn bản và bản in sai "
-                  "cần đối chiếu với PDF; chỉ lỗi bản gốc đã xác nhận mới ghi ở `source_errors.tsv`.", ""])
+                  "cần đối chiếu với PDF. Lỗi bản gốc đã xác nhận nằm trong [source_errors.tsv](source_errors.tsv).", ""])
     path = out / "report.md"
     pending = path.with_suffix(".tmp")
     pending.write_text("\n".join(lines), encoding="utf-8")

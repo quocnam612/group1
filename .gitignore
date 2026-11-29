@@ -4,6 +4,7 @@
 /mo_rong/
 *.pdf
 !/report.pdf
+/CV18_24120098_23120378.zip
 
 # Ảnh OCR và crop không commit; giữ đầu ra TXT/JSON/JSONL/TSV.
 /out/**/images*/

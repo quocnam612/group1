@@ -1,54 +1,55 @@
-# Phiếu đối chiếu Tuần 4–5
+# Gold và phiếu đối chiếu
 
-Mỗi bạn có **100 mẫu chính** gồm 70 mẫu riêng và 30 mẫu chung. Mỗi sách có 20 mẫu chính và 4 mẫu dự phòng cho mỗi người. Mẫu được lấy ngẫu nhiên theo sách với seed 42, có một số đoạn cần tự tách câu. Chỉ cặp đã đối chiếu đủ Hán, phiên âm và Việt mới tính vào 100.
+Mỗi người chấm 100 cặp, gồm 70 mẫu riêng và 30 mẫu chung. Mẫu lấy theo
+sách với seed 42. Mỗi phiếu có 20 mẫu dự phòng. Trang dưới đây là số trang
+trong PDF nguồn.
 
-| Người | Phiếu gán gold | Phần PDF kiểm chính |
+| Người chấm | Phiếu | Phần kiểm chính |
 | --- | --- | --- |
-| Nguyễn Quốc Nam · 24120098 | [24120098.tsv](24120098.tsv) | Kinh Thi 1–173, Vi Chánh 1–165, Đạo Đức Kinh 1–116, Tăng Quảng 1–61, Long Thư Hán 1–113 |
-| Nguyễn An Trí · 23120378 | [23120378.tsv](23120378.tsv) | Kinh Thi 174–346, Vi Chánh 166–330, Đạo Đức Kinh 117–231, Tăng Quảng 62–122, Long Thư Hán 114–226 |
+| Nguyễn Quốc Nam · 24120098 | [24120098.tsv](24120098.tsv) | Kinh Thi 1–173, Vi Chánh 1–165, Đạo Đức Kinh 1–116, Tăng Quảng 1–61, Long Thư Hán 1–113. |
+| Nguyễn An Trí · 23120378 | [23120378.tsv](23120378.tsv) | Kinh Thi 174–346, Vi Chánh 166–330, Đạo Đức Kinh 117–231, Tăng Quảng 62–122, Long Thư Hán 114–226. |
 
-Phiếu xếp mẫu chính theo sách và trang, với 20 mẫu dự phòng ở cuối. Hai bạn chấm các dòng `chung` độc lập rồi mới trao đổi để tính Cohen’s κ.
+## Đánh giá đã chốt
 
-## Phiếu của Trí
+Hai phiếu có đủ 100 quyết định mỗi người. Trên 30 mẫu chung, 26 cặp cùng
+được đánh đúng ghép và 4 cặp cùng được đánh sai ghép. Cohen’s κ = **1,000**
+tính trên nhãn v2 trước khi thống nhất văn bản tham chiếu. Bốn mẫu khác về
+chữ chép, trang hoặc loại dịch có lý do chọn theo PDF trong
+[bảng đối chiếu](reconcile.tsv).
 
-Nhóm xác nhận 100 quyết định trong `TRI.tsv` là các quyết định Trí đã đối chiếu. Các ô `quyet_dinh`, `v1_dung` và `v2_dung` được lấy từ bản `1644d7b:gold/review/TRI.tsv` theo `ma_mau`, ghi `nguon_quyet_dinh=tri_xac_nhan` trong [phiếu 23120378](23120378.tsv). Nhãn ghép được giữ nguyên khi hiệu đính chữ và trang tham chiếu. [Lượt đánh giá bản nháp trước xác nhận](../gold_tri_draft.jsonl)
+Quyết định Trí xác nhận được nhập theo `ma_mau` từ
+`1644d7b:gold/review/TRI.tsv`. Nhãn ghép được giữ khi hiệu đính cách chép
+và trang nguồn. Bộ
+[gold cuối](../gold.jsonl) gộp mẫu chung một lần, có 170 ID duy nhất và lưu
+người đã chấm trong `extra.reviewers`.
 
-Hai phiếu đã nhập đủ 100 quyết định mỗi người. Điểm κ dùng nhãn đúng/sai của cặp v2 ở 30 mẫu chung trước khi chọn văn bản tham chiếu. Bốn mẫu khác nhau về nội dung hoặc trang nguồn đã được đối chiếu theo PDF. [Bảng đối chiếu](reconcile.tsv)
+## Đọc và ghi phiếu
 
-Hai mươi mẫu Long Thư đã được dò lại trên hai PDF. Tra số trang Hán và Việt ở hai cột `trang_*_gold`. Trang phiên âm được ghi trong `ghi_chu` khi khác trang Hán. Với bảng kệ ở Việt PDF 115 và 136, tham chiếu lấy đúng các dòng ở cột dịch và ghi loại `dich_tho`.
+1. Tra trang theo `trang_pdf` trong phiếu. Với Long Thư, mở PDF
+   Hán–phiên âm và PDF bản dịch riêng. Khi vị trí đã sửa, dùng
+   `trang_han_gold`, `trang_viet_gold` và trang phiên âm trong `ghi_chu`.
+2. Dùng `accept` nếu ứng viên cấp câu khớp bản in. Dùng `edit` khi cần
+   sửa chữ, vị trí, loại dịch hoặc tách một cặp cấp câu từ đoạn. Điền đủ
+   Hán, phiên âm, Việt và kiểu ghép, mỗi vế tối đa hai câu.
+3. `v2_dung` đánh giá phạm vi hai vế. Một lỗi OCR trong cặp có ranh giới
+   đúng vẫn có thể ghi `yes`. Tra [tham chiếu v1](tham_chieu_v1.tsv) để điền
+   `v1_dung` khi có ứng viên v1 cấp câu. Dùng `absent` khi xác nhận nguồn
+   thiếu vế dịch. Phiếu dự phòng có thể thay mẫu đó để đủ 100 cặp.
+4. Giữ mã mẫu và cột ứng viên. Lưu với dấu phân cách tab và mã UTF-8.
+   `tasks.json` ghim ID mẫu, seed và SHA-256 của hai snapshot.
 
-## Cách chấm theo PDF
+Chạy lại `python src/finalize_corpus.py --stage report` ở root. Bộ chấm
+ghi [thống kê gold](../../out/evaluation/gold_metrics.json) và [kết quả bản
+nộp](../../out/evaluation/submission_metrics.json).
 
-Mở sách ở **số trang PDF** ghi trong `trang_pdf`. Khi hai phần dùng chung trang, phiếu ghi trang một lần. Với Long Thư, đọc số trang Hán và Việt trên hai PDF tương ứng.
+## Đối chiếu bổ sung
 
-| Sách | PDF trên máy |
-| --- | --- |
-| Kinh Thi | [Quyển I](<../../chinh/Kinh Thi - Ta Quang Phát 1 (tr1-346).pdf>) |
-| Vi Chánh | [Vi Chánh](<../../chinh/Vi Chánh (tr1-330).pdf>) |
-| Đạo Đức Kinh | [Đạo Đức Kinh](<../../chinh/Dao Duc Kinh Han Van.pdf>) |
-| Tăng Quảng Hiền Văn | [Tăng Quảng Hiền Văn](<../../chinh/Tang Quang Hien.pdf>) |
-| Long Thư Tịnh Độ Văn | [Hán và phiên âm](<../../mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf>), [bản Việt](<../../mo_rong/LongThuTinhDo (txt Việt).pdf>) |
-
-1. Dò `han_v2` và `phien_am_v2` ở phần nguyên văn. Dò `viet_v2` theo `loai_dich`, với `dich_sat` là dịch nghĩa và `dich_tho` là dịch thơ.
-2. Với cặp cấp câu khớp cả ba phần, điền `quyet_dinh=accept`.
-3. Khi cần sửa chữ, phiên âm, bản dịch hoặc ranh giới, điền `quyet_dinh=edit`, đủ ba ô `han_gold`, `phien_am_gold`, `viet_gold` và `ghep_gold` (ví dụ `1-1`). Sửa `loai_dich` nếu đã xác nhận bản in dùng loại dịch khác. Giữ chữ phồn thể và chính tả của nguồn. Phiên âm viết thường, mỗi chữ Hán một âm, cách nhau một dấu cách. Với ứng viên cấp đoạn, lấy một cặp có tối đa hai câu mỗi bên. Chỉ điền `trang_han_gold` hoặc `trang_viet_gold` khi cần sửa vị trí, ví dụ `38,39`.
-4. Với `edit`, điền `v2_dung=yes` nếu hai ranh giới câu ghép đúng và chỉ có lỗi chép/OCR. Điền `no` nếu ghép sai ranh giới, sai câu dịch hoặc v2 ở cấp đoạn.
-5. Dùng `quyet_dinh=absent` khi đã xác nhận đoạn Hán thiếu bản dịch tương ứng. Lấy thêm một mẫu ở phần dự phòng để đủ 100 cặp gold. Chỗ chưa kiểm để trống.
-
-[Bảng tra v1](tham_chieu_v1.tsv) chỉ liệt kê cặp v1 cấp câu. Lọc `khac_v2=yes` để thấy những cặp v1 khác đề xuất v2. Nếu bạn sửa phần Hán hay Việt khi gán gold, tra thêm `ma_mau` ở cuối phiếu. Khi cặp v1 khác gold, điền `v1_dung=yes` nếu v1 vẫn ghép đúng câu, hoặc `no` nếu ghép sai. Các trường hợp còn lại để trống `v1_dung`.
-
-Mở và lưu TSV với dấu phân cách tab, mã UTF-8. Các ô điền nằm từ `quyet_dinh` đến `ghi_chu`. `tasks.json` giữ ID và hash hai bản corpus để hai người chấm cùng dữ liệu.
-
-Sau khi lưu phiếu, chạy ở root:
-
-```sh
-.venv-ocr/bin/python src/finalize_corpus.py --stage report
-```
-
-Nếu có bất đồng, công cụ xuất `reconcile.tsv`. Hai bạn thống nhất và điền MSSV của bản gán được chọn ở cột `chon`, rồi chạy lại. Giữ nguyên các quyết định độc lập trong hai phiếu ban đầu. Công cụ tạo `gold/gold.jsonl` từ cặp do hai bạn xác nhận và ghi bảng precision/recall ở `out/report.md`; điểm κ dùng quyết định trước khi thống nhất. Nếu cả hai chỉ dùng một nhãn trong toàn bộ mẫu chung, κ không xác định và báo cáo sẽ ghi rõ.
-
-[flagged.tsv](flagged.tsv) là hàng đợi Tuần 5 có sẵn MSSV. Chia nửa mỗi sách như bảng trên. Ưu tiên kiểm các mẫu gold, rồi các dòng có `reading_placeholder`, `han_only`, `viet_only`. Phiếu [woodblock.tsv](woodblock.tsv) có ghi chú rà ảnh các đoạn khắc gỗ. Xác nhận đầu và cuối đoạn trước khi điền `khop_dau_cuoi=yes/no` và ghi rõ khác biệt ấn bản. Phiếu ghi MSSV phụ trách các trang PDF 1–74 và 75–148.
-
-Lỗi chữ/âm đã xác nhận từ ảnh PDF ghi vào `out/source_errors.tsv`. Khi cần sửa đầu ra corpus, ghi ID, trường, giá trị trước/sau và căn cứ trong [patches/corpus.tsv](../../patches/corpus.tsv). Điền văn bản Unicode một dòng trong ô `before` và `after`. Chạy `python src/finalize_corpus.py --stage data` để áp dụng. Bộ chấm giữ bản v2 trước sửa tay để so sánh công bằng.
-
-Phiếu [kiểm độ phủ Kinh Thi](kinh_thi_coverage.tsv) đếm chữ Hán trong câu thơ nguyên văn trên 48 trang ảnh lấy mẫu phân tầng. Lệnh `python eval/source_coverage.py` dùng số đếm này cùng lớp chữ của bốn PDF nguồn để ước tính độ phủ của corpus nộp.
+- [flagged.tsv](flagged.tsv) giữ vị trí và cờ của các cặp cần rà. Sửa chữ
+  hoặc phiên âm của đầu ra qua [patches/corpus.tsv](../../patches/corpus.tsv).
+  Ghi lỗi in đã xác nhận vào [source_errors.tsv](../../out/source_errors.tsv).
+- [kinh_thi_coverage.tsv](kinh_thi_coverage.tsv) đếm chữ Hán ở câu thơ gốc
+  trên 48 trang ảnh lấy mẫu phân tầng. Lệnh `python eval/source_coverage.py`
+  dùng phiếu này để ước tính độ phủ.
+- [woodblock.tsv](woodblock.tsv) lưu 14 trang mẫu bản khắc gỗ. Có 12 đoạn
+  tìm được tự động. Cột `khop_dau_cuoi` ghi kết quả xác nhận theo hai bản
+  in, gồm cả trường hợp khác biệt ấn bản.

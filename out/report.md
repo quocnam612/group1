@@ -1,9 +1,20 @@
-# Corpus Hán–Việt — Tuần 4 và 5
+# Kết quả corpus Hán–Việt — Nhóm 1
 
-Corpus hiện có **8,255 cặp** từ phần chính và Long Thư Tịnh Độ Văn.
-Gộp **100 cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrences`.
+Bản nộp có **8,255 bản ghi**, gồm **7,215 cặp cấp câu**. Đã gộp 100 bản ghi trùng và giữ vị trí in lặp trong `extra.other_occurrences`.
 
-## Trước và sau cải tiến Tuần 4
+## 1. Thống kê bản nộp
+
+| Sách | Bản ghi | Cặp cấp câu | Tỉ lệ cặp cấp câu | Tỉ lệ chữ Hán cấp câu |
+| --- | ---: | ---: | ---: | ---: |
+| Kinh Thi (Quyển I) | 2418 | 2351 | 97.23% | 97.06% |
+| Vi Chánh | 324 | 248 | 76.54% | 59.64% |
+| Đạo Đức Kinh | 1081 | 1081 | 100.00% | 100.00% |
+| Tăng Quảng Hiền Văn | 709 | 709 | 100.00% | 100.00% |
+| Long Thư Tịnh Độ Văn | 3723 | 2826 | 75.91% | 75.99% |
+
+Tỉ lệ chữ Hán cấp câu đếm trên loại `dich_sat` để mỗi nguyên văn có nhiều bản dịch tính một lần.
+
+## 2. Trước và sau cải tiến căn chỉnh
 
 | Sách | Cặp v1 → v2 | Cặp cấp câu v1 → v2 | Chữ Hán cấp câu v1 → v2 |
 | --- | ---: | ---: | ---: |
@@ -12,10 +23,11 @@ Gộp **100 cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrenc
 | Đạo Đức Kinh | 1090 → 1090 | 100.00% → 100.00% | 100.00% → 100.00% |
 | Tăng Quảng Hiền Văn | 709 → 709 | 100.00% → 100.00% | 100.00% → 100.00% |
 
-Vi Chánh dùng mô hình chấm câu cổ văn có sẵn (ngưỡng 0.75), Gale–Church và mốc từ vựng lấy từ cụm âm Hán Việt xuất hiện trong bản dịch. Thêm 150 ranh giới; chuỗi chữ Hán trước/sau đã kiểm khớp nguyên vẹn.
-So sánh trên cùng phạm vi bốn sách trước bước khử trùng.
+Vi Chánh dùng mô hình chấm câu cổ văn có sẵn (ngưỡng 0.75), Gale–Church và mốc từ vựng lấy từ cụm âm Hán Việt xuất hiện trong bản dịch. Thêm 150 ranh giới. Chuỗi chữ Hán giữ đúng thứ tự sau khi bỏ dấu câu. Bảng so trên cùng phạm vi bốn sách trước bước khử trùng.
 
-## Chấm gold trên v1 và v2
+## 3. Gold và phép đo căn chỉnh
+
+### Đối chiếu v1 và v2
 
 | Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |
 | --- | ---: | ---: | ---: | ---: |
@@ -24,11 +36,11 @@ So sánh trên cùng phạm vi bốn sách trước bước khử trùng.
 | Long Thư, v2 | 23.33% | 20.59% | 30 | 34 |
 | Toàn bộ, v2 | 85.53% | 80.00% | 159 | 170 |
 
-Bộ chấm đã nhập 100/100 quyết định từ phiếu Nam và 100/100 từ phiếu Trí. Đã ghép được 30/30 mẫu chung từ hai phiếu. Cohen’s κ 1.000.
-Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.
+Đã nhập 100/100 và 100/100 quyết định từ hai phiếu. Có 170 cặp gold duy nhất và 30/30 mẫu chung. Cohen’s κ trên nhãn ghép v2 là 1.000.
+Precision tính trên ứng viên cấp câu tại các vị trí đã chấm. Recall dùng số cặp gold làm mẫu số. Với đánh giá thủ công, cặp giữ đúng hai ranh giới vẫn có thể đúng ghép dù còn lỗi OCR.
 Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.
 
-## Chấm trên corpus nộp
+### Kết quả trên corpus nộp
 
 | Bộ tham chiếu | Phạm vi | Precision | Recall |
 | --- | --- | ---: | ---: |
@@ -39,7 +51,7 @@ Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.
 Dùng lại kết quả chấm cho các cặp v2 giữ nguyên. Với cặp mới, chọn ứng viên cấp câu theo trang và chữ Hán, sau đó kiểm hai vế, loại dịch và trang Việt. Một phần gold Long Thư đã được dùng khi chỉnh ranh giới.
 [Số liệu và ID từng mẫu](evaluation/submission_metrics.json)
 
-## Phần mở rộng Tuần 5
+## 4. Phần mở rộng Long Thư
 
 Đã xử lý 226 trang Hán–phiên âm và OCR 155 trang dịch Việt.
 
@@ -73,12 +85,12 @@ Trong 34 cặp gold Long Thư đã xác nhận, số cặp tự động khớp h
 
 Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng.
 
-## Độ phủ chữ Hán theo PDF nguồn
+## 5. Độ phủ chữ Hán theo PDF nguồn
 
-Ước tính **97.65%** với 64,723/66,279 vị trí chữ Hán. Đếm glyph Hán trên bốn PDF có lớp chữ và đối chiếu 48/309 trang ảnh Kinh Thi theo bốn tầng. Bản khắc gỗ Long Thư được dùng để đối chiếu OCR.
+Ước tính **97.65%** với 64,723/66,279 vị trí chữ Hán. Đếm glyph Hán trên bốn PDF có lớp chữ và đối chiếu 48/309 trang ảnh thân bài Kinh Thi, lấy mẫu theo bốn nhóm kích thước. Ngưỡng của hướng dẫn là 85%. Bản khắc gỗ Long Thư dùng để đối chiếu OCR.
 [Số liệu nguồn và danh sách trang kiểm tra](evaluation/source_coverage.json)
 
-## CER chữ Hán bản khắc gỗ Long Thư
+## 6. CER chữ Hán bản khắc gỗ Long Thư
 
 Đọc 14 trang mẫu, tự tìm được đoạn tương ứng cho 12 trang với tổng 4,158 chữ Hán tham chiếu. Bảng tính micro CER từ tổng phép chèn, xóa, thay trên cùng các đoạn đối chiếu.
 
@@ -92,6 +104,6 @@ Trong 34 cặp gold Long Thư đã xác nhận, số cặp tự động khớp h
 Kết quả trên các đoạn khớp tự động. Phiếu `gold/review/woodblock.tsv` ghi vị trí để hai bạn kiểm tra đầu/cuối đoạn và sai khác giữa hai bản in.
 Đã đối chiếu đầu/cuối 0/14 trang. Có 0/12 đoạn khớp tự động đã được xác nhận.
 
-## Cặp cần xem lại
+## 7. Kiểm tra nguồn và cặp nghi ngờ
 
-Có 1687 dòng trong `gold/review/flagged.tsv` đã chia người xử lý. Các dòng có ký hiệu 〓 được xếp lên trước. Dịch thêm, thiếu đoạn giữa hai ấn bản và bản in sai cần đối chiếu với PDF; chỉ lỗi bản gốc đã xác nhận mới ghi ở `source_errors.tsv`.
+Có 1687 dòng trong `gold/review/flagged.tsv` đã chia người xử lý. Các dòng có ký hiệu 〓 được xếp lên trước. Dịch thêm, thiếu đoạn giữa hai ấn bản và bản in sai cần đối chiếu với PDF. Lỗi bản gốc đã xác nhận nằm trong [source_errors.tsv](source_errors.tsv).
