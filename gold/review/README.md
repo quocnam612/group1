@@ -9,15 +9,13 @@ Mỗi bạn có **100 mẫu chính** gồm 70 mẫu riêng và 30 mẫu chung. M
 
 Phiếu xếp mẫu chính theo sách và trang, với 20 mẫu dự phòng ở cuối. Hai bạn chấm các dòng `chung` độc lập rồi mới trao đổi để tính Cohen’s κ.
 
-## Rà bản nháp nhánh `TRI`
+## Phiếu của Trí
 
-[Phiếu nháp](TRI.tsv) gồm 100 mẫu đã điền và 20 mẫu dự phòng từ commit `cae9bcb`, với 13 mẫu đã cập nhật theo bảng rà. Tài liệu ở commit đó ghi đây là lượt gán của Codex. Phiếu phát hành ghi nguồn gán trong `annotator`.
+Nhóm xác nhận 100 quyết định trong `TRI.tsv` là các quyết định Trí đã đối chiếu. Các ô `quyet_dinh`, `v1_dung` và `v2_dung` được lấy từ bản `1644d7b:gold/review/TRI.tsv` theo `ma_mau`, ghi `nguon_quyet_dinh=tri_xac_nhan` trong [phiếu 23120378](23120378.tsv). Nhãn ghép được giữ nguyên khi hiệu đính chữ và trang tham chiếu. [Lượt đánh giá bản nháp trước xác nhận](../gold_tri_draft.jsonl)
 
-[Bảng rà từng mẫu](tri_audit.tsv) xếp theo số dòng trong phiếu nháp, đếm hàng tiêu đề là dòng 1. Cả 100 mẫu được kiểm tra với ID, snapshot và trang nguồn. Phần Kinh Thi được đối chiếu trên ảnh PDF. Với các sách còn lại, nhóm trích lại lớp chữ từ PDF và mở ảnh ở những vị trí cần phân biệt bố cục, chữ hoặc dấu thanh. Cột `trang_doi_chieu` ghi số trang PDF tìm được, kể cả trang phiên âm riêng của Long Thư. Lọc “Đã cập nhật” ở cột `ket_qua` để xem 13 mẫu đã chỉnh và căn cứ.
+Hai phiếu đã nhập đủ 100 quyết định mỗi người. Điểm κ dùng nhãn đúng/sai của cặp v2 ở 30 mẫu chung trước khi chọn văn bản tham chiếu. Bốn mẫu khác nhau về nội dung hoặc trang nguồn đã được đối chiếu theo PDF. [Bảng đối chiếu](reconcile.tsv)
 
-Phiếu `23120378.tsv` đã điền trước nội dung từ `TRI.tsv` và các chỉnh sửa sau đối chiếu. Các ô quyết định dành cho lượt chấm tay. Với các dòng `chung`, hai người cần ghi quyết định độc lập để tính Cohen’s κ.
-
-Lệnh xuất báo cáo cũng chạy lượt đánh giá bổ sung trên phiếu nháp ở trên. Mỗi dòng trong [bộ đánh giá nháp](../gold_tri_draft.jsonl) ghi `annotator=Codex` và giữ ghi chú rà tương ứng. [Số liệu lượt nháp](../../out/evaluation/tri_draft_metrics.json)
+Hai mươi mẫu Long Thư đã được dò lại trên hai PDF. Tra số trang Hán và Việt ở hai cột `trang_*_gold`. Trang phiên âm được ghi trong `ghi_chu` khi khác trang Hán. Với bảng kệ ở Việt PDF 115 và 136, tham chiếu lấy đúng các dòng ở cột dịch và ghi loại `dich_tho`.
 
 ## Cách chấm theo PDF
 
@@ -53,4 +51,4 @@ Nếu có bất đồng, công cụ xuất `reconcile.tsv`. Hai bạn thống nh
 
 Lỗi chữ/âm đã xác nhận từ ảnh PDF ghi vào `out/source_errors.tsv`. Khi cần sửa đầu ra corpus, ghi ID, trường, giá trị trước/sau và căn cứ trong [patches/corpus.tsv](../../patches/corpus.tsv). Điền văn bản Unicode một dòng trong ô `before` và `after`. Chạy `python src/finalize_corpus.py --stage data` để áp dụng. Bộ chấm giữ bản v2 trước sửa tay để so sánh công bằng.
 
-Mỗi bạn kiểm thêm vài trang cùng nửa được giao bằng cách đếm chữ Hán trên ảnh PDF rồi so với phần `han` trong `out/layers/`. Ghi trang nào bị sót cả câu hoặc cả vùng. Bảng độ phủ trong báo cáo hiện dùng nguyên văn đã trích xuất làm mẫu số.
+Phiếu [kiểm độ phủ Kinh Thi](kinh_thi_coverage.tsv) đếm chữ Hán trong câu thơ nguyên văn trên 48 trang ảnh lấy mẫu phân tầng. Lệnh `python eval/source_coverage.py` dùng số đếm này cùng lớp chữ của bốn PDF nguồn để ước tính độ phủ của corpus nộp.

@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from corpus.align import Link
-from corpus.gold_review import (TASK_FIELDS, exact_long_thu_matches, import_reviews, interpret,
+from corpus.gold_review import (AUTO_DECISION, DECISION_SOURCE, TASK_FIELDS, exact_long_thu_matches, import_reviews, interpret,
                                kappa, review_metrics, write_tsv)
 from corpus.longthu import Section, build_viet_sections, han_line_chars, reading_clauses, section_anchors, vietnamese_clauses
 from corpus.longthu_align import (apply_boundary_options, boundary_options, gap_proposals, inline_reading_units,
@@ -19,6 +19,7 @@ from corpus.output import align_segments
 from corpus.quality import deduplicate
 from corpus.refine_prose import add_boundaries
 from corpus.segments import Segment, Unit
+from corpus.submission_eval import score_submission
 from corpus.woodblock import make_index, register
 
 
@@ -184,6 +185,33 @@ class FinalCorpusTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "nhãn người gán Codex"):
                 import_reviews(path, [row], [row], gold)
             self.assertFalse(gold.exists())
+
+    def test_auto_completed_vote_is_excluded_from_human_gold_and_agreement(self):
+        row = self.candidate()
+        task = {"sample": "sample", "stratum": "chung", "v1": row["id"], "v2": row["id"]}
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name)
+            (path / "tasks.json").write_text(json.dumps({"tasks": {"24120098": [task], "23120378": [task]}}))
+            written = {"ma_mau": "sample", "quyet_dinh": "accept"}
+            write_tsv(path / "24120098.tsv", TASK_FIELDS, [written])
+            write_tsv(path / "23120378.tsv", (*TASK_FIELDS, DECISION_SOURCE),
+                      [{**written, DECISION_SOURCE: AUTO_DECISION}])
+            reviewed, agreement = import_reviews(path, [row], [row], path / "gold.jsonl")
+            self.assertEqual(reviewed, [])
+            self.assertEqual(agreement["per_annotator"], {"24120098": 1, "23120378": 0})
+            self.assertEqual(agreement["shared_reviews"], 0)
+
+    def test_submission_counts_new_wrong_viet_page_at_same_han_anchor(self):
+        row = self.candidate()
+        row.update(file="mo_rong/Han.pdf", extra={"han_pdf_pages": [10], "viet_pdf_pages": [15],
+                                                 "viet_file": "mo_rong/Viet.pdf"})
+        review = {"task": {"sample": "sample", "v2": row["id"]}, "gold": row, "v2": True}
+        correct = dict(row, id="correct")
+        wrong = dict(row, id="wrong", extra=dict(row["extra"], viet_pdf_pages=[16]))
+        result, details = score_submission([wrong, correct], {row["id"]: row}, [review], [])
+        self.assertEqual(result["all_final"]["precision"], .5)
+        self.assertEqual(result["all_final"]["recall"], 1.)
+        self.assertEqual(details["human_gold"][0]["correct"], ["correct"])
 
     def test_alignment_can_be_correct_when_ocr_spelling_differs(self):
         row = self.candidate()

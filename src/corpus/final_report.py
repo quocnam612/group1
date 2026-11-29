@@ -11,12 +11,23 @@ def pct(n, d=1):
     return f"{n/d:.2%}" if n is not None and d else "chưa đo"
 
 
+def current_evaluation(folder, name, sha256):
+    path = folder / name
+    if path.is_file():
+        result = json.loads(path.read_text(encoding="utf-8"))
+        if result["final_sha256"] == sha256:
+            return result
+    return None
+
+
 def publish(out, review_dir):
     folder = out / "evaluation"
     metrics = json.loads((folder / "corpus_metrics.json").read_text(encoding="utf-8"))
     review = json.loads((folder / "gold_metrics.json").read_text(encoding="utf-8"))
     wood_file = folder / "long_thu_cer.json"
     wood = json.loads(wood_file.read_text(encoding="utf-8")) if wood_file.is_file() else None
+    submitted = current_evaluation(folder, "submission_metrics.json", metrics["final_sha256"])
+    coverage = current_evaluation(folder, "source_coverage.json", metrics["final_sha256"])
     before, revised, after = metrics["v1"], metrics["v2_before_dedup"], metrics["final"]
     long_thu = metrics.get("long_thu_realignment")
     paired_counts = dict(revised)
@@ -50,10 +61,35 @@ def publish(out, review_dir):
     kappa = agreement.get("cohen_kappa")
     pairs = agreement.get("per_annotator", {})
     pretty_kappa = f"{kappa:.3f}" if kappa is not None else "chưa tính được"
-    lines.extend(["", f"Nam {pairs.get('24120098', 0)}/100, Trí {pairs.get('23120378', 0)}/100. "
-                  f"Đã gán độc lập {agreement.get('shared_reviews', 0)}/30 mẫu chung; Cohen’s κ {pretty_kappa}.",
+    lines.extend(["", f"Bộ chấm đã nhập {pairs.get('24120098', 0)}/100 quyết định từ phiếu Nam "
+                  f"và {pairs.get('23120378', 0)}/100 từ phiếu Trí. "
+                  f"Đã ghép được {agreement.get('shared_reviews', 0)}/30 mẫu chung từ hai phiếu. "
+                  f"Cohen’s κ {pretty_kappa}.",
                   "Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.",
                   "Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8."])
+    if submitted and submitted["alignment"]:
+        lines.extend(["", "## Chấm trên corpus nộp", "",
+                      "| Bộ tham chiếu | Phạm vi | Precision | Recall |",
+                      "| --- | --- | ---: | ---: |"])
+        for prefix, sample in (("", "Gold đã chấm tay"), ("tri_", "Phiếu Trí điền theo từng hàng"),
+                               ("pooled_", "Hai phiếu gộp theo mã mẫu")):
+            for scope, label in (("main", "Phần chính"), ("extension", "Long Thư"), ("all", "Toàn bộ")):
+                if score := submitted["alignment"].get(f"{prefix}{scope}_final"):
+                    lines.append(f"| {sample} | {label} | {pct(score['precision'])} "
+                                 f"({score['correct_predictions']}/{score['reviewed_predictions']}) | {pct(score['recall'])} "
+                                 f"({score['gold_found']}/{score['gold_pairs']}) |")
+        lines.extend(["", "Dùng lại kết quả chấm cho các cặp v2 giữ nguyên. Với cặp mới, chọn ứng viên cấp câu "
+                      "theo trang và chữ Hán, sau đó kiểm hai vế, loại dịch và trang Việt. "
+                      "Một phần gold Long Thư đã được dùng khi chỉnh ranh giới."])
+        if pooled := submitted.get("pooled"):
+            matching = pooled["both_correct"] + pooled["both_incorrect"]
+            k = pooled["cohen_kappa_mixed"]
+            pretty = f"{k:.3f}" if k is not None else "chưa xác định"
+            lines.extend(["", f"Bộ gộp dùng {pooled['human_samples']} quyết định đã chấm tay và "
+                          f"{pooled['automatic_samples']} quyết định điền theo hàng. Với mẫu chung, ưu tiên quyết định đã chấm tay. "
+                          f"Nhãn đúng hoặc sai ghép trùng nhau ở {matching}/{pooled['shared_samples']} mẫu chung. "
+                          f"Cohen’s κ của phép đối chiếu này là {pretty}, tính giữa phiếu Nam và các nhãn điền theo hàng."])
+        lines.append("[Số liệu và ID từng mẫu](evaluation/submission_metrics.json)")
     draft_file = folder / "tri_draft_metrics.json"
     if draft_file.is_file() and tri_draft_path(review_dir).is_file():
         draft = json.loads(draft_file.read_text(encoding="utf-8"))
@@ -109,8 +145,7 @@ def publish(out, review_dir):
             old, new = exact["v2"], exact["realigned"]
             lines.extend(["", f"Trong {new['gold_pairs']} cặp gold Long Thư đã xác nhận, số cặp tự động khớp "
                           f"hai vế và trang nguồn là {old['matches']} ở v2 và {new['matches']} ở bản căn mới. "
-                          "Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR. "
-                          "Precision của bản căn mới cần chấm thêm trên chính các dự đoán mới."])
+                          "Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR."])
     else:
         lines.append("Ghép theo quyển và mốc tiêu đề, rồi dùng Gale–Church với mốc từ vựng. "
                      "Hai PDF có hệ phân trang riêng, lưu trong `extra.han_pdf_pages` và `extra.viet_pdf_pages`.")
@@ -119,10 +154,17 @@ def publish(out, review_dir):
     for book, source_count in metrics["source_han_extracted"].items():
         lines.append(f"| {book} | {after[book]['pairs']} | {metrics['source_han_retained'][book]}/{source_count} | "
                      f"{pct(paired_counts[book]['han_paired'], source_count)} |")
-    lines.append("")
-    lines.append("Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. "
-                 "Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng. "
-                 "Độ phủ trên bản in cần đối chiếu thêm để phát hiện vùng bị bỏ sót lúc trích xuất.")
+    lines.extend(["", "Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. "
+                  "Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng."])
+    if coverage:
+        scan = coverage["books"]["Kinh Thi (Quyển I)"]
+        lines.extend(["", "## Độ phủ chữ Hán theo PDF nguồn", "",
+                      f"Ước tính **{pct(coverage['coverage'])}** với {coverage['retained_chars']:,}/"
+                      f"{coverage['source_chars']:,} vị trí chữ Hán. "
+                      f"Đếm glyph Hán trên bốn PDF có lớp chữ và đối chiếu {scan['sample_pages']}/"
+                      f"{scan['source_pages']} trang ảnh Kinh Thi theo bốn tầng. "
+                      "Bản khắc gỗ Long Thư được dùng để đối chiếu OCR.",
+                      "[Số liệu nguồn và danh sách trang kiểm tra](evaluation/source_coverage.json)"])
     if wood:
         found = sum(s["status"] == "automatic_match" for s in wood["samples"])
         lines.extend(["", "## CER chữ Hán bản khắc gỗ Long Thư", "",

@@ -1,0 +1,2394 @@
+{
+  "sampling": "source anchors from frozen review tasks; only sentence proposals at the reviewed anchors",
+  "method": "reuse checked labels for unchanged IDs; locate changed proposals by Han text and PDF page; compare both printed sides, translation type and both PDF page ranges",
+  "before_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
+  "after_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
+  "final_sha256": "806dba8c63b843bb7ebc04d46518fe79e58f4a3f5a394a633832cddd50f5fe9f",
+  "agreement": {
+    "per_annotator": {
+      "24120098": 100,
+      "23120378": 100
+    },
+    "shared_reviews": 30,
+    "cohen_kappa": 1.0,
+    "shared_disputes_pending": [],
+    "gold_pairs": 170
+  },
+  "worksheet": {
+    "auto_cells": {
+      "quyet_dinh": 0,
+      "v2_dung": 0,
+      "v1_dung": 0
+    },
+    "auto_rows": 0,
+    "reserve_rows": 20
+  },
+  "pooled": null,
+  "alignment": {
+    "main_final": {
+      "reviewed_predictions": 131,
+      "correct_predictions": 129,
+      "gold_pairs": 136,
+      "gold_found": 129,
+      "precision": 0.9847328244274809,
+      "recall": 0.9485294117647058,
+      "without_sentence_proposal": 6,
+      "tied_anchors": 1
+    },
+    "extension_final": {
+      "reviewed_predictions": 34,
+      "correct_predictions": 22,
+      "gold_pairs": 34,
+      "gold_found": 22,
+      "precision": 0.6470588235294118,
+      "recall": 0.6470588235294118,
+      "without_sentence_proposal": 2,
+      "tied_anchors": 2
+    },
+    "all_final": {
+      "reviewed_predictions": 165,
+      "correct_predictions": 151,
+      "gold_pairs": 170,
+      "gold_found": 151,
+      "precision": 0.9151515151515152,
+      "recall": 0.888235294117647,
+      "without_sentence_proposal": 8,
+      "tied_anchors": 3
+    }
+  },
+  "cases": {
+    "human_gold": [
+      {
+        "sample": "g-g1-kinh-thi-96ad804e93eb",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-96ad804e93eb"
+        ],
+        "correct": [
+          "g1-kinh-thi-96ad804e93eb"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-c092c7cccca3",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-c092c7cccca3"
+        ],
+        "correct": [
+          "g1-kinh-thi-c092c7cccca3"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-1d50346bb80f",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-1d50346bb80f"
+        ],
+        "correct": [
+          "g1-kinh-thi-1d50346bb80f"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-6ed3239ac327",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-6ed3239ac327"
+        ],
+        "correct": [
+          "g1-kinh-thi-6ed3239ac327"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-4abb67890b5c",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-4abb67890b5c"
+        ],
+        "correct": [
+          "g1-kinh-thi-4abb67890b5c"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-e755ecc2253c",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-e755ecc2253c"
+        ],
+        "correct": [
+          "g1-kinh-thi-e755ecc2253c"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-07213fdf05e5",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-07213fdf05e5"
+        ],
+        "correct": [
+          "g1-kinh-thi-07213fdf05e5"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-3c3519e7cb18",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-3c3519e7cb18"
+        ],
+        "correct": [
+          "g1-kinh-thi-3c3519e7cb18"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-c0a82452cb7c",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-c0a82452cb7c"
+        ],
+        "correct": [
+          "g1-kinh-thi-c0a82452cb7c"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-448198743c41",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-448198743c41"
+        ],
+        "correct": [
+          "g1-kinh-thi-448198743c41"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-20b8f42b0333",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-kinh-thi-3bc967fe4487",
+          "g1-kinh-thi-ebdc73f268a0"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-kinh-thi-8d066628fb38",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-8d066628fb38"
+        ],
+        "correct": [
+          "g1-kinh-thi-8d066628fb38"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-bd9cbb2c5809",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-bd9cbb2c5809"
+        ],
+        "correct": [
+          "g1-kinh-thi-bd9cbb2c5809"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-afb0c855435b",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-afb0c855435b"
+        ],
+        "correct": [
+          "g1-kinh-thi-afb0c855435b"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-26b3a43d261f",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-26b3a43d261f"
+        ],
+        "correct": [
+          "g1-kinh-thi-26b3a43d261f"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-1948fc0b5d47",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-1948fc0b5d47"
+        ],
+        "correct": [
+          "g1-kinh-thi-1948fc0b5d47"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-eb1b990f709b",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-eb1b990f709b"
+        ],
+        "correct": [
+          "g1-kinh-thi-eb1b990f709b"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-094b9e1b07aa",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-094b9e1b07aa"
+        ],
+        "correct": [
+          "g1-kinh-thi-094b9e1b07aa"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-d9f1c0ace315",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-d9f1c0ace315"
+        ],
+        "correct": [
+          "g1-kinh-thi-d9f1c0ace315"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-cb890135fd2d",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-cb890135fd2d"
+        ],
+        "correct": [
+          "g1-vi-chanh-cb890135fd2d"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-204458d13756",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-vi-chanh-b7b00cde4b17",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-vi-chanh-6d136cc158a7",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-6d136cc158a7"
+        ],
+        "correct": [
+          "g1-vi-chanh-6d136cc158a7"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-fd6ec0dc8ba4",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-fd6ec0dc8ba4"
+        ],
+        "correct": [
+          "g1-vi-chanh-fd6ec0dc8ba4"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-a06c6f818b9f",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-a06c6f818b9f"
+        ],
+        "correct": [
+          "g1-vi-chanh-a06c6f818b9f"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-92d6b55f41b8",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-92d6b55f41b8"
+        ],
+        "correct": [
+          "g1-vi-chanh-92d6b55f41b8"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-6ccad203fa95",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-6ccad203fa95"
+        ],
+        "correct": [
+          "g1-vi-chanh-6ccad203fa95"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-0d4814a7bc2a",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-0d4814a7bc2a"
+        ],
+        "correct": [
+          "g1-vi-chanh-0d4814a7bc2a"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-4f3e85b646f4",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-4f3e85b646f4"
+        ],
+        "correct": [
+          "g1-vi-chanh-4f3e85b646f4"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-95590bc4fa3e",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-95590bc4fa3e"
+        ],
+        "correct": [
+          "g1-vi-chanh-95590bc4fa3e"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-f3603e49ca41",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-f3603e49ca41"
+        ],
+        "correct": [
+          "g1-vi-chanh-f3603e49ca41"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-0ae6274eb16d",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-0ae6274eb16d"
+        ],
+        "correct": [
+          "g1-vi-chanh-0ae6274eb16d"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-76a048704a05",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-76a048704a05"
+        ],
+        "correct": [
+          "g1-vi-chanh-76a048704a05"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-86f3a982ca22",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-86f3a982ca22"
+        ],
+        "correct": [
+          "g1-vi-chanh-86f3a982ca22"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-210a8433b421",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-210a8433b421"
+        ],
+        "correct": [
+          "g1-vi-chanh-210a8433b421"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-14094f496614",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-14094f496614"
+        ],
+        "correct": [
+          "g1-vi-chanh-14094f496614"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-6f608655169a",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-6f608655169a"
+        ],
+        "correct": [
+          "g1-vi-chanh-6f608655169a"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-0fd303caf3d3",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-0fd303caf3d3"
+        ],
+        "correct": [
+          "g1-vi-chanh-0fd303caf3d3"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-1ffbda689318",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-1ffbda689318"
+        ],
+        "correct": [
+          "g1-vi-chanh-1ffbda689318"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-932b005787f2",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-932b005787f2"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-932b005787f2"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-bfb5fa559c5e",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-bfb5fa559c5e"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-bfb5fa559c5e"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-76ab04f9dee1",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-76ab04f9dee1"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-76ab04f9dee1"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-e6d5c0972374",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-e6d5c0972374"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-e6d5c0972374"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-aaa29c82b600",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-aaa29c82b600"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-aaa29c82b600"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7932e4999539",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-7932e4999539"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-7932e4999539"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7f7efd9cc5c1",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-7f7efd9cc5c1"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-7f7efd9cc5c1"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-6debde6c44d7",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-6debde6c44d7"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-6debde6c44d7"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-1a8e15b324b6",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-1a8e15b324b6"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-1a8e15b324b6"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-946a9c777e0f",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-946a9c777e0f"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-946a9c777e0f"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-a6dd2bcbc2e7",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-a6dd2bcbc2e7"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-a6dd2bcbc2e7"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-0ef497ebd666",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-0ef497ebd666"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-0ef497ebd666"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-a77154d7a3a5",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-a77154d7a3a5"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-a77154d7a3a5"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-6da46bae66a3",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-6da46bae66a3"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-6da46bae66a3"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-cb58a5f82c84",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-cb58a5f82c84"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-cb58a5f82c84"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-21e0914fb38d",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-21e0914fb38d"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-21e0914fb38d"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-57391590ec8e",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-57391590ec8e"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-57391590ec8e"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-459c119b3988",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-459c119b3988"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-459c119b3988"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-84a7fca2571e",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-84a7fca2571e"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-84a7fca2571e"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-7e5d34d9c68b",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-7e5d34d9c68b"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-7e5d34d9c68b"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-011a23da28f4",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-011a23da28f4"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-011a23da28f4"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-6d83ad1cfcf6",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-6d83ad1cfcf6"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-6d83ad1cfcf6"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-eb5ecd3b6c24",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-eb5ecd3b6c24"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-eb5ecd3b6c24"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-2a82f2504b54",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-2a82f2504b54"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-2a82f2504b54"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c3f53af42cd1",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-c3f53af42cd1"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-c3f53af42cd1"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-6437fe738a1d",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-6437fe738a1d"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-6437fe738a1d"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-a81ef220399f",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-a81ef220399f"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-a81ef220399f"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-f9e5a741167a",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-f9e5a741167a"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-f9e5a741167a"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-292bd79bf94c",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-292bd79bf94c"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-292bd79bf94c"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-06dd532efefb",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-06dd532efefb"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-06dd532efefb"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-3a25e707c02a",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-3a25e707c02a"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-3a25e707c02a"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-7ed4c2ae0681",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-7ed4c2ae0681"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-7ed4c2ae0681"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c2811280805d",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-c2811280805d"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-c2811280805d"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c9cb71fe4862",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-c9cb71fe4862"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-c9cb71fe4862"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-f9ec42c0cd52",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-f9ec42c0cd52"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-f9ec42c0cd52"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-5dcf3514373f",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-5dcf3514373f"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-5dcf3514373f"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-a1860f92e8ee",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-a1860f92e8ee"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-a1860f92e8ee"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-2a7379f01106",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-2a7379f01106"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-2a7379f01106"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-69bd82aa439f",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-69bd82aa439f"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-69bd82aa439f"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-ece4f5d2fa76",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-ece4f5d2fa76"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-ece4f5d2fa76"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-eb3c5621aa00",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-4aad1f463264"
+        ],
+        "correct": [
+          "g1-long-thu-4aad1f463264"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-2b1960380c2e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-39281915ff06"
+        ],
+        "correct": [
+          "g1-long-thu-39281915ff06"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-61b25cdff8d5",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-5e645198664d"
+        ],
+        "correct": [
+          "g1-long-thu-5e645198664d"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-cf1d5c743ba4",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-f08415aec006"
+        ],
+        "correct": [
+          "g1-long-thu-f08415aec006"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-1c8bc4973011",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-fb10c9f5b7bd"
+        ],
+        "correct": [
+          "g1-long-thu-fb10c9f5b7bd"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-1e2fff039256",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-c2343ab2d955"
+        ],
+        "correct": [
+          "g1-long-thu-c2343ab2d955"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-d18229028601",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-6c01f1a07369"
+        ],
+        "correct": [
+          "g1-long-thu-6c01f1a07369"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-2ad451168196",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-1702aa06b478"
+        ],
+        "correct": [
+          "g1-long-thu-1702aa06b478"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-33211f26140e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-205ec6cae36b"
+        ],
+        "correct": [
+          "g1-long-thu-205ec6cae36b"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-de187581d3e9",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-f979c2ea5f3b"
+        ],
+        "correct": [
+          "g1-long-thu-f979c2ea5f3b"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-50263755246e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-7e17f86c4bca"
+        ],
+        "correct": [
+          "g1-long-thu-7e17f86c4bca"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-12f2fe617e1e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-1c0f68a61bce"
+        ],
+        "correct": [
+          "g1-long-thu-1c0f68a61bce"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-bbd9213efba9",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-d1da37146905"
+        ],
+        "correct": [
+          "g1-long-thu-d1da37146905"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-aa32d077a53e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-5d8e0f8c6eb5"
+        ],
+        "correct": [
+          "g1-long-thu-5d8e0f8c6eb5"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-c09ff7aa9aee",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-d74b263a4692"
+        ],
+        "correct": [
+          "g1-long-thu-d74b263a4692"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-da65b3feed91",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-979f86a9c239"
+        ],
+        "correct": [
+          "g1-long-thu-979f86a9c239"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-1f11598cd03c",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-8149ea8e50dd"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-6636448c7c62",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-8d15bc79e66d"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-fe1b558dcb33",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-d81763a3c595"
+        ],
+        "correct": [
+          "g1-long-thu-d81763a3c595"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-6f814f5efee5",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-598524c1edaa"
+        ],
+        "correct": [
+          "g1-long-thu-598524c1edaa"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-1a4506f44f2d",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-1a4506f44f2d"
+        ],
+        "correct": [
+          "g1-kinh-thi-1a4506f44f2d"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-59c3868b7d47",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-59c3868b7d47"
+        ],
+        "correct": [
+          "g1-kinh-thi-59c3868b7d47"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-e5eb1550789f",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-e5eb1550789f"
+        ],
+        "correct": [
+          "g1-kinh-thi-e5eb1550789f"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-ef539678b874",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-kinh-thi-6f186d4cb22d",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-kinh-thi-a91906bdc99f",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-a91906bdc99f"
+        ],
+        "correct": [
+          "g1-kinh-thi-a91906bdc99f"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-703973040d4d",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-703973040d4d"
+        ],
+        "correct": [
+          "g1-kinh-thi-703973040d4d"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-fd2ac3418a7b",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-fd2ac3418a7b"
+        ],
+        "correct": [
+          "g1-kinh-thi-fd2ac3418a7b"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-d4498e423564",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-d4498e423564"
+        ],
+        "correct": [
+          "g1-kinh-thi-d4498e423564"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-b1fdb43e89a4",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-b1fdb43e89a4"
+        ],
+        "correct": [
+          "g1-kinh-thi-b1fdb43e89a4"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-015ee9f01634",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-015ee9f01634"
+        ],
+        "correct": [
+          "g1-kinh-thi-015ee9f01634"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-3fa088e2ad42",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-3fa088e2ad42"
+        ],
+        "correct": [
+          "g1-kinh-thi-3fa088e2ad42"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-a84d51098f22",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-a84d51098f22"
+        ],
+        "correct": [
+          "g1-kinh-thi-a84d51098f22"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-89f695e76a10",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-89f695e76a10"
+        ],
+        "correct": [
+          "g1-kinh-thi-89f695e76a10"
+        ]
+      },
+      {
+        "sample": "g-g1-kinh-thi-4f91103b8b00",
+        "book": "Kinh Thi (Quyển I)",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-kinh-thi-4f91103b8b00"
+        ],
+        "correct": [
+          "g1-kinh-thi-4f91103b8b00"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-b0b8ed1fab4b",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-b0b8ed1fab4b"
+        ],
+        "correct": [
+          "g1-vi-chanh-b0b8ed1fab4b"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-a6ebfbf17e9c",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-a6ebfbf17e9c"
+        ],
+        "correct": [
+          "g1-vi-chanh-a6ebfbf17e9c"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-4f9c6120169e",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-4f9c6120169e"
+        ],
+        "correct": [
+          "g1-vi-chanh-4f9c6120169e"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-6f96468bba72",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-6f96468bba72"
+        ],
+        "correct": [
+          "g1-vi-chanh-6f96468bba72"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-d9526c7232bd",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-d9526c7232bd"
+        ],
+        "correct": [
+          "g1-vi-chanh-d9526c7232bd"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-aacf352aa18d",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-aacf352aa18d"
+        ],
+        "correct": [
+          "g1-vi-chanh-aacf352aa18d"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-2442873a7ced",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-2442873a7ced"
+        ],
+        "correct": [
+          "g1-vi-chanh-2442873a7ced"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-84c3dddabde9",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-84c3dddabde9"
+        ],
+        "correct": [
+          "g1-vi-chanh-84c3dddabde9"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-2eed333da29a",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-2eed333da29a"
+        ],
+        "correct": [
+          "g1-vi-chanh-2eed333da29a"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-6271c3289aa3",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-vi-chanh-685afabc6306",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-685afabc6306"
+        ],
+        "correct": [
+          "g1-vi-chanh-685afabc6306"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-a0a65728e4a1",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-vi-chanh-ac5738fde901",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-ac5738fde901"
+        ],
+        "correct": [
+          "g1-vi-chanh-ac5738fde901"
+        ]
+      },
+      {
+        "sample": "g-g1-vi-chanh-83b401aed235",
+        "book": "Vi Chánh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-vi-chanh-83b401aed235"
+        ],
+        "correct": [
+          "g1-vi-chanh-83b401aed235"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-158b814588ca",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-158b814588ca"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-158b814588ca"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-453d3512c9a6",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-453d3512c9a6"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-453d3512c9a6"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-b43774baff5f",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-b43774baff5f"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-b43774baff5f"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-f7663465dec6",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-f7663465dec6"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-f7663465dec6"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-c38fb990d54f",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-c38fb990d54f"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-c38fb990d54f"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-36fa910b63d9",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-36fa910b63d9"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-36fa910b63d9"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-f26860686a65",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-f26860686a65"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-f26860686a65"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-846b3f0d1fd0",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-846b3f0d1fd0"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-846b3f0d1fd0"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-cf9cdd0f5e21",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-cf9cdd0f5e21"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-cf9cdd0f5e21"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-2b898afc745b",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-2b898afc745b"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-2b898afc745b"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-75b6bbc2eb90",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-75b6bbc2eb90"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-75b6bbc2eb90"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-d3c335f8bf6f",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-d3c335f8bf6f"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-d3c335f8bf6f"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-4df05fc4fa31",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-4df05fc4fa31"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-4df05fc4fa31"
+        ]
+      },
+      {
+        "sample": "g-g1-dao-duc-kinh-52c489cc830a",
+        "book": "Đạo Đức Kinh",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-dao-duc-kinh-52c489cc830a"
+        ],
+        "correct": [
+          "g1-dao-duc-kinh-52c489cc830a"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-f01ce1fdb3bd",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-f01ce1fdb3bd"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-f01ce1fdb3bd"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-007833ab697d",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-007833ab697d"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-007833ab697d"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-05d4501d7d24",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-05d4501d7d24"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-05d4501d7d24"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-bd11bc363743",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-bd11bc363743"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-bd11bc363743"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c2e32e0be58c",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-c2e32e0be58c"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-c2e32e0be58c"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-de0db7bf9ceb",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-de0db7bf9ceb"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-de0db7bf9ceb"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-b53e54d380be",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-b53e54d380be"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-b53e54d380be"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-37751b8b8eb3",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-37751b8b8eb3"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-37751b8b8eb3"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-88c7aa02ff84",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-88c7aa02ff84"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-88c7aa02ff84"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-c5bedf41a19c",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-c5bedf41a19c"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-c5bedf41a19c"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-474b117919fe",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-474b117919fe"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-474b117919fe"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-e5341ce8eaef",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-e5341ce8eaef"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-e5341ce8eaef"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-7221c0b81304",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-7221c0b81304"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-7221c0b81304"
+        ]
+      },
+      {
+        "sample": "g-g1-tang-quang-hien-van-39c55cce03c4",
+        "book": "Tăng Quảng Hiền Văn",
+        "extension": false,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": true,
+        "predictions": [
+          "g1-tang-quang-hien-van-39c55cce03c4"
+        ],
+        "correct": [
+          "g1-tang-quang-hien-van-39c55cce03c4"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-28e591579ddd",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-c7423df0d1f6"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-15dce22ef0f0",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-f4ebdd58e7a6"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-f64bceffa44f",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-7c62e65359cb"
+        ],
+        "correct": [
+          "g1-long-thu-7c62e65359cb"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-9bfb3062bb2e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-569fee5dc29a"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-0ae22cf66384",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-ca75159a4f46"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-8b08b82dc63e",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-855e02a9f420",
+          "g1-long-thu-a2dbf227a955"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-7464138214f1",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-2036b096ce19"
+        ],
+        "correct": [
+          "g1-long-thu-2036b096ce19"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-45c11021a5b2",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-d5f5a3c6bbf5"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-6047acc3fd25",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-4534c4a43558",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-e87cf3ca7883"
+        ],
+        "correct": [
+          "g1-long-thu-e87cf3ca7883"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-9b45f61a0b37",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-53bdd24cc738",
+          "g1-long-thu-5b20eafcbfd1"
+        ],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-4c81bd7ada5d",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [],
+        "correct": []
+      },
+      {
+        "sample": "g-g1-long-thu-43e5637a0d0a",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": true,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-2525e8fd7bbd"
+        ],
+        "correct": [
+          "g1-long-thu-2525e8fd7bbd"
+        ]
+      },
+      {
+        "sample": "g-g1-long-thu-a25682a4e2bb",
+        "book": "Long Thư Tịnh Độ Văn",
+        "extension": true,
+        "reference": true,
+        "gold_found": false,
+        "reused_v2_decision": false,
+        "predictions": [
+          "g1-long-thu-8600ff5aa9f1"
+        ],
+        "correct": []
+      }
+    ],
+    "tri_worksheet": [],
+    "pooled_worksheet": []
+  }
+}

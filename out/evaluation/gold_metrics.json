@@ -1,47 +1,47 @@
 {
   "sampling": "shared source-window tasks with explicitly reviewed candidate IDs",
-  "human_review_complete": false,
+  "human_review_complete": true,
   "agreement": {
     "per_annotator": {
       "24120098": 100,
-      "23120378": 0
+      "23120378": 100
     },
-    "shared_reviews": 0,
-    "cohen_kappa": null,
+    "shared_reviews": 30,
+    "cohen_kappa": 1.0,
     "shared_disputes_pending": [],
-    "gold_pairs": 70
+    "gold_pairs": 170
   },
   "alignment": {
     "main_v1": {
-      "correct_predictions": 48,
-      "reviewed_predictions": 50,
-      "gold_found": 48,
-      "gold_pairs": 56,
-      "precision": 0.96,
-      "recall": 0.8571428571428571
+      "correct_predictions": 114,
+      "reviewed_predictions": 116,
+      "gold_found": 114,
+      "gold_pairs": 136,
+      "precision": 0.9827586206896551,
+      "recall": 0.8382352941176471
     },
     "main_v2": {
-      "correct_predictions": 53,
-      "reviewed_predictions": 53,
-      "gold_found": 53,
-      "gold_pairs": 56,
+      "correct_predictions": 129,
+      "reviewed_predictions": 129,
+      "gold_found": 129,
+      "gold_pairs": 136,
       "precision": 1.0,
-      "recall": 0.9464285714285714
+      "recall": 0.9485294117647058
     },
     "extension_v2": {
-      "correct_predictions": 3,
-      "reviewed_predictions": 12,
-      "gold_found": 3,
-      "gold_pairs": 14,
-      "precision": 0.25,
-      "recall": 0.21428571428571427
+      "correct_predictions": 7,
+      "reviewed_predictions": 30,
+      "gold_found": 7,
+      "gold_pairs": 34,
+      "precision": 0.23333333333333334,
+      "recall": 0.20588235294117646
     },
     "all_v2": {
-      "correct_predictions": 56,
-      "reviewed_predictions": 65,
-      "gold_found": 56,
-      "gold_pairs": 70,
-      "precision": 0.8615384615384616,
+      "correct_predictions": 136,
+      "reviewed_predictions": 159,
+      "gold_found": 136,
+      "gold_pairs": 170,
+      "precision": 0.8553459119496856,
       "recall": 0.8
     }
   },

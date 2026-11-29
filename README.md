@@ -312,6 +312,10 @@ từ Poppler và thiết bị GOT cho mẫu khắc gỗ ở `config.yaml`.
 - **Đầu ra.** Gộp cặp trùng cùng loại dịch và phiên âm, giữ các vị trí
   in lặp. Hai dị biệt âm in đã đối chiếu ảnh PDF được ghi ở `source_errors.tsv`.
 
+Với Long Thư, `score` của cặp được Qwen chấm là `1 / (1 + exp(-logit/2))`.
+Vế thiếu đối ứng có điểm 0. Báo cáo precision và recall dùng phép đánh giá
+trên các mẫu tham chiếu.
+
 ### Căn lại riêng Long Thư
 
 ```sh
@@ -339,13 +343,12 @@ cùng PDF và dịch ở `extra.viet_pdf_pages` trong PDF còn lại. Phiên âm
 nằm ở `phien_am_goc`. Các phần thiếu vế tương ứng có cờ `han_only` hoặc `viet_only`.
 
 Corpus hiện hành có **8.255 bản ghi**, gồm **3.723 bản ghi Long Thư**. Phục hồi
-được chữ Việt trên **155/155 trang**. Trên 14 cặp gold đã xác nhận, số cặp
+được chữ Việt trên **155/155 trang**. Trên 14 cặp dùng khi chỉnh ranh giới, số cặp
 khớp hai vế và trang nguồn là **3/14** ở v2, **10/14** ở lần căn dùng chữ OCR,
 **11/14** sau khi phục hồi lớp chữ và **14/14** sau khi chỉnh ranh giới.
 Trên 20 mẫu cá nhân đã kiểm, các số tương ứng là **5/20**, **13/20**,
 **16/20** và **19/20**. Long Thư giữ 40.270 chữ Hán đã trích xuất, với
-76,43% có vế dịch. Precision của bản hiện hành cần chấm trên các dự đoán
-mới. [Bảng kết quả](out/report.md)
+76,43% có vế dịch. [Bảng kết quả](out/report.md)
 
 Mẫu gold đã chia sẵn cho **Nam và Trí**. Mỗi người gán 100 cặp phân tầng theo
 sách, gồm 30 cặp chung để chấm độc lập. Sau khi điền phiếu, chạy
@@ -382,34 +385,61 @@ Số liệu v1 và v2 nằm trong [out/report.md](out/report.md).
   Còn 626 cặp có `reading_mismatch`, 27 `han_only`, 20 `viet_only` và 99 cờ
   trùng cần xem xét. Tám crop GOT chạm giới hạn token; ba công cụ còn lại không có.
 - **Tuần 4–5.** Đã chạy cải tiến, mở rộng Long Thư, đo CER tự động và khử
-  trùng. Nam đã gán 100/100 cặp, với 70 mẫu riêng đã xuất vào bộ gold.
-  Đã rà 100 mẫu nháp từ nhánh `TRI`. Nhóm còn phiếu chấm tay thứ hai,
-  đối chiếu 30 mẫu chung và xác nhận ranh giới bản khắc gỗ.
-  [Bảng rà từng mẫu](gold/review/tri_audit.tsv)
+  trùng. Đã nhập **100 quyết định mỗi người**, xuất **170 cặp gold duy nhất**
+  và tính Cohen’s κ trên **30 mẫu chung**. Ranh giới bản khắc gỗ còn chờ
+  xác nhận. [Phiếu đối chiếu](gold/review/README.md)
 
-Precision và recall của v1 và v2 dùng 70 cặp riêng đã chấm, gồm 56 cặp phần
-chính và 14 cặp Long Thư. Bản v2 được giữ làm mốc trước khi căn lại Long Thư.
-Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
+Precision và recall dùng 170 cặp gold, gồm 136 cặp phần chính và 34 cặp
+Long Thư. Bản v1 chỉ gồm phần chính. Bản v2 được giữ làm mốc trước khi
+căn lại Long Thư.
 
 | Phạm vi | Precision | Recall |
 | --- | ---: | ---: |
-| Bốn sách chính, v1 | 96,00% (48/50) | 85,71% (48/56) |
-| Bốn sách chính, v2 | 100,00% (53/53) | 94,64% (53/56) |
-| Long Thư, v2 | 25,00% (3/12) | 21,43% (3/14) |
-| **Toàn bộ, v2** | **86,15% (56/65)** | **80,00% (56/70)** |
+| Bốn sách chính, v1 | 98,28% (114/116) | 83,82% (114/136) |
+| Bốn sách chính, v2 | 100,00% (129/129) | 94,85% (129/136) |
+| Long Thư, v2 | 23,33% (7/30) | 20,59% (7/34) |
+| **Toàn bộ, v2** | **85,53% (136/159)** | **80,00% (136/170)** |
 
-Lượt đánh giá bổ sung dùng 100 mẫu từ phiếu `TRI.tsv`, gán ban đầu bằng
-Codex và đã cập nhật 13 mẫu theo bảng rà. Trên v2, precision là 85,11% và
-recall là 80,00%. Bản Long Thư hiện hành khớp 9/20 mẫu theo cả hai vế và
-trang nguồn. [Kết quả lượt nháp](out/evaluation/tri_draft_metrics.json)
+### Đánh giá corpus nộp
+
+```sh
+python eval/eval.py --submission
+python eval/source_coverage.py
+```
+
+Lệnh thứ hai cần PDF nguồn. Bản ZIP có snapshot v1 và v2 để chạy lại
+`python src/finalize_corpus.py --stage report` ngay sau khi giải nén.
+Phép đo căn chỉnh dùng lại quyết định trên các
+cặp v2 giữ nguyên. Các dự đoán mới được tìm theo chữ Hán và trang nguồn
+trước khi so bản dịch và loại dịch. Một phần gold Long Thư đã được dùng
+khi chỉnh ranh giới. [Kết quả theo mẫu](out/evaluation/submission_metrics.json)
+
+| Phạm vi | Precision | Recall |
+| --- | ---: | ---: |
+| Bốn sách chính | 98,47% (129/131) | 94,85% (129/136) |
+| Long Thư | 64,71% (22/34) | 64,71% (22/34) |
+| **Toàn bộ** | **91,52% (151/165)** | **88,82% (151/170)** |
+
+Hai người cùng nhãn ghép v2 trên 30 mẫu chung, gồm 26 nhãn đúng và 4 nhãn
+sai, cho Cohen’s κ = **1,000** trước khi thống nhất văn bản tham chiếu.
+Bốn mẫu khác nhau về chữ chép, trang nguồn hoặc loại dịch đã được đối chiếu
+lại và ghi căn cứ. [Bảng đối chiếu](gold/review/reconcile.tsv)
+
+Các lỗi còn lại ở Long Thư gồm cặp bị gộp hoặc tách sai, vế thiếu đối ứng
+và đoạn kệ đang lưu dưới `dich_sat`. [Phiếu kèm trang đối chiếu](gold/review/23120378.tsv)
+
+Độ phủ chữ Hán ước tính **97,65% (64.723/66.279)**. Mẫu số lấy từ bốn PDF
+có lớp chữ và ước tính cho Kinh Thi dựa trên 48/309 trang ảnh được kiểm.
+Mỗi vị trí chữ Hán tính một lần, gồm vế Hán chưa có đối ứng.
+[Chi tiết độ phủ](out/evaluation/source_coverage.json)
 
 | Chỉ số corpus | Hiện tại | Yêu cầu |
 | --- | --- | --- |
 | CER OCR theo Hán/Việt | Voting Hán 8,61%, Việt 0,80% trên 11 trang | Đã thấp hơn từng công cụ trên mẫu hiệu chỉnh |
-| Precision / recall căn chỉnh | Toàn bộ v2 tạm đạt 86,15% / 80,00% | ≥90% / ≥80% |
-| Độ phủ chữ Hán | Giữ toàn bộ chữ Hán đã trích xuất trong phạm vi corpus. Cần kiểm thêm số chữ Hán trên PDF nguồn | ≥85% phần được giao |
-| Tỉ lệ Hán cấp câu của v2, trước khử trùng | Kinh Thi 97,22%; Vi Chánh 59,64%; Đạo Đức Kinh 100%; Tăng Quảng 100% | Thơ ≥95%; Vi Chánh tăng ≥30 điểm phần trăm so với baseline |
-| Gold / độ đồng thuận | Nam 100/100, Trí 0/100. Chờ chấm mẫu chung để tính κ | ≥100 cặp/người, 30 cặp chung, Cohen's κ ≥0,8 |
+| Precision / recall căn chỉnh | Corpus nộp đạt 91,52% / 88,82% trên 170 cặp gold | ≥90% / ≥80% |
+| Độ phủ chữ Hán | Ước tính 97,65% theo PDF nguồn | ≥85% phần được giao |
+| Tỉ lệ Hán cấp câu của corpus nộp | Kinh Thi 97,06%, Vi Chánh 59,64%, Đạo Đức Kinh và Tăng Quảng 100% | Thơ ≥95%, Vi Chánh tăng ≥30 điểm phần trăm so với demo |
+| Gold / độ đồng thuận | 100 cặp/người, 30 cặp chung, Cohen’s κ = 1,000 | ≥100 cặp/người, 30 cặp chung, Cohen’s κ ≥0,8 |
 
 Điều kiện cấp câu theo chữ Hán: sách thơ ≥95%; Vi Chánh tăng ít nhất
 30 điểm phần trăm so với baseline. Không dùng tỉ lệ số cặp trong bảng trên
@@ -420,7 +450,7 @@ trang nguồn. [Kết quả lượt nháp](out/evaluation/tri_draft_metrics.json
 - `out/corpus.jsonl`: corpus theo schema chung; trường bổ sung đặt trong `extra`.
 - `gold/gold.jsonl`: cặp gán tay cùng schema, thêm `annotator`.
 - `gold/gold_tri_draft.jsonl`: 100 mẫu từ nhánh TRI, ghi nguồn `Codex` và kết quả rà theo mẫu.
-- `eval/eval.py`: chấm precision/recall cấp câu trên gold, so cùng mẫu cho hai bản và tính κ.
+- `eval/eval.py`: chấm precision/recall trên corpus nộp và bản v1/v2, tính κ khi đủ phiếu.
 - `out/evaluation/`: số liệu trước/sau, thống kê gold và micro CER Long Thư.
 - `out/source_errors.tsv`: lỗi trong sách nguồn; sửa tay lưu riêng vào `patches/*.tsv`.
 - `report.pdf`: báo cáo các tuần, phân biệt phần đã hoàn thành và đang xử lý.

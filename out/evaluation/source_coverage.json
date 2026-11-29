@@ -1,0 +1,328 @@
+{
+  "final_sha256": "806dba8c63b843bb7ebc04d46518fe79e58f4a3f5a394a633832cddd50f5fe9f",
+  "scan_counts_sha256": "e148020803087c870d4558b35d8210a59283b774cdcf99e77635b3bb68029b41",
+  "books": {
+    "Kinh Thi (Quyển I)": {
+      "source_chars": 5067,
+      "retained_chars": 5067,
+      "method": "PDF image counts of numbered Han verses, stratified difference estimate",
+      "estimated": true,
+      "sample_seed": 42,
+      "sample_pages": 48,
+      "source_pages": 309,
+      "estimated_unextracted_chars": 0,
+      "estimated_surplus_extracted_chars": 0,
+      "strata": {
+        "0": {
+          "population_pages": 43,
+          "sample": [
+            {
+              "pdf_page": 43,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 68,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 79,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 105,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 125,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 126,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 179,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 181,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 203,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 266,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 288,
+              "han_source": 0,
+              "han_extracted": 0
+            },
+            {
+              "pdf_page": 325,
+              "han_source": 0,
+              "han_extracted": 0
+            }
+          ]
+        },
+        "1-12": {
+          "population_pages": 43,
+          "sample": [
+            {
+              "pdf_page": 45,
+              "han_source": 12,
+              "han_extracted": 12
+            },
+            {
+              "pdf_page": 76,
+              "han_source": 11,
+              "han_extracted": 11
+            },
+            {
+              "pdf_page": 113,
+              "han_source": 3,
+              "han_extracted": 3
+            },
+            {
+              "pdf_page": 121,
+              "han_source": 12,
+              "han_extracted": 12
+            },
+            {
+              "pdf_page": 130,
+              "han_source": 12,
+              "han_extracted": 12
+            },
+            {
+              "pdf_page": 209,
+              "han_source": 12,
+              "han_extracted": 12
+            },
+            {
+              "pdf_page": 225,
+              "han_source": 4,
+              "han_extracted": 4
+            },
+            {
+              "pdf_page": 243,
+              "han_source": 4,
+              "han_extracted": 4
+            },
+            {
+              "pdf_page": 274,
+              "han_source": 4,
+              "han_extracted": 4
+            },
+            {
+              "pdf_page": 286,
+              "han_source": 4,
+              "han_extracted": 4
+            },
+            {
+              "pdf_page": 334,
+              "han_source": 8,
+              "han_extracted": 8
+            },
+            {
+              "pdf_page": 341,
+              "han_source": 12,
+              "han_extracted": 12
+            }
+          ]
+        },
+        "13-20": {
+          "population_pages": 131,
+          "sample": [
+            {
+              "pdf_page": 48,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 84,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 85,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 92,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 115,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 116,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 152,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 170,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 212,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 213,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 248,
+              "han_source": 16,
+              "han_extracted": 16
+            },
+            {
+              "pdf_page": 293,
+              "han_source": 20,
+              "han_extracted": 20
+            }
+          ]
+        },
+        "21+": {
+          "population_pages": 92,
+          "sample": [
+            {
+              "pdf_page": 57,
+              "han_source": 26,
+              "han_extracted": 26
+            },
+            {
+              "pdf_page": 87,
+              "han_source": 28,
+              "han_extracted": 28
+            },
+            {
+              "pdf_page": 104,
+              "han_source": 24,
+              "han_extracted": 24
+            },
+            {
+              "pdf_page": 180,
+              "han_source": 32,
+              "han_extracted": 32
+            },
+            {
+              "pdf_page": 199,
+              "han_source": 27,
+              "han_extracted": 27
+            },
+            {
+              "pdf_page": 219,
+              "han_source": 21,
+              "han_extracted": 21
+            },
+            {
+              "pdf_page": 220,
+              "han_source": 23,
+              "han_extracted": 23
+            },
+            {
+              "pdf_page": 224,
+              "han_source": 28,
+              "han_extracted": 28
+            },
+            {
+              "pdf_page": 251,
+              "han_source": 24,
+              "han_extracted": 24
+            },
+            {
+              "pdf_page": 273,
+              "han_source": 24,
+              "han_extracted": 24
+            },
+            {
+              "pdf_page": 277,
+              "han_source": 40,
+              "han_extracted": 40
+            },
+            {
+              "pdf_page": 310,
+              "han_source": 39,
+              "han_extracted": 39
+            }
+          ]
+        }
+      },
+      "file": "chinh/Kinh Thi - Ta Quang Phát 1 (tr1-346).pdf",
+      "pdf_sha256": "70b9f8954acaa582900d4149ed518f1fe9a34674d1da494866584cf7b93a7597",
+      "coverage": 1.0
+    },
+    "Vi Chánh": {
+      "source_chars": 10294,
+      "retained_chars": 10289,
+      "source_pages": 327,
+      "estimated": false,
+      "method": "deduplicated Han glyphs in the embedded PDF text, including in-scope headings",
+      "file": "chinh/Vi Chánh (tr1-330).pdf",
+      "pdf_sha256": "754a80dec417510ea0817f9102c0a4efd810c1f02abbf7054fc3e0d2bba3c7a3",
+      "coverage": 0.9995142801632019
+    },
+    "Đạo Đức Kinh": {
+      "source_chars": 5641,
+      "retained_chars": 5272,
+      "source_pages": 226,
+      "estimated": false,
+      "method": "deduplicated Han glyphs in the embedded PDF text, including in-scope headings",
+      "file": "chinh/Dao Duc Kinh Han Van.pdf",
+      "pdf_sha256": "42d5248dc15c009d47c3114e3d47369a785f4443a8364f48e8407e11b2d402a0",
+      "coverage": 0.9345860663003014
+    },
+    "Tăng Quảng Hiền Văn": {
+      "source_chars": 3828,
+      "retained_chars": 3825,
+      "source_pages": 120,
+      "estimated": false,
+      "method": "deduplicated Han glyphs in the embedded PDF text, including in-scope headings",
+      "file": "chinh/Tang Quang Hien.pdf",
+      "pdf_sha256": "ac5529aa5cd499dbee173530baee7a3b350d84044d7be224cbbb6ce3fa97b747",
+      "coverage": 0.9992163009404389
+    },
+    "Long Thư Tịnh Độ Văn": {
+      "source_chars": 41449,
+      "retained_chars": 40270,
+      "source_pages": 222,
+      "estimated": false,
+      "method": "deduplicated Han glyphs in the embedded PDF text, including in-scope headings",
+      "file": "mo_rong/Long Thư Tịnh Độ Văn 龍舒淨土文 (txt Hán Việt).pdf",
+      "pdf_sha256": "90376c8e4f5dace05023544194e1ef6b6782ac8936116d4c858fb030ef1647db",
+      "coverage": 0.9715554054380081
+    }
+  },
+  "source_chars": 66279,
+  "retained_chars": 64723,
+  "coverage": 0.9765234840598078,
+  "estimated": true,
+  "threshold": 0.9,
+  "passes": true
+}

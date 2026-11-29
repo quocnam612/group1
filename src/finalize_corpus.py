@@ -13,7 +13,8 @@ import yaml
 
 from ocr import ROOT
 from pages import page_lock, save_json
-from corpus.gold_review import exact_long_thu_matches, prepare as prepare_reviews, read_jsonl, tri_draft_path, write_tsv
+from corpus.gold_review import (exact_long_thu_matches, prepare as prepare_reviews, read_jsonl,
+                               snapshot_path, tri_draft_path, write_tsv)
 from corpus.longthu import build_han_sections, build_viet_sections, extract_han, make_segments, populate_han
 from corpus.longthu_ocr import digest, read_translation, recover_translation
 from corpus.normalize import han_body, han_len, is_han
@@ -373,9 +374,14 @@ def report(config, cache, out):
     output = out / "evaluation/gold_metrics.json"
     review = ROOT / config["final"]["review_dir"]
     gold = review.parent / "gold.jsonl"
-    command = [sys.executable, str(ROOT / "eval/eval.py"), "--before", str(cache / "baseline.jsonl"),
-               "--after", str(cache / "candidate.jsonl"), "--reviews", str(review)]
+    packaged = ROOT / "eval"
+    before = snapshot_path(cache / "baseline.jsonl", packaged / "baseline-v1.jsonl")
+    after = snapshot_path(cache / "candidate.jsonl", packaged / "candidate-v2.jsonl")
+    command = [sys.executable, str(packaged / "eval.py"), "--before", str(before), "--after", str(after),
+               "--reviews", str(review)]
     subprocess.run([*command, "--gold", str(gold), "--output", str(output)], check=True)
+    subprocess.run([*command, "--submission", "--gold", str(gold), "--final", str(out / "corpus.jsonl"),
+                    "--output", str(output.with_name("submission_metrics.json"))], check=True)
     if tri_draft_path(review).is_file():
         subprocess.run([*command, "--tri-draft", "--final", str(out / "corpus.jsonl"),
                         "--output", str(output.with_name("tri_draft_metrics.json"))], check=True)
@@ -387,7 +393,7 @@ def report(config, cache, out):
             raise ValueError("Corpus and statistics refer to different exports")
         gold_rows = read_jsonl(gold) if gold.exists() else []
         realigned["exact_gold_matches"] = {
-            "v2": exact_long_thu_matches(read_jsonl(cache / "candidate.jsonl"), gold_rows),
+            "v2": exact_long_thu_matches(read_jsonl(after), gold_rows),
             "realigned": exact_long_thu_matches(read_jsonl(final), gold_rows),
         }
         save_json(metrics_path, metrics)

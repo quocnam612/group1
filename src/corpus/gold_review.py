@@ -15,6 +15,9 @@ from .output import SLUGS, atomic_jsonl, validate
 
 REVIEWERS = ("24120098", "23120378")
 NAMES = dict(zip(REVIEWERS, ("Nguyễn Quốc Nam", "Nguyễn An Trí")))
+DECISION_SOURCE = "nguon_quyet_dinh"
+AUTO_DECISION = "tu_dong"
+CONFIRMED_DECISION = "tri_xac_nhan"
 EDIT_FIELDS = ("quyet_dinh", "v2_dung", "han_gold", "phien_am_gold", "viet_gold",
                "ghep_gold", "v1_dung", "trang_han_gold", "trang_viet_gold", "ghi_chu")
 TASK_FIELDS = ("sach", "trang_pdf", "phan", "loai_dich", "cap_v2", "han_v2", "phien_am_v2",
@@ -22,6 +25,10 @@ TASK_FIELDS = ("sach", "trang_pdf", "phan", "loai_dich", "cap_v2", "han_v2", "ph
 BASELINE_FIELDS = ("ma_mau", "sach", "trang_pdf", "loai_dich", "han_v1", "viet_v1", "khac_v2")
 RECONCILE_FIELDS = ("ma_mau", "sach", "nam", "tri", "chon", "ghi_chu")
 VIET_TYPES = {"dich_sat", "dich_tho", "dien_ca", "nghia_tung_chu"}
+
+
+def snapshot_path(cached, packaged):
+    return packaged if not cached.is_file() and packaged.is_file() else cached
 
 
 def tri_draft_path(directory):
@@ -273,6 +280,8 @@ def interpret(review, task, before, after, reviewer):
                 "extra": {"han_pdf_pages": han_pages, "viet_pdf_pages": viet_pages,
                           "viet_file": extra.get("viet_file", current["file"]),
                           "note": review["ghi_chu"].strip()}}
+        if review.get(DECISION_SOURCE) == CONFIRMED_DECISION:
+            gold["extra"]["decision_source"] = CONFIRMED_DECISION
         validate([{k: v for k, v in gold.items() if k != "annotator"}])
     if action == "absent":
         after_ok = False
@@ -330,6 +339,8 @@ def import_reviews(directory, before, after, gold_path):
             annotator = (row.get("annotator") or "").strip()
             if row["quyet_dinh"].strip() and annotator and annotator != reviewer:
                 raise ValueError(f"Mẫu {sample} trong phiếu {reviewer} mang nhãn người gán {annotator}.")
+            if (row.get(DECISION_SOURCE) or "").strip() == AUTO_DECISION:
+                continue
             try:
                 result = interpret(row, expected[sample], before, after, reviewer)
             except ValueError as exc:

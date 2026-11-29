@@ -19,19 +19,25 @@ So sánh trên cùng phạm vi bốn sách trước bước khử trùng.
 
 | Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |
 | --- | ---: | ---: | ---: | ---: |
-| Phần chính, v1 | 96.00% | 85.71% | 50 | 56 |
-| Phần chính, v2 | 100.00% | 94.64% | 53 | 56 |
-| Long Thư, v2 | 25.00% | 21.43% | 12 | 14 |
-| Toàn bộ, v2 | 86.15% | 80.00% | 65 | 70 |
+| Phần chính, v1 | 98.28% | 83.82% | 116 | 136 |
+| Phần chính, v2 | 100.00% | 94.85% | 129 | 136 |
+| Long Thư, v2 | 23.33% | 20.59% | 30 | 34 |
+| Toàn bộ, v2 | 85.53% | 80.00% | 159 | 170 |
 
-Nam 100/100, Trí 0/100. Đã gán độc lập 0/30 mẫu chung; Cohen’s κ chưa tính được.
+Bộ chấm đã nhập 100/100 quyết định từ phiếu Nam và 100/100 từ phiếu Trí. Đã ghép được 30/30 mẫu chung từ hai phiếu. Cohen’s κ 1.000.
 Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.
 Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.
 
-### Đánh giá bổ sung trên bản nháp TRI
+## Chấm trên corpus nộp
 
-Phiếu gồm 100 mẫu gán bằng Codex. Trên v2, precision là 85.11% và recall là 80.00%. Bản Long Thư hiện hành khớp hai vế và trang nguồn ở 9/20 mẫu nháp. Đã cập nhật 13 mẫu theo bảng rà.
-[Số liệu lượt gán Codex](evaluation/tri_draft_metrics.json)
+| Bộ tham chiếu | Phạm vi | Precision | Recall |
+| --- | --- | ---: | ---: |
+| Gold đã chấm tay | Phần chính | 98.47% (129/131) | 94.85% (129/136) |
+| Gold đã chấm tay | Long Thư | 64.71% (22/34) | 64.71% (22/34) |
+| Gold đã chấm tay | Toàn bộ | 91.52% (151/165) | 88.82% (151/170) |
+
+Dùng lại kết quả chấm cho các cặp v2 giữ nguyên. Với cặp mới, chọn ứng viên cấp câu theo trang và chữ Hán, sau đó kiểm hai vế, loại dịch và trang Việt. Một phần gold Long Thư đã được dùng khi chỉnh ranh giới.
+[Số liệu và ID từng mẫu](evaluation/submission_metrics.json)
 
 ## Phần mở rộng Tuần 5
 
@@ -55,7 +61,7 @@ Dùng quyển, tiêu đề và số mục in làm mốc. Dấu câu phiên âm x
 
 Tỷ lệ chữ Hán có vế Việt giảm từ 89.82% xuống 76.43%. Những vế thiếu căn cứ để ghép được giữ riêng.
 
-Trong 14 cặp gold Long Thư đã xác nhận, số cặp tự động khớp hai vế và trang nguồn là 3 ở v2 và 14 ở bản căn mới. Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR. Precision của bản căn mới cần chấm thêm trên chính các dự đoán mới.
+Trong 34 cặp gold Long Thư đã xác nhận, số cặp tự động khớp hai vế và trang nguồn là 7 ở v2 và 23 ở bản căn mới. Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR.
 
 | Sách | Cặp giữ lại | Hán giữ / Hán trích xuất | Hán có dịch / Hán trích xuất |
 | --- | ---: | ---: | ---: |
@@ -65,7 +71,12 @@ Trong 14 cặp gold Long Thư đã xác nhận, số cặp tự động khớp h
 | Tăng Quảng Hiền Văn | 709 | 3825/3825 | 100.00% |
 | Long Thư Tịnh Độ Văn | 3723 | 40270/40270 | 76.43% |
 
-Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng. Độ phủ trên bản in cần đối chiếu thêm để phát hiện vùng bị bỏ sót lúc trích xuất.
+Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng.
+
+## Độ phủ chữ Hán theo PDF nguồn
+
+Ước tính **97.65%** với 64,723/66,279 vị trí chữ Hán. Đếm glyph Hán trên bốn PDF có lớp chữ và đối chiếu 48/309 trang ảnh Kinh Thi theo bốn tầng. Bản khắc gỗ Long Thư được dùng để đối chiếu OCR.
+[Số liệu nguồn và danh sách trang kiểm tra](evaluation/source_coverage.json)
 
 ## CER chữ Hán bản khắc gỗ Long Thư
 

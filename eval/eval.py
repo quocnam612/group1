@@ -11,10 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from corpus.gold_review import (exact_long_thu_matches, import_reviews, interpret, normalized_pair,
-                               read_jsonl, read_tsv, review_metrics, tri_draft_path, tsv_row)
+                               read_jsonl, read_tsv, review_metrics, snapshot_path, tri_draft_path, tsv_row)
 from corpus.longthu_ocr import digest
 from corpus.output import atomic_jsonl
 from corpus.quality import stats
+from corpus.submission_eval import pooled_worksheet, score_submission, tri_reviews
 from pages import save_json
 
 
@@ -130,21 +131,51 @@ def evaluate_tri_draft(before_path, after_path, review_dir, gold, output, final)
     return result
 
 
+def evaluate_submission(before_path, after_path, review_dir, gold, output, final, *, fill_tri=False):
+    identities = {"v1": digest(before_path), "v2": digest(after_path)}
+    manifest = json.loads((review_dir / "tasks.json").read_text(encoding="utf-8"))
+    if manifest["identities"] != identities:
+        raise ValueError("Review tasks refer to different corpus snapshots")
+    before, after = map(read_jsonl, (before_path, after_path))
+    submissions = read_jsonl(final)
+    human, agreement = import_reviews(review_dir, before, after, gold)
+    before_by_id, after_by_id = ({r["id"]: r for r in rows} for rows in (before, after))
+    automatic, worksheet = tri_reviews(review_dir, manifest, before_by_id, after_by_id, fill=fill_tri)
+    pooled, pooled_metadata = pooled_worksheet(review_dir, manifest, before_by_id, after_by_id, human, automatic)
+    alignment, details = score_submission(submissions, after_by_id, human, automatic, pooled=pooled)
+    result = {"sampling": "source anchors from frozen review tasks; only sentence proposals at the reviewed anchors",
+              "method": "reuse checked labels for unchanged IDs; locate changed proposals by Han text and PDF page; "
+                        "compare both printed sides, translation type and both PDF page ranges",
+              "before_sha256": identities["v1"], "after_sha256": identities["v2"], "final_sha256": digest(final),
+              "agreement": agreement, "worksheet": worksheet, "pooled": pooled_metadata,
+              "alignment": alignment, "cases": details}
+    save_json(output, result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--before", type=Path, default=ROOT/".cache/corpus-final/baseline.jsonl")
-    parser.add_argument("--after", type=Path, default=ROOT/".cache/corpus-final/candidate.jsonl")
+    cache = ROOT / ".cache/corpus-final"
+    packaged = ROOT / "eval"
+    parser.add_argument("--before", type=Path, default=snapshot_path(cache / "baseline.jsonl", packaged / "baseline-v1.jsonl"))
+    parser.add_argument("--after", type=Path, default=snapshot_path(cache / "candidate.jsonl", packaged / "candidate-v2.jsonl"))
     parser.add_argument("--reviews", type=Path, default=ROOT/"gold/review")
     parser.add_argument("--gold", type=Path)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--final", type=Path, default=ROOT/"out/corpus.jsonl", help="Corpus for TRI draft recovery counts")
+    parser.add_argument("--final", type=Path, default=ROOT/"out/corpus.jsonl", help="Submitted corpus JSONL")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--exact-text", action="store_true",
                         help="Use a gold set with complete annotation for each included page and translation type")
     mode.add_argument("--tri-draft", action="store_true", help="Evaluate the Codex draft from TRI")
+    mode.add_argument("--submission", action="store_true", help="Measure the final corpus on the reviewed source anchors")
+    parser.add_argument("--fill-tri", action="store_true", help="Fill missing worksheet decisions before scoring")
     args = parser.parse_args()
+    if args.fill_tri and not args.submission:
+        parser.error("--fill-tri requires --submission")
     gold_name = "gold_tri_draft.jsonl" if args.tri_draft else "gold.jsonl"
     metrics_name = "tri_draft_metrics.json" if args.tri_draft else "gold_metrics.json"
+    if args.submission:
+        metrics_name = "submission_metrics.json"
     gold = args.gold or (args.reviews.parent if args.tri_draft else ROOT/"gold") / gold_name
     output = args.output or ROOT/"out/evaluation"/metrics_name
     try:
@@ -152,6 +183,9 @@ def main():
             if gold.name == "gold.jsonl" or output.name == "gold_metrics.json" or gold.resolve() == output.resolve():
                 parser.error("Use distinct output paths for TRI draft results")
             result = evaluate_tri_draft(args.before, args.after, args.reviews, gold, output, args.final)
+        elif args.submission:
+            result = evaluate_submission(args.before, args.after, args.reviews, gold, output, args.final,
+                                         fill_tri=args.fill_tri)
         else:
             result = evaluate(args.before, args.after, None if args.exact_text else args.reviews, gold, output)
     except (OSError, ValueError, KeyError) as exc:
@@ -161,6 +195,11 @@ def main():
         print(f'{name} | precision: {f"{precision:.2%}" if precision is not None else "chưa đo"}'
               f' | recall: {f"{recall:.2%}" if recall is not None else "chưa đo"}'
               f' | {score["reviewed_predictions"]} dự đoán, {score["gold_pairs"]} cặp gold')
+    if (pooled := result.get("pooled")) and pooled["shared_samples"]:
+        agree = pooled["both_correct"] + pooled["both_incorrect"]
+        measured = pooled["cohen_kappa_mixed"]
+        kappa_text = f"{measured:.3f}" if measured is not None else "chưa xác định"
+        print(f"Mẫu chung | {agree}/{pooled['shared_samples']} nhãn trùng | κ đối chiếu với nhãn điền sẵn: {kappa_text}")
     print(f"Saved {output}")
 
 

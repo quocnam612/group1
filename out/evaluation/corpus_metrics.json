@@ -564,32 +564,45 @@
     },
     "exact_gold_matches": {
       "v2": {
-        "matches": 3,
-        "gold_pairs": 14,
+        "matches": 7,
+        "gold_pairs": 34,
         "matched_ids": [
           "g-g1-long-thu-33211f26140e",
           "g-g1-long-thu-c09ff7aa9aee",
-          "g-g1-long-thu-da65b3feed91"
+          "g-g1-long-thu-da65b3feed91",
+          "g-g1-long-thu-1f11598cd03c",
+          "g-g1-long-thu-fe1b558dcb33",
+          "g-g1-long-thu-8b08b82dc63e",
+          "g-g1-long-thu-43e5637a0d0a"
         ]
       },
       "realigned": {
-        "matches": 14,
-        "gold_pairs": 14,
+        "matches": 23,
+        "gold_pairs": 34,
         "matched_ids": [
           "g-g1-long-thu-eb3c5621aa00",
           "g-g1-long-thu-2b1960380c2e",
           "g-g1-long-thu-61b25cdff8d5",
           "g-g1-long-thu-cf1d5c743ba4",
           "g-g1-long-thu-1c8bc4973011",
+          "g-g1-long-thu-1e2fff039256",
           "g-g1-long-thu-d18229028601",
           "g-g1-long-thu-2ad451168196",
           "g-g1-long-thu-33211f26140e",
+          "g-g1-long-thu-de187581d3e9",
           "g-g1-long-thu-50263755246e",
           "g-g1-long-thu-12f2fe617e1e",
           "g-g1-long-thu-bbd9213efba9",
           "g-g1-long-thu-aa32d077a53e",
           "g-g1-long-thu-c09ff7aa9aee",
-          "g-g1-long-thu-da65b3feed91"
+          "g-g1-long-thu-da65b3feed91",
+          "g-g1-long-thu-6636448c7c62",
+          "g-g1-long-thu-fe1b558dcb33",
+          "g-g1-long-thu-6f814f5efee5",
+          "g-g1-long-thu-f64bceffa44f",
+          "g-g1-long-thu-7464138214f1",
+          "g-g1-long-thu-4534c4a43558",
+          "g-g1-long-thu-43e5637a0d0a"
         ]
       }
     }
