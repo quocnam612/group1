@@ -388,6 +388,8 @@ def report(config, cache, out):
             "realigned": exact_long_thu_matches(read_jsonl(final), gold_rows),
         }
         save_json(metrics_path, metrics)
+        matches = realigned["exact_gold_matches"]["realigned"]
+        print(f"Long Thư hiện hành | khớp hai vế và trang nguồn: {matches['matches']}/{matches['gold_pairs']} cặp gold")
     from corpus.final_report import publish
     publish(out, review)
 

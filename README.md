@@ -322,9 +322,12 @@ python -u src/finalize_corpus.py --stage long-thu
 Lệnh đọc lại hai bản từ dữ liệu trích xuất đã lưu, dùng Multilingual E5
 chọn ứng viên và Qwen3-Reranker chấm độ khớp nội dung. Câu trích gần trùng
 phiên âm và đứng ngay trước “Nghĩa là” được giữ riêng để ưu tiên ghép với lời giải nghĩa.
-Cấu hình, revision
-và thiết bị nằm trong `final.long_thu.edition_alignment`. Cấu hình mặc định
-chạy reranker trên CUDA. Điểm của các ứng viên đã chấm được lưu trong `.cache/`.
+Sau lượt ghép đầu, dấu câu in khoanh vị trí tách lời dẫn và lời thoại.
+E5 so hai phương án ghép theo thứ tự và đảo thứ tự. Reranker kiểm tra từng
+cặp sau khi tách và kiểm lại câu trích khi lấy thêm phần cuối từ vế Việt kế bên.
+Cấu hình và revision nằm trong `final.long_thu.edition_alignment`. Reranker
+dùng CUDA ở lượt đầu và CPU ở lượt kiểm lại ranh giới. Điểm đã chấm được lưu
+trong `.cache/`.
 [Multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small),
 [Qwen3-Reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B)
 
@@ -335,13 +338,14 @@ Tra Hán ở `extra.han_pdf_pages`, phiên âm ở `extra.phien_am_pdf_pages` tr
 cùng PDF và dịch ở `extra.viet_pdf_pages` trong PDF còn lại. Phiên âm có dấu câu
 nằm ở `phien_am_goc`. Các phần thiếu vế tương ứng có cờ `han_only` hoặc `viet_only`.
 
-Corpus hiện hành có **8.246 bản ghi**, gồm **3.714 bản ghi Long Thư**. Phục hồi
-được chữ Việt trên **155/155 trang**. So khớp hai vế và trang nguồn trên 14 cặp
-gold đã xác nhận tìm được **3/14** ở v2, **10/14** ở lần căn dùng chữ OCR và
-**11/14** ở bản hiện hành. Trên 20 mẫu Nam đã kiểm, kết quả qua ba lần lần lượt
-là **5/20**, **13/20** và **16/20**. Tỷ lệ chữ Hán có vế dịch tăng từ 75,94%
-lên 76,43% so với lần căn trước. Precision của bản hiện hành cần chấm trên
-các dự đoán mới. [Bảng kết quả](out/report.md)
+Corpus hiện hành có **8.255 bản ghi**, gồm **3.723 bản ghi Long Thư**. Phục hồi
+được chữ Việt trên **155/155 trang**. Trên 14 cặp gold đã xác nhận, số cặp
+khớp hai vế và trang nguồn là **3/14** ở v2, **10/14** ở lần căn dùng chữ OCR,
+**11/14** sau khi phục hồi lớp chữ và **14/14** sau khi chỉnh ranh giới.
+Trên 20 mẫu cá nhân đã kiểm, các số tương ứng là **5/20**, **13/20**,
+**16/20** và **19/20**. Long Thư giữ 40.270 chữ Hán đã trích xuất, với
+76,43% có vế dịch. Precision của bản hiện hành cần chấm trên các dự đoán
+mới. [Bảng kết quả](out/report.md)
 
 Mẫu gold đã chia sẵn cho **Nam và Trí**. Mỗi người gán 100 cặp phân tầng theo
 sách, gồm 30 cặp chung để chấm độc lập. Sau khi điền phiếu, chạy
@@ -383,8 +387,9 @@ Số liệu v1 và v2 nằm trong [out/report.md](out/report.md).
   đối chiếu 30 mẫu chung và xác nhận ranh giới bản khắc gỗ.
   [Bảng rà từng mẫu](gold/review/tri_audit.tsv)
 
-Precision và recall tạm tính trên 70 cặp riêng của Nam, gồm 56 cặp phần
-chính và 14 cặp Long Thư. Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
+Precision và recall của v1 và v2 dùng 70 cặp riêng đã chấm, gồm 56 cặp phần
+chính và 14 cặp Long Thư. Bản v2 được giữ làm mốc trước khi căn lại Long Thư.
+Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
 
 | Phạm vi | Precision | Recall |
 | --- | ---: | ---: |

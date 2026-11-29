@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from difflib import SequenceMatcher
 import hashlib
 from itertools import groupby
@@ -95,6 +96,8 @@ TRANSLATION_CRITERION = ("Decide whether the Vietnamese passage translates the w
 
 def score_signature(options):
     settings = {name: options[name] for name in ("model", "revision", "device", "max_tokens")}
+    if "dtype" in options:
+        settings["dtype"] = options["dtype"]
     return hashlib.sha256(json.dumps([settings, TRANSLATION_CRITERION], ensure_ascii=False).encode()).hexdigest()
 
 
@@ -136,7 +139,10 @@ def score_translations(pairs, options, model_cache, cache=None):
     device = options["device"]
     if device.startswith("cuda") and not torch.cuda.is_available():
         raise ValueError("Long Thư reranker requires CUDA. Set final.long_thu.edition_alignment.reranker.device to cpu to use the CPU.")
-    dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
+    precision = options.get("dtype", "bfloat16" if device.startswith("cuda") else "float32")
+    dtype = {"bfloat16": torch.bfloat16, "float32": torch.float32}.get(precision)
+    if dtype is None:
+        raise ValueError(f"Unsupported Long Thư reranker dtype: {precision}")
     snapshot = model_snapshot(options, model_cache, files)
     torch.set_num_threads(options["threads"])
     tokenizer = AutoTokenizer.from_pretrained(snapshot, padding_side="left", local_files_only=True)
@@ -182,8 +188,12 @@ def span_positions(lengths, size):
     return (counts[size:] + counts[:-size]) / (2 * max(counts[-1], 1))
 
 
+def weighted_prefix(matrix, weights):
+    return np.pad(np.cumsum(matrix * np.sqrt(weights)[:, None], axis=0), ((1, 0), (0, 0)))
+
+
 def pooled_spans(matrix, weights, size):
-    cumulative = np.pad(np.cumsum(matrix * np.sqrt(weights)[:, None], axis=0), ((1, 0), (0, 0)))
+    cumulative = weighted_prefix(matrix, weights)
     sums = cumulative[size:] - cumulative[:-size]
     return sums / np.maximum(np.linalg.norm(sums, axis=1, keepdims=True), 1e-8)
 
@@ -539,6 +549,173 @@ def recover_gaps(segments, paths, checked, options, model_cache, cache):
     return result
 
 
+ENDING_QUOTE = re.compile(r'[”»"][.!?…]*$')
+DEPENDENT_CLAUSE = re.compile(r"\b(?:sau khi|trước khi|tuy|mặc dù|hễ)\b|^(?:khi|nếu)\b", re.I)
+
+
+@dataclass(frozen=True)
+class BoundaryOption:
+    start: int
+    stop: int
+    spans: tuple[tuple[int, int, int, int], ...]
+    pairs: tuple[tuple[str, str], ...]
+    margin: float
+    min_logit: float
+
+
+def boundary_marks(texts):
+    return [text.rstrip(" \t“”'\"«»")[-1:] for text in texts]
+
+
+def span_text(segment, span):
+    i, ni, j, nj = span
+    return "".join(unit.text for unit in segment.han[i:ni]), join_lines(segment.viet[j:nj])
+
+
+def boundary_similarity(segment, embeddings, reading_weight):
+    han = [u.text for u in segment.han]
+    readings = [reading_text(u) for u in segment.han]
+    hv = np.stack([embeddings[text] for text in han])
+    hv_len = np.array([han_len(text) for text in han])
+    source = weighted_prefix(hv, hv_len)
+    reading = weighted_prefix(np.stack([embeddings[r] if r else np.zeros_like(hv[0]) for r in readings]), hv_len)
+    target = weighted_prefix(np.stack([embeddings[text] for text in segment.viet]),
+                             np.array([vi_len(text) for text in segment.viet]))
+
+    def cosine(a, b):
+        return float((a @ b) / max(float(np.linalg.norm(a) * np.linalg.norm(b)), 1e-8))
+
+    def compare(i, ni, j, nj):
+        viet = target[nj] - target[j]
+        reading_vec = reading[ni] - reading[i]
+        weight = reading_weight if np.linalg.norm(reading_vec) > .1 else 0.
+        return (1-weight)*cosine(source[ni]-source[i], viet) + weight*cosine(reading_vec, viet)
+
+    return compare
+
+
+def split_options(segment, index, span, compare, checked, hmarks, vmarks):
+    i, ni, j, nj = span
+    hends, vends = [u.sentence_end for u in segment.han], segment.viet_sentence_ends
+    closes = hends[ni-1] and vends[nj-1]
+    quoted = i > 0 and j > 0 and hmarks[i-1] == vmarks[j-1] == ":"
+    for a in range(i+1, ni):
+        for b in range(j+1, nj):
+            colon = closes and hmarks[a-1] == vmarks[b-1] == ":"
+            if hends[a-1] and vends[b-1]:
+                min_margin, shortlist_logit, final_logit = .025, 2., 2.8
+            elif colon:
+                min_margin, shortlist_logit, final_logit = .015, 2.5, 2.8
+            elif (closes and quoted and hmarks[a-1] in (",", ";") and vmarks[b-1] in (",", ";")
+                  and not DEPENDENT_CLAUSE.search(segment.viet[b-1])):
+                # Cutting inside a quotation needs stronger evidence on both sides.
+                min_margin, shortlist_logit, final_logit = .04, 4., 4.5
+            else:
+                continue
+            parts = ((i, a, j, b), (a, ni, b, nj))
+            pairs = tuple(span_text(segment, part) for part in parts)
+            lengths = [(han_len(han), vi_len(viet)) for han, viet in pairs]
+            if any(h < 3 or v < 3 or not .55*h <= v <= 3.5*h for h, v in lengths):
+                continue
+            if colon and lengths[0][0] < 6:
+                continue
+            if max(checked.get(pair, -math.inf) for pair in pairs) < shortlist_logit:
+                continue
+            margin = (compare(i, a, j, b) + compare(a, ni, b, nj)
+                      - compare(i, a, b, nj) - compare(a, ni, j, b))
+            if margin >= min_margin:
+                yield BoundaryOption(index, index+1, parts, pairs, margin, final_logit)
+
+
+def quote_option(segment, index, span, next_link, compare, ignored):
+    """Complete a quotation with words from the following unpaired passage."""
+    i, ni, j, nj = span
+    viet = segment.viet
+    if (j+1 >= nj or not viet[j].endswith(":") or not viet[j+1].startswith(("“", "«", '"'))
+            or not ENDING_QUOTE.search(segment.han[ni-1].original_reading) or ENDING_QUOTE.search(viet[nj-1])
+            or any(":" in u.original_reading for u in segment.han[i:ni])
+            or next_link.han_start != ni or next_link.han_end != ni or next_link.viet_start != nj):
+        return None
+    for end in range(nj+1, min(nj+3, next_link.viet_end)+1):
+        if not ENDING_QUOTE.search(viet[end-1]):
+            continue
+        body = (i, ni, j+1, end)
+        margin = compare(*body) - compare(*span)
+        if margin < -.005 or ignored.intersection(range(j+1, end)):
+            return None
+        spans = ((i, i, j, j+1), body)
+        if end < next_link.viet_end:
+            spans += ((ni, ni, end, next_link.viet_end),)
+        return BoundaryOption(index, index+2, spans, (span_text(segment, body),), margin, 3.)
+    return None
+
+
+def boundary_options(segment, links, embeddings, options, checked):
+    if not segment.han or not segment.viet:
+        return []
+    compare = boundary_similarity(segment, embeddings, options["reading_weight"])
+    hmarks = boundary_marks(u.original_reading for u in segment.han)
+    vmarks = boundary_marks(segment.viet)
+    ignored = inline_reading_units(segment) if options["reranker"].get("skip_inline_readings") else set()
+    candidates = []
+    for index, link in enumerate(links):
+        if not paired(link):
+            continue
+        span = i, ni, j, nj = link.han_start, link.han_end, link.viet_start, link.viet_end
+        if max(ni-i, nj-j) > 8:
+            continue
+        candidates.extend(split_options(segment, index, span, compare, checked, hmarks, vmarks))
+        if index+1 < len(links):
+            option = quote_option(segment, index, span, links[index+1], compare, ignored)
+            if option:
+                candidates.append(option)
+    return candidates
+
+
+def apply_boundary_options(segment, links, candidates, scores):
+    best = {}
+    for option in candidates:
+        minimum = min(scores[pair] for pair in option.pairs)
+        if math.isfinite(minimum) and minimum >= option.min_logit:
+            strength = minimum + 6*option.margin
+            if option.start not in best or strength > best[option.start][0]:
+                best[option.start] = strength, option
+    result, index, applied = [], 0, 0
+    hends, vends = [u.sentence_end for u in segment.han], segment.viet_sentence_ends
+    while index < len(links):
+        if index not in best:
+            result.append(links[index])
+            index += 1
+            continue
+        _, option = best[index]
+        for i, ni, j, nj in option.spans:
+            score = 0.
+            if i < ni and j < nj:
+                logit = scores[span_text(segment, (i, ni, j, nj))]
+                score = 1 / (1 + math.exp(-logit/2))
+            counts = sentence_count(hends, i, ni), sentence_count(vends, j, nj)
+            result.append(Link(i, ni, j, nj, 0., counts, score))
+        index = option.stop
+        applied += 1
+    return result, applied
+
+
+def refine_boundaries(segments, paths, embeddings, options, checked, model_cache, cache):
+    candidates = {s.id: boundary_options(s, paths[s.id], embeddings, options, checked) for s in segments}
+    pairs = {pair for variants in candidates.values() for option in variants for pair in option.pairs}
+    settings = options["reranker"]
+    scores = score_translations(pairs, settings | settings["refine_boundaries"], model_cache,
+                                cache.with_name("edition_boundaries.npz"))
+    result = {}
+    count = 0
+    for segment in segments:
+        sid = segment.id
+        result[sid], applied = apply_boundary_options(segment, paths[sid], candidates[sid], scores)
+        count += applied
+    print(f"Long Thư chỉnh ranh giới {count} đoạn ghép", flush=True)
+    return result
+
+
 def rerank_editions(segments, embeddings, options, model_cache, cache):
     """Check shortlisted spans against the full bilingual content before linking."""
     ratio, _ = estimate_parameters([("".join(u.text for u in s.han), join_lines(s.viet)) for s in segments])
@@ -549,5 +726,7 @@ def rerank_editions(segments, embeddings, options, model_cache, cache):
     checked = score_translations(pairs, settings, model_cache, cache)
     paths = {s.id: reranked_links(s, choices[s.id], checked, settings) for s in segments}
     if settings.get("recover_gaps"):
-        return recover_gaps(segments, paths, checked, settings, model_cache, cache)
+        paths = recover_gaps(segments, paths, checked, settings, model_cache, cache)
+    if settings.get("refine_boundaries"):
+        paths = refine_boundaries(segments, paths, embeddings, options, checked, model_cache, cache)
     return paths

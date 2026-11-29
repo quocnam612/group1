@@ -1,7 +1,7 @@
 {
   "v1_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
   "v2_evaluation_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
-  "final_sha256": "b91a68638c9724bc83ab570bc341d328c6a955a603762e6b03e86a66f32f46c1",
+  "final_sha256": "806dba8c63b843bb7ebc04d46518fe79e58f4a3f5a394a633832cddd50f5fe9f",
   "v1": {
     "Kinh Thi (Quyển I)": {
       "pairs": 2505,
@@ -178,13 +178,13 @@
       "han_paired": 3825
     },
     "Long Thư Tịnh Độ Văn": {
-      "pairs": 3714,
-      "sentence": 2817,
-      "reading_mismatch": 17,
+      "pairs": 3723,
+      "sentence": 2826,
+      "reading_mismatch": 18,
       "han_only": 403,
       "viet_only": 486,
       "length_ratio": 19,
-      "missing_reading_pairs": 17,
+      "missing_reading_pairs": 18,
       "han": 40250,
       "han_in_sentence": 30584,
       "han_paired": 30759
@@ -195,8 +195,8 @@
     "Đạo Đức Kinh": 9,
     "Long Thư Tịnh Độ Văn": 4
   },
-  "pairs_before_dedup": 8346,
-  "pairs": 8246,
+  "pairs_before_dedup": 8355,
+  "pairs": 8255,
   "punctuation": {
     "segments_split": 82,
     "added_boundaries": 150,
@@ -396,7 +396,7 @@
     },
     "han_source_chars": 40250
   },
-  "review_queue_rows": 1686,
+  "review_queue_rows": 1687,
   "long_thu_realignment": {
     "extraction": {
       "han_pages": 226,
@@ -516,7 +516,12 @@
           "min_logit": 0.5,
           "soft_boundary_penalty": 0.065,
           "skip_inline_readings": true,
-          "recover_gaps": true
+          "recover_gaps": true,
+          "refine_boundaries": {
+            "device": "cpu",
+            "dtype": "bfloat16",
+            "batch_size": 16
+          }
         }
       },
       "viet_unicode_recovery": {
@@ -546,13 +551,13 @@
       }
     },
     "before_dedup": {
-      "pairs": 3718,
-      "sentence": 2821,
-      "reading_mismatch": 17,
+      "pairs": 3727,
+      "sentence": 2830,
+      "reading_mismatch": 18,
       "han_only": 403,
       "viet_only": 486,
       "length_ratio": 19,
-      "missing_reading_pairs": 17,
+      "missing_reading_pairs": 18,
       "han": 40270,
       "han_in_sentence": 30604,
       "han_paired": 30779
@@ -568,7 +573,7 @@
         ]
       },
       "realigned": {
-        "matches": 11,
+        "matches": 14,
         "gold_pairs": 14,
         "matched_ids": [
           "g-g1-long-thu-eb3c5621aa00",
@@ -577,7 +582,10 @@
           "g-g1-long-thu-cf1d5c743ba4",
           "g-g1-long-thu-1c8bc4973011",
           "g-g1-long-thu-d18229028601",
+          "g-g1-long-thu-2ad451168196",
           "g-g1-long-thu-33211f26140e",
+          "g-g1-long-thu-50263755246e",
+          "g-g1-long-thu-12f2fe617e1e",
           "g-g1-long-thu-bbd9213efba9",
           "g-g1-long-thu-aa32d077a53e",
           "g-g1-long-thu-c09ff7aa9aee",

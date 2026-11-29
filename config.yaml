@@ -128,6 +128,10 @@ final:
         soft_boundary_penalty: 0.065
         skip_inline_readings: true
         recover_gaps: true
+        refine_boundaries:
+          device: cpu
+          dtype: bfloat16
+          batch_size: 16
     wood_pages: [15, 19, 23, 31, 35, 48, 62, 75, 91, 106, 115, 122, 126, 135]
     wood_dpi: 300
     wood_got_device: cuda:0

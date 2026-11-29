@@ -5,14 +5,16 @@ import sys
 import tempfile
 import unittest
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from corpus.align import Link
 from corpus.gold_review import (TASK_FIELDS, exact_long_thu_matches, import_reviews, interpret,
                                kappa, review_metrics, write_tsv)
 from corpus.longthu import Section, build_viet_sections, han_line_chars, reading_clauses, section_anchors, vietnamese_clauses
-from corpus.longthu_align import (gap_proposals, inline_reading_units, score_signature, score_translations,
-                                 store_scores, translation_key)
+from corpus.longthu_align import (apply_boundary_options, boundary_options, gap_proposals, inline_reading_units,
+                                 score_signature, score_translations, store_scores, translation_key)
 from corpus.output import align_segments
 from corpus.quality import deduplicate
 from corpus.refine_prose import add_boundaries
@@ -111,6 +113,49 @@ class FinalCorpusTests(unittest.TestCase):
         self.assertEqual(gap_proposals(segment, links, {}),
                          [(1, 3, (1, 2, 1, 2), ("民惟邦本。", "Dân là gốc của nước."))])
         self.assertEqual(gap_proposals(segment, links[:-1], {}), [])
+
+    def test_quote_boundary_recovers_tail_and_keeps_attribution_and_neighbor(self):
+        han = Unit("地獄眾生亦能往生。", original_reading="Địa ngục chúng sinh diệc năng vãng sinh”.")
+        viet = ["Ngài nói:", "“Chúng sinh địa ngục,", "cũng có thể vãng sinh”.", "Lời bàn tiếp theo."]
+        segment = Segment("test", [han], viet, viet_sentence_ends=[False, False, True, True])
+        links = [Link(0, 1, 0, 2, 0.), Link(1, 1, 2, 4, 0.)]
+        vectors = {text: np.ones(2) for text in [han.text, *viet]}
+        candidates = boundary_options(segment, links, vectors, {"reading_weight": .25, "reranker": {}}, {})
+        pair = han.text, "“Chúng sinh địa ngục, cũng có thể vãng sinh”."
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(apply_boundary_options(segment, links, candidates, {pair: 2.})[0], links)
+        updated, count = apply_boundary_options(segment, links, candidates, {pair: 4.})
+        self.assertEqual(count, 1)
+        self.assertEqual([(r.han_start, r.han_end, r.viet_start, r.viet_end) for r in updated],
+                         [(0, 0, 0, 1), (0, 1, 1, 3), (1, 1, 3, 4)])
+
+    def test_colon_boundary_splits_full_attribution_and_keeps_short_one(self):
+        spoken = Unit("吾今意已決。", original_reading="Ngô kim ý dĩ quyết.")
+        viet = ["Người chèo thuyền nói:", "Ta nay đã quyết định."]
+        options = {"reading_weight": .25, "reranker": {}}
+        links = [Link(0, 2, 0, 2, 0.)]
+        for intro, expected in (("舟人立埠上曰。", 1), ("舟人曰。", 0)):
+            lead = Unit(intro, original_reading="Châu nhân viết:", sentence_end=False)
+            segment = Segment("test", [lead, spoken], viet, viet_sentence_ends=[False, True])
+            vectors = {intro: np.array([1., 0.]), spoken.text: np.array([0., 1.]),
+                       viet[0]: np.array([1., 0.]), viet[1]: np.array([0., 1.])}
+            available = {(intro, viet[0]): 5., (spoken.text, viet[1]): 5.}
+            candidates = boundary_options(segment, links, vectors, options, available)
+            updated, count = apply_boundary_options(segment, links, candidates, available)
+            self.assertEqual(count, expected)
+            self.assertEqual(len(updated), 1+expected)
+
+    def test_boundary_refinement_keeps_temporal_clause_with_its_predicate(self):
+        han = [Unit("其人誓曰。", original_reading="Kỳ nhân thệ viết:", sentence_end=False),
+               Unit("我得道後。", original_reading="Ngã đắc đạo hậu,", sentence_end=False),
+               Unit("必濟汝等。", original_reading="Tất tế nhữ đẳng.")]
+        viet = ["Ông thề rằng:", "Sau khi ta đắc đạo,", "ta sẽ độ các ngươi."]
+        segment = Segment("test", han, viet, viet_sentence_ends=[False, False, True])
+        vectors = {text: vector for i, vector in enumerate(np.eye(3)) for text in (han[i].text, viet[i])}
+        checked = {(unit.text, text): 7. for unit, text in zip(han, viet, strict=True)}
+        links = [Link(0, 1, 0, 1, 0.), Link(1, 3, 1, 3, 0.)]
+        options = {"reading_weight": .25, "reranker": {}}
+        self.assertEqual(boundary_options(segment, links, vectors, options, checked), [])
 
     def test_blank_review_templates_do_not_make_gold(self):
         row = self.candidate()

@@ -1,6 +1,6 @@
 # Corpus Hán–Việt — Tuần 4 và 5
 
-Corpus hiện có **8,246 cặp** từ phần chính và Long Thư Tịnh Độ Văn.
+Corpus hiện có **8,255 cặp** từ phần chính và Long Thư Tịnh Độ Văn.
 Gộp **100 cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrences`.
 
 ## Trước và sau cải tiến Tuần 4
@@ -15,7 +15,7 @@ Gộp **100 cặp trùng**, lưu vị trí in lặp trong `extra.other_occurrenc
 Vi Chánh dùng mô hình chấm câu cổ văn có sẵn (ngưỡng 0.75), Gale–Church và mốc từ vựng lấy từ cụm âm Hán Việt xuất hiện trong bản dịch. Thêm 150 ranh giới; chuỗi chữ Hán trước/sau đã kiểm khớp nguyên vẹn.
 So sánh trên cùng phạm vi bốn sách trước bước khử trùng.
 
-## Chấm gold
+## Chấm gold trên v1 và v2
 
 | Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,12 +44,13 @@ Dùng quyển, tiêu đề và số mục in làm mốc. Dấu câu phiên âm x
 - **Phạm vi câu khác nhau.** Bản dịch có chỗ diễn giải dài, trích lại phiên âm hoặc gộp nhiều vế thành một câu. Công cụ xét các phương án có độ dài khác nhau và giữ bản in của mỗi vế.
 - **Phiên âm chen trong bản dịch.** Giữ riêng câu trích gần trùng phiên âm Hán Việt khi ngay sau đó có lời dẫn “Nghĩa là”, để ghép nguyên văn Hán với phần giải nghĩa.
 - **Vùng chưa ghép.** Chấm lại các khoảng ngắn còn cả Hán và Việt giữa hai cặp đã ghép. Lượt này dùng ngưỡng cao hơn và giữ nguyên các cặp hai bên.
+- **Ranh giới câu trích.** So dấu câu của phiên âm và bản dịch để tìm vị trí tách lời dẫn hoặc hai vế trong lời thoại. E5 kiểm tra thứ tự tương ứng và Qwen chấm từng cặp sau khi tách. Câu trích bị cắt có thể lấy lại phần cuối từ vế Việt đứng kề. Lời dẫn thừa được giữ thành vế riêng.
 
 ### Kết quả
 
 Tỷ lệ chữ Hán có vế Việt giảm từ 89.82% xuống 76.43%. Những vế thiếu căn cứ để ghép được giữ riêng.
 
-Trong 14 cặp gold Long Thư đã xác nhận, số cặp tự động khớp hai vế và trang nguồn là 3 ở v2 và 11 ở bản căn mới. Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR. Precision của bản căn mới cần chấm thêm trên chính các dự đoán mới.
+Trong 14 cặp gold Long Thư đã xác nhận, số cặp tự động khớp hai vế và trang nguồn là 3 ở v2 và 14 ở bản căn mới. Phép so bỏ qua dấu câu và cách dòng, vẫn xét khác biệt ký tự OCR. Precision của bản căn mới cần chấm thêm trên chính các dự đoán mới.
 
 | Sách | Cặp giữ lại | Hán giữ / Hán trích xuất | Hán có dịch / Hán trích xuất |
 | --- | ---: | ---: | ---: |
@@ -57,7 +58,7 @@ Trong 14 cặp gold Long Thư đã xác nhận, số cặp tự động khớp h
 | Vi Chánh | 324 | 10289/10289 | 100.00% |
 | Đạo Đức Kinh | 1081 | 5272/5272 | 100.00% |
 | Tăng Quảng Hiền Văn | 709 | 3825/3825 | 100.00% |
-| Long Thư Tịnh Độ Văn | 3714 | 40270/40270 | 76.43% |
+| Long Thư Tịnh Độ Văn | 3723 | 40270/40270 | 76.43% |
 
 Đếm chữ Hán trên tầng nguyên văn đã trích xuất, mỗi vị trí nguồn tính một lần. Giữ vị trí lặp khi khử trùng và giữ riêng các đoạn không có bản dịch tương ứng. Độ phủ trên bản in cần đối chiếu thêm để phát hiện vùng bị bỏ sót lúc trích xuất.
 
@@ -77,4 +78,4 @@ Kết quả trên các đoạn khớp tự động. Phiếu `gold/review/woodblo
 
 ## Cặp cần xem lại
 
-Có 1686 dòng trong `gold/review/flagged.tsv` đã chia người xử lý. Các dòng có ký hiệu 〓 được xếp lên trước. Dịch thêm, thiếu đoạn giữa hai ấn bản và bản in sai cần đối chiếu với PDF; chỉ lỗi bản gốc đã xác nhận mới ghi ở `source_errors.tsv`.
+Có 1687 dòng trong `gold/review/flagged.tsv` đã chia người xử lý. Các dòng có ký hiệu 〓 được xếp lên trước. Dịch thêm, thiếu đoạn giữa hai ấn bản và bản in sai cần đối chiếu với PDF; chỉ lỗi bản gốc đã xác nhận mới ghi ở `source_errors.tsv`.

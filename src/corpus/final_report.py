@@ -38,7 +38,7 @@ def publish(out, review_dir):
                   "Gale–Church và mốc từ vựng lấy từ cụm âm Hán Việt xuất hiện trong bản dịch. "
                   f"Thêm {punct['added_boundaries']} ranh giới; chuỗi chữ Hán trước/sau đã kiểm khớp nguyên vẹn.",
                   "So sánh trên cùng phạm vi bốn sách trước bước khử trùng.",
-                  "", "## Chấm gold", "",
+                  "", "## Chấm gold trên v1 và v2", "",
                   "| Phạm vi | Precision | Recall | Dự đoán đã chấm | Cặp gold |",
                   "| --- | ---: | ---: | ---: | ---: |"])
     names = {"main_v1": "Phần chính, v1", "main_v2": "Phần chính, v2", "extension_v2": "Long Thư, v2",
@@ -81,6 +81,10 @@ def publish(out, review_dir):
         if ranker.get("recover_gaps"):
             lines.append("- **Vùng chưa ghép.** Chấm lại các khoảng ngắn còn cả Hán và Việt giữa hai cặp đã ghép. "
                          "Lượt này dùng ngưỡng cao hơn và giữ nguyên các cặp hai bên.")
+        if ranker.get("refine_boundaries"):
+            lines.append("- **Ranh giới câu trích.** So dấu câu của phiên âm và bản dịch để tìm vị trí tách lời dẫn "
+                         "hoặc hai vế trong lời thoại. E5 kiểm tra thứ tự tương ứng và Qwen chấm từng cặp sau khi tách. "
+                         "Câu trích bị cắt có thể lấy lại phần cuối từ vế Việt đứng kề. Lời dẫn thừa được giữ thành vế riêng.")
         lines.extend(["", "### Kết quả", ""])
         base = revised["Long Thư Tịnh Độ Văn"]
         current = long_thu["before_dedup"]
