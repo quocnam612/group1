@@ -11,11 +11,11 @@ Phiếu xếp mẫu chính theo sách và trang, với 20 mẫu dự phòng ở 
 
 ## Rà bản nháp nhánh `TRI`
 
-[Phiếu nháp](tri_draft.tsv) giữ 100 mẫu đã điền và 20 mẫu dự phòng từ commit `cae9bcb`. Tài liệu ở commit đó ghi đây là lượt gán của Codex. Các trường quyết định, văn bản và ghi chú của cả 30 mẫu chung giống nhau trên hai phiếu. Cả 100 dòng trong file gold xuất ở nhánh đó đều bỏ trống `annotator`. Bản nháp được ghi rõ người gán là `Codex` và nằm ngoài lượt chấm tay chính thức.
+[Phiếu nháp](TRI.tsv) gồm 100 mẫu đã điền và 20 mẫu dự phòng từ commit `cae9bcb`, với 13 mẫu đã cập nhật theo bảng rà. Tài liệu ở commit đó ghi đây là lượt gán của Codex. Phiếu phát hành ghi nguồn gán trong `annotator`.
 
-[Bảng rà từng mẫu](tri_audit.tsv) xếp theo số dòng trong phiếu nháp, đếm hàng tiêu đề là dòng 1. Cả 100 mẫu được kiểm tra với ID, snapshot và trang nguồn. Phần Kinh Thi được đối chiếu trên ảnh PDF. Với các sách còn lại, nhóm trích lại lớp chữ từ PDF và mở ảnh ở những vị trí cần phân biệt bố cục, chữ hoặc dấu thanh. Cột `trang_doi_chieu` ghi số trang PDF tìm được, kể cả trang phiên âm riêng của Long Thư. “Đã đối chiếu” ghi nhận phần khớp trong các bước rà trên. Lọc cột `ket_qua` để xem các dòng “Cần sửa” và “Cần xác nhận”.
+[Bảng rà từng mẫu](tri_audit.tsv) xếp theo số dòng trong phiếu nháp, đếm hàng tiêu đề là dòng 1. Cả 100 mẫu được kiểm tra với ID, snapshot và trang nguồn. Phần Kinh Thi được đối chiếu trên ảnh PDF. Với các sách còn lại, nhóm trích lại lớp chữ từ PDF và mở ảnh ở những vị trí cần phân biệt bố cục, chữ hoặc dấu thanh. Cột `trang_doi_chieu` ghi số trang PDF tìm được, kể cả trang phiên âm riêng của Long Thư. Lọc “Đã cập nhật” ở cột `ket_qua` để xem 13 mẫu đã chỉnh và căn cứ.
 
-Khi chấm tay, mở phiếu mang MSSV và PDF. Với các dòng `chung`, hoàn tất lượt độc lập trước khi mở nhãn trong bảng rà. Bảng chấm tay dùng phiếu mang MSSV.
+Phiếu `23120378.tsv` đã điền trước nội dung từ `TRI.tsv` và các chỉnh sửa sau đối chiếu. Các ô quyết định dành cho lượt chấm tay. Với các dòng `chung`, hai người cần ghi quyết định độc lập để tính Cohen’s κ.
 
 Lệnh xuất báo cáo cũng chạy lượt đánh giá bổ sung trên phiếu nháp ở trên. Mỗi dòng trong [bộ đánh giá nháp](../gold_tri_draft.jsonl) ghi `annotator=Codex` và giữ ghi chú rà tương ứng. [Số liệu lượt nháp](../../out/evaluation/tri_draft_metrics.json)
 
@@ -33,7 +33,7 @@ Mở sách ở **số trang PDF** ghi trong `trang_pdf`. Khi hai phần dùng ch
 
 1. Dò `han_v2` và `phien_am_v2` ở phần nguyên văn. Dò `viet_v2` theo `loai_dich`, với `dich_sat` là dịch nghĩa và `dich_tho` là dịch thơ.
 2. Với cặp cấp câu khớp cả ba phần, điền `quyet_dinh=accept`.
-3. Khi cần sửa chữ, phiên âm, bản dịch hoặc ranh giới, điền `quyet_dinh=edit`, đủ ba ô `han_gold`, `phien_am_gold`, `viet_gold` và `ghep_gold` (ví dụ `1-1`). Giữ chữ phồn thể và chính tả của nguồn. Phiên âm viết thường, mỗi chữ Hán một âm, cách nhau một dấu cách. Với ứng viên cấp đoạn, lấy một cặp có tối đa hai câu mỗi bên. Chỉ điền `trang_han_gold` hoặc `trang_viet_gold` khi cần sửa vị trí, ví dụ `38,39`.
+3. Khi cần sửa chữ, phiên âm, bản dịch hoặc ranh giới, điền `quyet_dinh=edit`, đủ ba ô `han_gold`, `phien_am_gold`, `viet_gold` và `ghep_gold` (ví dụ `1-1`). Sửa `loai_dich` nếu đã xác nhận bản in dùng loại dịch khác. Giữ chữ phồn thể và chính tả của nguồn. Phiên âm viết thường, mỗi chữ Hán một âm, cách nhau một dấu cách. Với ứng viên cấp đoạn, lấy một cặp có tối đa hai câu mỗi bên. Chỉ điền `trang_han_gold` hoặc `trang_viet_gold` khi cần sửa vị trí, ví dụ `38,39`.
 4. Với `edit`, điền `v2_dung=yes` nếu hai ranh giới câu ghép đúng và chỉ có lỗi chép/OCR. Điền `no` nếu ghép sai ranh giới, sai câu dịch hoặc v2 ở cấp đoạn.
 5. Dùng `quyet_dinh=absent` khi đã xác nhận đoạn Hán thiếu bản dịch tương ứng. Lấy thêm một mẫu ở phần dự phòng để đủ 100 cặp gold. Chỗ chưa kiểm để trống.
 

@@ -398,10 +398,10 @@ Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
 | Long Thư, v2 | 25,00% (3/12) | 21,43% (3/14) |
 | **Toàn bộ, v2** | **86,15% (56/65)** | **80,00% (56/70)** |
 
-Lượt đánh giá bổ sung dùng 100 mẫu Codex trên nhánh `TRI`. Trên v2,
-precision là 86,17% và recall là 81,00%. Bản Long Thư hiện hành khớp 7/20
-mẫu nháp theo cả hai vế và trang nguồn. Phiếu còn 10 mẫu cần sửa và 3 mẫu
-cần xác nhận. [Kết quả lượt nháp](out/evaluation/tri_draft_metrics.json)
+Lượt đánh giá bổ sung dùng 100 mẫu từ phiếu `TRI.tsv`, gán ban đầu bằng
+Codex và đã cập nhật 13 mẫu theo bảng rà. Trên v2, precision là 85,11% và
+recall là 80,00%. Bản Long Thư hiện hành khớp 9/20 mẫu theo cả hai vế và
+trang nguồn. [Kết quả lượt nháp](out/evaluation/tri_draft_metrics.json)
 
 | Chỉ số corpus | Hiện tại | Yêu cầu |
 | --- | --- | --- |

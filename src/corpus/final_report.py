@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .gold_review import read_tsv
+from .gold_review import read_tsv, tri_draft_path
 
 
 def pct(n, d=1):
@@ -55,7 +55,7 @@ def publish(out, review_dir):
                   "Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.",
                   "Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8."])
     draft_file = folder / "tri_draft_metrics.json"
-    if draft_file.is_file() and (review_dir / "tri_draft.tsv").is_file():
+    if draft_file.is_file() and tri_draft_path(review_dir).is_file():
         draft = json.loads(draft_file.read_text(encoding="utf-8"))
         if draft["after_sha256"] != review["after_sha256"] or draft["final_sha256"] != metrics["final_sha256"]:
             raise ValueError("TRI metrics refer to different corpus snapshots")
@@ -66,8 +66,7 @@ def publish(out, review_dir):
                       f"Phiếu gồm {draft['draft_pairs']} mẫu gán bằng Codex. Trên v2, precision là "
                       f"{pct(score['precision'])} và recall là {pct(score['recall'])}. "
                       f"Bản Long Thư hiện hành khớp hai vế và trang nguồn ở {lt['matches']}/{lt['gold_pairs']} mẫu nháp. "
-                      f"Phiếu còn {counts.get('Cần sửa', 0)} mẫu cần sửa và "
-                      f"{counts.get('Cần xác nhận', 0)} mẫu cần xác nhận.",
+                      f"Đã cập nhật {counts.get('Đã cập nhật', 0)} mẫu theo bảng rà.",
                       "[Số liệu lượt gán Codex](evaluation/tri_draft_metrics.json)"])
     lines.extend(["", "## Phần mở rộng Tuần 5", "",
                   f"Đã xử lý {metrics['long_thu']['han_pages']} trang Hán–phiên âm và "

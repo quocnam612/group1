@@ -30,7 +30,7 @@ Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.
 
 ### Đánh giá bổ sung trên bản nháp TRI
 
-Phiếu gồm 100 mẫu gán bằng Codex. Trên v2, precision là 86.17% và recall là 81.00%. Bản Long Thư hiện hành khớp hai vế và trang nguồn ở 7/20 mẫu nháp. Phiếu còn 10 mẫu cần sửa và 3 mẫu cần xác nhận.
+Phiếu gồm 100 mẫu gán bằng Codex. Trên v2, precision là 85.11% và recall là 80.00%. Bản Long Thư hiện hành khớp hai vế và trang nguồn ở 9/20 mẫu nháp. Đã cập nhật 13 mẫu theo bảng rà.
 [Số liệu lượt gán Codex](evaluation/tri_draft_metrics.json)
 
 ## Phần mở rộng Tuần 5

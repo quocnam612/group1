@@ -13,7 +13,7 @@ import yaml
 
 from ocr import ROOT
 from pages import page_lock, save_json
-from corpus.gold_review import exact_long_thu_matches, prepare as prepare_reviews, read_jsonl, write_tsv
+from corpus.gold_review import exact_long_thu_matches, prepare as prepare_reviews, read_jsonl, tri_draft_path, write_tsv
 from corpus.longthu import build_han_sections, build_viet_sections, extract_han, make_segments, populate_han
 from corpus.longthu_ocr import digest, read_translation, recover_translation
 from corpus.normalize import han_body, han_len, is_han
@@ -376,7 +376,7 @@ def report(config, cache, out):
     command = [sys.executable, str(ROOT / "eval/eval.py"), "--before", str(cache / "baseline.jsonl"),
                "--after", str(cache / "candidate.jsonl"), "--reviews", str(review)]
     subprocess.run([*command, "--gold", str(gold), "--output", str(output)], check=True)
-    if (review / "tri_draft.tsv").is_file():
+    if tri_draft_path(review).is_file():
         subprocess.run([*command, "--tri-draft", "--final", str(out / "corpus.jsonl"),
                         "--output", str(output.with_name("tri_draft_metrics.json"))], check=True)
     metrics_path = out / "evaluation/corpus_metrics.json"

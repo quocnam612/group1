@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from corpus.gold_review import (exact_long_thu_matches, import_reviews, interpret, normalized_pair,
-                               read_jsonl, read_tsv, review_metrics, tsv_row)
+                               read_jsonl, read_tsv, review_metrics, tri_draft_path, tsv_row)
 from corpus.longthu_ocr import digest
 from corpus.output import atomic_jsonl
 from corpus.quality import stats
@@ -90,7 +90,7 @@ def evaluate_tri_draft(before_path, after_path, review_dir, gold, output, final)
         raise ValueError("TRI draft refers to different corpus snapshots")
     tasks = {task["sample"]: task for task in manifest["tasks"]["23120378"]}
     before, after = ({row["id"]: row for row in read_jsonl(path)} for path in (before_path, after_path))
-    sheet = review_dir / "tri_draft.tsv"
+    sheet = tri_draft_path(review_dir)
     audit = {row["ma_mau"]: row for row in read_tsv(review_dir / "tri_audit.tsv")}
     reviews, seen, audit_counts = [], set(), Counter()
     for row in read_tsv(sheet):
@@ -98,8 +98,11 @@ def evaluate_tri_draft(before_path, after_path, review_dir, gold, output, final)
             continue
         sample = row["ma_mau"]
         task = tasks[sample]
+        candidate = tsv_row(task, after)
+        if row["quyet_dinh"] == "edit":
+            candidate.pop("loai_dich")
         if (sample in seen or row["annotator"] != "Codex"
-                or any(row[key] != value for key, value in tsv_row(task, after).items())):
+                or any(row[key] != value for key, value in candidate.items())):
             raise ValueError(f"Invalid TRI draft row {sample}")
         seen.add(sample)
         reviewed = interpret(row, task, before, after, "Codex")

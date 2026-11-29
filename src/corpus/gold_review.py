@@ -21,6 +21,12 @@ TASK_FIELDS = ("sach", "trang_pdf", "phan", "loai_dich", "cap_v2", "han_v2", "ph
                "viet_v2", *EDIT_FIELDS, "ma_mau")
 BASELINE_FIELDS = ("ma_mau", "sach", "trang_pdf", "loai_dich", "han_v1", "viet_v1", "khac_v2")
 RECONCILE_FIELDS = ("ma_mau", "sach", "nam", "tri", "chon", "ghi_chu")
+VIET_TYPES = {"dich_sat", "dich_tho", "dien_ca", "nghia_tung_chu"}
+
+
+def tri_draft_path(directory):
+    renamed = directory / "TRI.tsv"
+    return renamed if renamed.is_file() else directory / "tri_draft.tsv"
 
 
 def read_jsonl(path):
@@ -239,6 +245,7 @@ def interpret(review, task, before, after, reviewer):
         raise ValueError("quyet_dinh phải là accept, edit hoặc absent")
     gold = None
     if action != "absent":
+        viet_type = current["viet_type"]
         if action == "accept":
             if current["level"] != "sentence":
                 raise ValueError("Ứng viên cấp đoạn. Hãy dùng edit để chép một cặp cấp câu trong đoạn.")
@@ -248,6 +255,9 @@ def interpret(review, task, before, after, reviewer):
             han, reading, viet = (norm_viet(review[key]).strip() for key in ("han_gold", "phien_am_gold", "viet_gold"))
             reading = reading.lower()
             align = review["ghep_gold"].strip()
+            viet_type = (review.get("loai_dich") or "").strip() or viet_type
+            if viet_type not in VIET_TYPES:
+                raise ValueError("loai_dich phải là dich_sat, dich_tho, dien_ca hoặc nghia_tung_chu")
         if not han or not reading or not viet or "〓" in han+reading+viet:
             raise ValueError("Gold cần đủ Hán, âm, Việt đã kiểm tra trên nguồn")
         if not re.fullmatch(r"[12]-[12]", align):
@@ -258,7 +268,7 @@ def interpret(review, task, before, after, reviewer):
         viet_pages = parse_pages(review["trang_viet_gold"], source_viet_pages)
         pages = han_pages if "viet_file" in extra else sorted(set(han_pages + viet_pages))
         gold = {**current, "id": task["sample"], "pages": pages, "level": "sentence", "align": align,
-                "han": han, "phien_am": reading, "phien_am_goc": None, "viet": viet, "score": 1.0,
+                "han": han, "phien_am": reading, "phien_am_goc": None, "viet": viet, "viet_type": viet_type, "score": 1.0,
                 "method": "human_source_review", "flags": [], "annotator": reviewer,
                 "extra": {"han_pdf_pages": han_pages, "viet_pdf_pages": viet_pages,
                           "viet_file": extra.get("viet_file", current["file"]),
@@ -299,7 +309,7 @@ def same_review(left, right):
     a, b = left["gold"], right["gold"]
     if (a is None) != (b is None) or (left["v1"], left["v2"]) != (right["v1"], right["v2"]):
         return False
-    return not a or all(a[k] == b[k] for k in ("han", "phien_am", "viet", "align", "pages"))
+    return not a or all(a[k] == b[k] for k in ("han", "phien_am", "viet", "viet_type", "align", "pages"))
 
 
 def import_reviews(directory, before, after, gold_path):

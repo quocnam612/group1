@@ -1,5 +1,5 @@
 ﻿dong	sach	phan	trang_doi_chieu	ket_qua	ghi_chu	ma_mau
-2	Kinh Thi (Quyển I)	chung	Hán 59 | âm 59 | Việt 60	Cần sửa	Ảnh PDF 59, câu 6 có 有蕡其實. Dịch nghĩa ở PDF 60 là “Trái đã đơm nhiều.” Sửa dã → đã và trang Hán/Việt 60/61 → 59/60.	g-g1-kinh-thi-4abb67890b5c
+2	Kinh Thi (Quyển I)	chung	Hán 59 | âm 59 | Việt 60	Đã cập nhật	Dịch nghĩa câu 6 ở PDF 60, nguyên văn Hán ở PDF 59.	g-g1-kinh-thi-4abb67890b5c
 3	Kinh Thi (Quyển I)	chung	Hán 85 | âm 85 | Việt 85	Đã đối chiếu	Ảnh PDF 85, dòng 11 in 被之祁祁. Dòng 9 cùng trang là 被之僮僮 và có câu dịch khác.	g-g1-kinh-thi-07213fdf05e5
 4	Kinh Thi (Quyển I)	chung	Hán 89 | âm 89 | Việt 90	Đã đối chiếu		g-g1-kinh-thi-c0a82452cb7c
 5	Kinh Thi (Quyển I)	rieng	Hán 177 | âm 177 | Việt 177	Đã đối chiếu	Ảnh PDF 177 in “Bồ bộc (bặc) cứu chi”. Bản nháp chọn âm trong ngoặc cho 匐.	g-g1-kinh-thi-59c3868b7d47
@@ -9,15 +9,15 @@
 9	Kinh Thi (Quyển I)	rieng	Hán 196 | âm 196 | Việt 197	Đã đối chiếu	Ảnh PDF 196 xác nhận 載脂載轄. Bản dịch ở PDF 197 in số 25 cho câu ứng với số 15 của phiên âm.	g-g1-kinh-thi-ef539678b874
 10	Kinh Thi (Quyển I)	rieng	Hán 197 | âm 197 | Việt 197	Đã đối chiếu		g-g1-kinh-thi-6f186d4cb22d
 11	Kinh Thi (Quyển I)	rieng	Hán 226 | âm 226 | Việt 226	Đã đối chiếu	Ảnh PDF 226 xác nhận 不屑髢也, dòng 11, ở chỗ tầng OCR đọc ký tự khác.	g-g1-kinh-thi-a91906bdc99f
-12	Kinh Thi (Quyển I)	rieng	Hán 226 | âm 226 | Việt 226	Cần xác nhận	Ảnh PDF 226, câu 10 in âm Chẩn. Glyph đầu bị nhòe, đối chiếu lại 鬒/鬢 trước khi giữ quyết định accept.	g-g1-kinh-thi-703973040d4d
+12	Kinh Thi (Quyển I)	rieng	Hán 226 | âm 226 | Việt 226	Đã cập nhật	Câu 10 PDF 226. Dùng chữ 鬒 theo lượt dò, phiên âm in Chẩn.	g-g1-kinh-thi-703973040d4d
 13	Kinh Thi (Quyển I)	rieng	Hán 227 | âm 227 | Việt 228	Đã đối chiếu	Ảnh PDF 227 xác nhận 蒙彼縐絺. Dịch nghĩa ở PDF 228.	g-g1-kinh-thi-fd2ac3418a7b
 14	Kinh Thi (Quyển I)	rieng	Hán 232 | âm 232 | Việt 233	Đã đối chiếu		g-g1-kinh-thi-d4498e423564
 15	Kinh Thi (Quyển I)	rieng	Hán 250 | âm 250 | Việt 250	Đã đối chiếu		g-g1-kinh-thi-b1fdb43e89a4
-16	Kinh Thi (Quyển I)	chung	Hán 257 | âm 257 | Việt 257	Cần sửa	Ảnh PDF 257, câu 20 in “rồ dại”. Sửa rõ → rồ. Chữ Hán đã sửa thành 眾稚且狂 khớp ảnh.	g-g1-kinh-thi-d9f1c0ace315
+16	Kinh Thi (Quyển I)	chung	Hán 257 | âm 257 | Việt 257	Đã cập nhật	Câu 20 PDF 257 in “rồ dại”.	g-g1-kinh-thi-d9f1c0ace315
 17	Kinh Thi (Quyển I)	rieng	Hán 272 | âm 272 | Việt 272	Đã đối chiếu	Ảnh PDF 272 in 領如蝤蠐 với chữ phồn thể 蠐.	g-g1-kinh-thi-015ee9f01634
 18	Kinh Thi (Quyển I)	rieng	Hán 283 | âm 283 | Việt 283	Đã đối chiếu		g-g1-kinh-thi-3fa088e2ad42
 19	Kinh Thi (Quyển I)	rieng	Hán 310 | âm 310 | Việt 311	Đã đối chiếu		g-g1-kinh-thi-a84d51098f22
-20	Kinh Thi (Quyển I)	rieng	Hán 328 | âm 328 | Việt 329	Cần sửa	Ảnh PDF 329 in “Tuy trong chỗ ướt, mà coi khô tàn.” Sửa chổ → chỗ.	g-g1-kinh-thi-89f695e76a10
+20	Kinh Thi (Quyển I)	rieng	Hán 328 | âm 328 | Việt 329	Đã cập nhật	Dịch thơ ở PDF 329 in “chỗ ướt”.	g-g1-kinh-thi-89f695e76a10
 21	Kinh Thi (Quyển I)	rieng	Hán 342 | âm 342 | Việt 342	Đã đối chiếu		g-g1-kinh-thi-4f91103b8b00
 22	Vi Chánh	chung	Hán 39 | âm 39 | Việt 39	Đã đối chiếu		g-g1-vi-chanh-6d136cc158a7
 23	Vi Chánh	chung	Hán 40 | âm 40 | Việt 40	Đã đối chiếu		g-g1-vi-chanh-fd6ec0dc8ba4
@@ -34,7 +34,7 @@
 34	Vi Chánh	rieng	Hán 267,268 | âm 267,268 | Việt 267,268	Đã đối chiếu		g-g1-vi-chanh-2442873a7ced
 35	Vi Chánh	rieng	Hán 276 | âm 276 | Việt 276	Đã đối chiếu		g-g1-vi-chanh-84c3dddabde9
 36	Vi Chánh	rieng	Hán 284 | âm 284 | Việt 284	Đã đối chiếu		g-g1-vi-chanh-2eed333da29a
-37	Vi Chánh	rieng	Hán 292 | âm 292 | Việt 292	Cần sửa	Lớp chữ PDF 292 ghi “Thiết Tường Tự Dĩ Hoá”. Khi giữ chính tả bản in, sửa hóa → hoá trong phiên âm.	g-g1-vi-chanh-6271c3289aa3
+37	Vi Chánh	rieng	Hán 292 | âm 292 | Việt 292	Đã cập nhật	Giữ cách đặt dấu “hoá” theo bản in PDF 292.	g-g1-vi-chanh-6271c3289aa3
 38	Vi Chánh	rieng	Hán 303 | âm 303 | Việt 303	Đã đối chiếu		g-g1-vi-chanh-685afabc6306
 39	Vi Chánh	rieng	Hán 309 | âm 309 | Việt 309	Đã đối chiếu		g-g1-vi-chanh-a0a65728e4a1
 40	Vi Chánh	rieng	Hán 314 | âm 314 | Việt 314	Đã đối chiếu		g-g1-vi-chanh-ac5738fde901
@@ -56,7 +56,7 @@
 56	Đạo Đức Kinh	rieng	Hán 178 | âm 178 | Việt 178	Đã đối chiếu		g-g1-dao-duc-kinh-2b898afc745b
 57	Đạo Đức Kinh	rieng	Hán 183 | âm 183 | Việt 183	Đã đối chiếu		g-g1-dao-duc-kinh-75b6bbc2eb90
 58	Đạo Đức Kinh	chung	Hán 197 | âm 197 | Việt 197	Đã đối chiếu		g-g1-dao-duc-kinh-7e5d34d9c68b
-59	Đạo Đức Kinh	rieng	Hán 198 | âm 198 | Việt 198	Cần xác nhận	Ảnh PDF 198 có 為之下 nhưng thiếu âm dưới ba chữ. “vi chi hạ” là âm bổ sung. Ghi rõ căn cứ bổ sung khi chấm tay.	g-g1-dao-duc-kinh-d3c335f8bf6f
+59	Đạo Đức Kinh	rieng	Hán 198 | âm 198 | Việt 198	Đã cập nhật	Bổ sung âm “vi chi hạ” cho 為之下 vì bản in PDF 198 khuyết chú âm.	g-g1-dao-duc-kinh-d3c335f8bf6f
 60	Đạo Đức Kinh	rieng	Hán 213 | âm 213 | Việt 213	Đã đối chiếu		g-g1-dao-duc-kinh-4df05fc4fa31
 61	Đạo Đức Kinh	rieng	Hán 221 | âm 221 | Việt 221	Đã đối chiếu		g-g1-dao-duc-kinh-52c489cc830a
 62	Tăng Quảng Hiền Văn	chung	Hán 53 | âm 53 | Việt 53	Đã đối chiếu		g-g1-tang-quang-hien-van-c2811280805d
@@ -84,18 +84,18 @@
 84	Long Thư Tịnh Độ Văn	chung	Hán 110 | âm 111 | Việt 83	Đã đối chiếu		g-g1-long-thu-1f11598cd03c
 85	Long Thư Tịnh Độ Văn	rieng	Hán 114 | âm 115 | Việt 86	Đã đối chiếu		g-g1-long-thu-28e591579ddd
 86	Long Thư Tịnh Độ Văn	rieng	Hán 120 | âm 121 | Việt 89	Đã đối chiếu		g-g1-long-thu-15dce22ef0f0
-87	Long Thư Tịnh Độ Văn	rieng	Hán 121 | âm 121 | Việt 90	Cần sửa	Ảnh Việt PDF 90 in “Đâu khá chẳng để tâm đạo này vậy.” Sửa chăng đề → chẳng để.	g-g1-long-thu-f64bceffa44f
-88	Long Thư Tịnh Độ Văn	chung	Hán 130 | âm 131 | Việt 97	Cần sửa	Việt PDF 97 trình bày “Rủ nhau niệm Phật A Di Đà / Sen vàng ao báu nở hoa” thành hai dòng thơ. Sửa loại dịch dich_sat thành dich_tho.	g-g1-long-thu-6636448c7c62
+87	Long Thư Tịnh Độ Văn	rieng	Hán 121 | âm 121 | Việt 90	Đã cập nhật	Đối chiếu dấu thanh ở bản dịch Việt PDF 90.	g-g1-long-thu-f64bceffa44f
+88	Long Thư Tịnh Độ Văn	chung	Hán 130 | âm 131 | Việt 97	Đã cập nhật	Hai dòng dịch thơ ở bản Việt PDF 97.	g-g1-long-thu-6636448c7c62
 89	Long Thư Tịnh Độ Văn	rieng	Hán 159 | âm 160 | Việt 114	Đã đối chiếu		g-g1-long-thu-9bfb3062bb2e
-90	Long Thư Tịnh Độ Văn	rieng	Hán 161 | âm 162 | Việt 116	Cần sửa	Hán PDF 161 chỉ gán 生死自如。Phần Việt ở PDF 116 còn dịch 故雖入一切眾生生死界中。大作濟度。Đổi accept thành edit, v2_dung=no, cắt Việt sau “Vì sanh tử tự như,”. Phiên âm đúng lần xuất hiện này ở Hán PDF 162.	g-g1-long-thu-0ae22cf66384
-91	Long Thư Tịnh Độ Văn	rieng	Hán 161 | âm 161 | Việt 115	Cần xác nhận	Việt PDF 115 có hai hàng tương ứng trong cột dịch. Nội dung khớp. Xác nhận lại 1-1 hay 2-2 theo cách đếm câu của khổ kệ.	g-g1-long-thu-8b08b82dc63e
-92	Long Thư Tịnh Độ Văn	rieng	Hán 162,163 | âm 163 | Việt 117	Cần sửa	Ảnh Việt PDF 117 in “là nghĩa nói ông Cổ Lão vậy.” Sửa Cô → Cổ.	g-g1-long-thu-7464138214f1
+90	Long Thư Tịnh Độ Văn	rieng	Hán 161 | âm 162 | Việt 116	Đã cập nhật	Giữ vế Việt ứng với 生死自如。Phiên âm tương ứng ở PDF 162 của bản Hán.	g-g1-long-thu-0ae22cf66384
+91	Long Thư Tịnh Độ Văn	rieng	Hán 161 | âm 161 | Việt 115	Đã cập nhật	Vế Hán và vế Việt mỗi bên gồm hai dòng kệ.	g-g1-long-thu-8b08b82dc63e
+92	Long Thư Tịnh Độ Văn	rieng	Hán 162,163 | âm 163 | Việt 117	Đã cập nhật	Bản Việt PDF 117 in “ông Cổ Lão”.	g-g1-long-thu-7464138214f1
 93	Long Thư Tịnh Độ Văn	rieng	Hán 172 | âm 172 | Việt 121	Đã đối chiếu		g-g1-long-thu-45c11021a5b2
 94	Long Thư Tịnh Độ Văn	rieng	Hán 181 | âm 181 | Việt 126	Đã đối chiếu		g-g1-long-thu-6047acc3fd25
 95	Long Thư Tịnh Độ Văn	chung	Hán 181 | âm 182 | Việt 126	Đã đối chiếu		g-g1-long-thu-fe1b558dcb33
 96	Long Thư Tịnh Độ Văn	rieng	Hán 186 | âm 188 | Việt 131	Đã đối chiếu		g-g1-long-thu-4534c4a43558
 97	Long Thư Tịnh Độ Văn	chung	Hán 186 | âm 188 | Việt 131	Đã đối chiếu		g-g1-long-thu-6f814f5efee5
-98	Long Thư Tịnh Độ Văn	rieng	Hán 192 | âm 193 | Việt 136	Cần sửa	Ảnh Việt PDF 136 in phiên âm ở cột trái và dịch ở cột phải. Bỏ “La Hán ứng cúng bạc.” khỏi vế Việt. Giữ hai dòng “Tu huệ không tu phước / Chứng quả mà đói ngặt.”	g-g1-long-thu-9b45f61a0b37
-99	Long Thư Tịnh Độ Văn	rieng	Hán 200 | âm 200 | Việt 140	Cần sửa	Hán PDF 200 in phiên âm “hữu toạ kiệu nhân”. Khi giữ chính tả bản in, sửa tọa → toạ.	g-g1-long-thu-4c81bd7ada5d
+98	Long Thư Tịnh Độ Văn	rieng	Hán 192 | âm 193 | Việt 136	Đã cập nhật	Chép hai dòng ở cột dịch bên phải của bản Việt PDF 136.	g-g1-long-thu-9b45f61a0b37
+99	Long Thư Tịnh Độ Văn	rieng	Hán 200 | âm 200 | Việt 140	Đã cập nhật	Giữ cách đặt dấu “toạ” ở PDF 200 của bản Hán–phiên âm.	g-g1-long-thu-4c81bd7ada5d
 100	Long Thư Tịnh Độ Văn	rieng	Hán 203 | âm 204 | Việt 143	Đã đối chiếu		g-g1-long-thu-43e5637a0d0a
 101	Long Thư Tịnh Độ Văn	rieng	Hán 204 | âm 205 | Việt 143	Đã đối chiếu		g-g1-long-thu-a25682a4e2bb
