@@ -373,9 +373,12 @@ def report(config, cache, out):
     output = out / "evaluation/gold_metrics.json"
     review = ROOT / config["final"]["review_dir"]
     gold = review.parent / "gold.jsonl"
-    subprocess.run([sys.executable, str(ROOT / "eval/eval.py"), "--before", str(cache / "baseline.jsonl"),
-                    "--after", str(cache / "candidate.jsonl"), "--reviews", str(review), "--gold", str(gold),
-                    "--output", str(output)], check=True)
+    command = [sys.executable, str(ROOT / "eval/eval.py"), "--before", str(cache / "baseline.jsonl"),
+               "--after", str(cache / "candidate.jsonl"), "--reviews", str(review)]
+    subprocess.run([*command, "--gold", str(gold), "--output", str(output)], check=True)
+    if (review / "tri_draft.tsv").is_file():
+        subprocess.run([*command, "--tri-draft", "--final", str(out / "corpus.jsonl"),
+                        "--output", str(output.with_name("tri_draft_metrics.json"))], check=True)
     metrics_path = out / "evaluation/corpus_metrics.json"
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
     if realigned := metrics.get("long_thu_realignment"):

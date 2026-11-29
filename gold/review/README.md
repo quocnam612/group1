@@ -15,7 +15,9 @@ Phiếu xếp mẫu chính theo sách và trang, với 20 mẫu dự phòng ở 
 
 [Bảng rà từng mẫu](tri_audit.tsv) xếp theo số dòng trong phiếu nháp, đếm hàng tiêu đề là dòng 1. Cả 100 mẫu được kiểm tra với ID, snapshot và trang nguồn. Phần Kinh Thi được đối chiếu trên ảnh PDF. Với các sách còn lại, nhóm trích lại lớp chữ từ PDF và mở ảnh ở những vị trí cần phân biệt bố cục, chữ hoặc dấu thanh. Cột `trang_doi_chieu` ghi số trang PDF tìm được, kể cả trang phiên âm riêng của Long Thư. “Đã đối chiếu” ghi nhận phần khớp trong các bước rà trên. Lọc cột `ket_qua` để xem các dòng “Cần sửa” và “Cần xác nhận”.
 
-Khi chấm tay, mở phiếu mang MSSV và PDF. Với các dòng `chung`, hoàn tất lượt độc lập trước khi mở nhãn trong bảng rà. Các cột số liệu của báo cáo lấy từ phiếu mang MSSV.
+Khi chấm tay, mở phiếu mang MSSV và PDF. Với các dòng `chung`, hoàn tất lượt độc lập trước khi mở nhãn trong bảng rà. Bảng chấm tay dùng phiếu mang MSSV.
+
+Lệnh xuất báo cáo cũng chạy lượt đánh giá bổ sung trên phiếu nháp ở trên. Mỗi dòng trong [bộ đánh giá nháp](../gold_tri_draft.jsonl) ghi `annotator=Codex` và giữ ghi chú rà tương ứng. [Số liệu lượt nháp](../../out/evaluation/tri_draft_metrics.json)
 
 ## Cách chấm theo PDF
 

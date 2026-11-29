@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import json
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from corpus.gold_review import import_reviews, normalized_pair, read_jsonl, review_metrics
+from corpus.gold_review import (exact_long_thu_matches, import_reviews, interpret, normalized_pair,
+                               read_jsonl, read_tsv, review_metrics, tsv_row)
 from corpus.longthu_ocr import digest
+from corpus.output import atomic_jsonl
 from corpus.quality import stats
 from pages import save_json
 
@@ -53,7 +57,6 @@ def exact_text_metrics(rows, gold):
 def evaluate(before_path, after_path, review_dir, gold, output):
     before, after = read_jsonl(before_path), read_jsonl(after_path)
     if review_dir and (review_dir / "tasks.json").exists():
-        import json
         task_manifest = json.loads((review_dir / "tasks.json").read_text(encoding="utf-8"))
         if task_manifest["identities"] != {"v1": digest(before_path), "v2": digest(after_path)}:
             raise ValueError("Review tasks refer to different corpus snapshots")
@@ -79,18 +82,75 @@ def evaluate(before_path, after_path, review_dir, gold, output):
     return result
 
 
+def evaluate_tri_draft(before_path, after_path, review_dir, gold, output, final):
+    """Score the dated TRI draft with its recorded Codex provenance."""
+    identities = {"v1": digest(before_path), "v2": digest(after_path)}
+    manifest = json.loads((review_dir / "tasks.json").read_text(encoding="utf-8"))
+    if manifest["identities"] != identities:
+        raise ValueError("TRI draft refers to different corpus snapshots")
+    tasks = {task["sample"]: task for task in manifest["tasks"]["23120378"]}
+    before, after = ({row["id"]: row for row in read_jsonl(path)} for path in (before_path, after_path))
+    sheet = review_dir / "tri_draft.tsv"
+    audit = {row["ma_mau"]: row for row in read_tsv(review_dir / "tri_audit.tsv")}
+    reviews, seen, audit_counts = [], set(), Counter()
+    for row in read_tsv(sheet):
+        if not row["quyet_dinh"].strip():
+            continue
+        sample = row["ma_mau"]
+        task = tasks[sample]
+        if (sample in seen or row["annotator"] != "Codex"
+                or any(row[key] != value for key, value in tsv_row(task, after).items())):
+            raise ValueError(f"Invalid TRI draft row {sample}")
+        seen.add(sample)
+        reviewed = interpret(row, task, before, after, "Codex")
+        if ref := reviewed["gold"]:
+            finding = audit[sample]
+            audit_counts[finding["ket_qua"]] += 1
+            ref["method"] = "codex_source_review"
+            ref["extra"].update(source_branch="TRI", assigned_worksheet="23120378",
+                                audit_status=finding["ket_qua"], audit_note=finding["ghi_chu"])
+        reviews.append(reviewed)
+    if seen != set(audit):
+        raise ValueError("TRI draft and audit cover different samples")
+    refs = [review["gold"] for review in reviews if review["gold"]]
+    result = {
+        "source_branch": "TRI", "annotator": "Codex", "human_review_complete": False,
+        "draft_sha256": digest(sheet), "before_sha256": identities["v1"], "after_sha256": identities["v2"],
+        "audit_counts": dict(audit_counts), "draft_pairs": len(refs),
+        "alignment": {f"{scope}_{version}": score for (scope, version), score in
+                      review_metrics(reviews, list(before.values()), list(after.values())).items()},
+        "final_sha256": digest(final),
+        "final_long_thu_exact": exact_long_thu_matches(read_jsonl(final), refs),
+    }
+    atomic_jsonl(gold, refs)
+    save_json(output, result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", type=Path, default=ROOT/".cache/corpus-final/baseline.jsonl")
     parser.add_argument("--after", type=Path, default=ROOT/".cache/corpus-final/candidate.jsonl")
     parser.add_argument("--reviews", type=Path, default=ROOT/"gold/review")
-    parser.add_argument("--gold", type=Path, default=ROOT/"gold/gold.jsonl")
-    parser.add_argument("--output", type=Path, default=ROOT/"out/evaluation/gold_metrics.json")
-    parser.add_argument("--exact-text", action="store_true",
+    parser.add_argument("--gold", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--final", type=Path, default=ROOT/"out/corpus.jsonl", help="Corpus for TRI draft recovery counts")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--exact-text", action="store_true",
                         help="Use a gold set with complete annotation for each included page and translation type")
+    mode.add_argument("--tri-draft", action="store_true", help="Evaluate the Codex draft from TRI")
     args = parser.parse_args()
+    gold_name = "gold_tri_draft.jsonl" if args.tri_draft else "gold.jsonl"
+    metrics_name = "tri_draft_metrics.json" if args.tri_draft else "gold_metrics.json"
+    gold = args.gold or (args.reviews.parent if args.tri_draft else ROOT/"gold") / gold_name
+    output = args.output or ROOT/"out/evaluation"/metrics_name
     try:
-        result = evaluate(args.before, args.after, None if args.exact_text else args.reviews, args.gold, args.output)
+        if args.tri_draft:
+            if gold.name == "gold.jsonl" or output.name == "gold_metrics.json" or gold.resolve() == output.resolve():
+                parser.error("Use distinct output paths for TRI draft results")
+            result = evaluate_tri_draft(args.before, args.after, args.reviews, gold, output, args.final)
+        else:
+            result = evaluate(args.before, args.after, None if args.exact_text else args.reviews, gold, output)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(1, f"{exc}\n")
     for name, score in result["alignment"].items():
@@ -98,7 +158,7 @@ def main():
         print(f'{name} | precision: {f"{precision:.2%}" if precision is not None else "chưa đo"}'
               f' | recall: {f"{recall:.2%}" if recall is not None else "chưa đo"}'
               f' | {score["reviewed_predictions"]} dự đoán, {score["gold_pairs"]} cặp gold')
-    print(f"Saved {args.output}")
+    print(f"Saved {output}")
 
 
 if __name__ == "__main__":

@@ -398,6 +398,11 @@ Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
 | Long Thư, v2 | 25,00% (3/12) | 21,43% (3/14) |
 | **Toàn bộ, v2** | **86,15% (56/65)** | **80,00% (56/70)** |
 
+Lượt đánh giá bổ sung dùng 100 mẫu Codex trên nhánh `TRI`. Trên v2,
+precision là 86,17% và recall là 81,00%. Bản Long Thư hiện hành khớp 7/20
+mẫu nháp theo cả hai vế và trang nguồn. Phiếu còn 10 mẫu cần sửa và 3 mẫu
+cần xác nhận. [Kết quả lượt nháp](out/evaluation/tri_draft_metrics.json)
+
 | Chỉ số corpus | Hiện tại | Yêu cầu |
 | --- | --- | --- |
 | CER OCR theo Hán/Việt | Voting Hán 8,61%, Việt 0,80% trên 11 trang | Đã thấp hơn từng công cụ trên mẫu hiệu chỉnh |
@@ -414,6 +419,7 @@ Gộp tử số và mẫu số của hai phạm vi để tính toàn bộ v2.
 
 - `out/corpus.jsonl`: corpus theo schema chung; trường bổ sung đặt trong `extra`.
 - `gold/gold.jsonl`: cặp gán tay cùng schema, thêm `annotator`.
+- `gold/gold_tri_draft.jsonl`: 100 mẫu từ nhánh TRI, ghi nguồn `Codex` và kết quả rà theo mẫu.
 - `eval/eval.py`: chấm precision/recall cấp câu trên gold, so cùng mẫu cho hai bản và tính κ.
 - `out/evaluation/`: số liệu trước/sau, thống kê gold và micro CER Long Thư.
 - `out/source_errors.tsv`: lỗi trong sách nguồn; sửa tay lưu riêng vào `patches/*.tsv`.

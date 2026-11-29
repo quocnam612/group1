@@ -53,8 +53,23 @@ def publish(out, review_dir):
     lines.extend(["", f"Nam {pairs.get('24120098', 0)}/100, Trí {pairs.get('23120378', 0)}/100. "
                   f"Đã gán độc lập {agreement.get('shared_reviews', 0)}/30 mẫu chung; Cohen’s κ {pretty_kappa}.",
                   "Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.",
-                  "Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.",
-                  "", "## Phần mở rộng Tuần 5", "",
+                  "Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8."])
+    draft_file = folder / "tri_draft_metrics.json"
+    if draft_file.is_file() and (review_dir / "tri_draft.tsv").is_file():
+        draft = json.loads(draft_file.read_text(encoding="utf-8"))
+        if draft["after_sha256"] != review["after_sha256"] or draft["final_sha256"] != metrics["final_sha256"]:
+            raise ValueError("TRI metrics refer to different corpus snapshots")
+        score = draft["alignment"]["all_v2"]
+        lt = draft["final_long_thu_exact"]
+        counts = draft["audit_counts"]
+        lines.extend(["", "### Đánh giá bổ sung trên bản nháp TRI", "",
+                      f"Phiếu gồm {draft['draft_pairs']} mẫu gán bằng Codex. Trên v2, precision là "
+                      f"{pct(score['precision'])} và recall là {pct(score['recall'])}. "
+                      f"Bản Long Thư hiện hành khớp hai vế và trang nguồn ở {lt['matches']}/{lt['gold_pairs']} mẫu nháp. "
+                      f"Phiếu còn {counts.get('Cần sửa', 0)} mẫu cần sửa và "
+                      f"{counts.get('Cần xác nhận', 0)} mẫu cần xác nhận.",
+                      "[Số liệu lượt gán Codex](evaluation/tri_draft_metrics.json)"])
+    lines.extend(["", "## Phần mở rộng Tuần 5", "",
                   f"Đã xử lý {metrics['long_thu']['han_pages']} trang Hán–phiên âm và "
                   f"OCR {metrics['long_thu']['viet_ocr_pages']} trang dịch Việt."])
     if long_thu:

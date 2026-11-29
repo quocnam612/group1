@@ -28,6 +28,11 @@ Nam 100/100, Trí 0/100. Đã gán độc lập 0/30 mẫu chung; Cohen’s κ c
 Precision và recall tính trên mẫu đã đối chiếu PDF. Khác biệt ký tự OCR được xét riêng khi người chấm xác nhận hai ranh giới câu.
 Ngưỡng đánh giá corpus là precision ≥90%, recall ≥80% và κ ≥0,8.
 
+### Đánh giá bổ sung trên bản nháp TRI
+
+Phiếu gồm 100 mẫu gán bằng Codex. Trên v2, precision là 86.17% và recall là 81.00%. Bản Long Thư hiện hành khớp hai vế và trang nguồn ở 7/20 mẫu nháp. Phiếu còn 10 mẫu cần sửa và 3 mẫu cần xác nhận.
+[Số liệu lượt gán Codex](evaluation/tri_draft_metrics.json)
+
 ## Phần mở rộng Tuần 5
 
 Đã xử lý 226 trang Hán–phiên âm và OCR 155 trang dịch Việt.

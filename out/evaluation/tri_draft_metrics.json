@@ -1,0 +1,62 @@
+{
+  "source_branch": "TRI",
+  "annotator": "Codex",
+  "human_review_complete": false,
+  "draft_sha256": "9a51cac888ac02d4fbb28ff802caa67250bbe38d30cf1e72d9948b90fc58801a",
+  "before_sha256": "068bcc63e0dc51c6419bc867376ab66a5419b106d76a0b569b044db75150fe3e",
+  "after_sha256": "bc00945ace5941888df4c4d22160cf006ee66db02901fd171577fb4a37ae3652",
+  "audit_counts": {
+    "Cần sửa": 10,
+    "Đã đối chiếu": 87,
+    "Cần xác nhận": 3
+  },
+  "draft_pairs": 100,
+  "alignment": {
+    "main_v1": {
+      "correct_predictions": 66,
+      "reviewed_predictions": 66,
+      "gold_found": 66,
+      "gold_pairs": 80,
+      "precision": 1.0,
+      "recall": 0.825
+    },
+    "main_v2": {
+      "correct_predictions": 76,
+      "reviewed_predictions": 76,
+      "gold_found": 76,
+      "gold_pairs": 80,
+      "precision": 1.0,
+      "recall": 0.95
+    },
+    "extension_v2": {
+      "correct_predictions": 5,
+      "reviewed_predictions": 18,
+      "gold_found": 5,
+      "gold_pairs": 20,
+      "precision": 0.2777777777777778,
+      "recall": 0.25
+    },
+    "all_v2": {
+      "correct_predictions": 81,
+      "reviewed_predictions": 94,
+      "gold_found": 81,
+      "gold_pairs": 100,
+      "precision": 0.8617021276595744,
+      "recall": 0.81
+    }
+  },
+  "final_sha256": "806dba8c63b843bb7ebc04d46518fe79e58f4a3f5a394a633832cddd50f5fe9f",
+  "final_long_thu_exact": {
+    "matches": 7,
+    "gold_pairs": 20,
+    "matched_ids": [
+      "g-g1-long-thu-1e2fff039256",
+      "g-g1-long-thu-de187581d3e9",
+      "g-g1-long-thu-6636448c7c62",
+      "g-g1-long-thu-fe1b558dcb33",
+      "g-g1-long-thu-4534c4a43558",
+      "g-g1-long-thu-6f814f5efee5",
+      "g-g1-long-thu-43e5637a0d0a"
+    ]
+  }
+}
